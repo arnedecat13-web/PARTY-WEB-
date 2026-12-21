@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0d071b">
-  <title>Verjaardag Party Hub XXXL</title>
+  <title>Verjaardag Party Hub</title>
   <style>
     :root {
       --bg: #0c0618; --bg-2: #170b2e;
@@ -85,6 +85,7 @@
       background:rgba(8,6,20,.65); color:var(--text); font-size:.94rem; font-family:inherit; outline:none; transition:border-color .2s, box-shadow .2s;
     }
     input[type="file"] { width:100%; padding:8px; border-radius:12px; border:1px dashed var(--card-border); background:rgba(8,6,20,.5); color:var(--muted); font-size:.86rem; }
+    input[type="color"] { width:44px; height:40px; padding:2px; border-radius:10px; border:1px solid var(--card-border); background:rgba(8,6,20,.65); cursor:pointer; }
     input:focus, select:focus, textarea:focus { border-color:var(--accent-2); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent-2) 24%, transparent); }
     textarea { resize:vertical; min-height:80px; }
 
@@ -139,7 +140,6 @@
       width:100%; flex-direction:column; padding:16px 8px 11px; min-height:86px; font-size:.81rem; line-height:1.2; text-align:center;
       background:linear-gradient(160deg, rgba(255,255,255,.11), rgba(255,255,255,.04));
     }
-    .sound-btn.meme-highlight { background:linear-gradient(155deg, color-mix(in srgb, var(--accent) 26%, transparent), rgba(255,255,255,.05)); border-color:color-mix(in srgb, var(--accent) 44%, var(--card-border)); }
     .sound-btn .emoji { font-size:1.45rem; line-height:1; margin-bottom:2px; }
     .sound-btn .key-hint { position:absolute; top:5px; right:7px; font-size:.64rem; color:var(--muted); opacity:.72; }
     .sound-btn .snd-tag { font-size:.62rem; color:var(--accent-3); text-transform:uppercase; letter-spacing:.04em; font-weight:800; }
@@ -154,9 +154,7 @@
     .drum-wrap { overflow-x:auto; padding-bottom:4px; }
     .drum-grid { display:grid; grid-template-columns:82px repeat(8, minmax(38px, 1fr)); gap:6px; min-width:410px; align-items:center; }
     .drum-lbl { font-size:.82rem; font-weight:800; color:var(--muted); padding-right:4px; }
-    .drum-pad {
-      min-height:40px; height:40px; padding:0; border-radius:10px; background:rgba(255,255,255,.06); border:1px solid var(--card-border);
-    }
+    .drum-pad { min-height:40px; height:40px; padding:0; border-radius:10px; background:rgba(255,255,255,.06); border:1px solid var(--card-border); }
     .drum-pad.on { background:linear-gradient(135deg, var(--accent), var(--accent-3)); border-color:transparent; box-shadow:0 0 12px color-mix(in srgb, var(--accent) 40%, transparent); }
     .drum-pad[data-row="1"].on { background:linear-gradient(135deg, var(--accent-2), #0ea5e9); }
     .drum-pad[data-row="2"].on { background:linear-gradient(135deg, #ffd447, #ff9f1c); }
@@ -166,10 +164,7 @@
 
     /* Simon Says */
     .simon-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:290px; margin:12px auto; }
-    .simon-pad {
-      height:96px; min-height:96px; border-radius:20px; border:2px solid rgba(255,255,255,.18);
-      opacity:.72; transition:opacity .12s, transform .1s, box-shadow .12s;
-    }
+    .simon-pad { height:96px; min-height:96px; border-radius:20px; border:2px solid rgba(255,255,255,.18); opacity:.72; transition:opacity .12s, transform .1s, box-shadow .12s; }
     .simon-pad[data-sp="0"] { background:#ff47b8; }
     .simon-pad[data-sp="1"] { background:#22f3e8; }
     .simon-pad[data-sp="2"] { background:#ffd447; }
@@ -186,9 +181,52 @@
     #reactBox.waiting { background:#b91c1c; border-color:#ff6b6b; }
     #reactBox.go { background:#10b981; border-color:#6dff8f; color:#042416; }
 
-    /* Muziek-Quiz */
+    /* Quiz opties */
     .quiz-opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
     @media (max-width:460px) { .quiz-opts { grid-template-columns:1fr; } }
+
+    /* Nieuw: Emoji Memory */
+    .mem-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; max-width:340px; margin:12px auto; }
+    .mem-card {
+      aspect-ratio:1/1; min-height:64px; font-size:1.75rem; border-radius:14px;
+      background:linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+      border:1px solid var(--card-border); color:var(--muted); padding:0;
+    }
+    .mem-card.flipped { background:rgba(34,243,232,.2); border-color:var(--accent-2); color:#fff; }
+    .mem-card.matched { background:rgba(56,229,157,.24); border-color:var(--ok); color:#fff; cursor:default; }
+
+    /* Nieuw: Boter, Kaas & Eieren */
+    .ttt-board { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; max-width:270px; margin:12px auto; }
+    .ttt-cell {
+      aspect-ratio:1/1; min-height:76px; font-size:2.2rem; font-weight:900; border-radius:16px;
+      background:rgba(0,0,0,.32); border:2px solid var(--card-border); color:#fff; padding:0;
+    }
+    .ttt-cell.x-mark { color:var(--accent); }
+    .ttt-cell.o-mark { color:var(--accent-2); }
+    .ttt-cell.win-cell { background:rgba(255,212,71,.24); border-color:var(--accent-3); box-shadow:0 0 18px color-mix(in srgb, var(--accent-3) 45%, transparent); }
+
+    /* Nieuw: Dobbelstenen & Muntje */
+    .dice-tray { display:flex; justify-content:center; align-items:center; gap:14px; min-height:88px; margin:10px 0; }
+    .die-box {
+      width:74px; height:74px; border-radius:16px; background:linear-gradient(145deg, #ffffff, #e6e4f2);
+      color:#120822; font-size:2.4rem; font-weight:900; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 10px 22px rgba(0,0,0,.42), inset 0 -4px 0 rgba(0,0,0,.15);
+    }
+    .die-box.rolling, .coin-disc.flipping { animation:popSpin .38s ease; }
+    @keyframes popSpin { 0% { transform:scale(.75) rotate(-18deg); } 50% { transform:scale(1.1) rotate(14deg); } 100% { transform:scale(1) rotate(0deg); } }
+    .coin-disc {
+      width:88px; height:88px; border-radius:50%; margin:8px auto;
+      background:linear-gradient(145deg, #ffe885, #f59e0b); color:#271600;
+      font-size:1.05rem; font-weight:900; display:flex; align-items:center; justify-content:center;
+      border:4px solid #fff3b0; box-shadow:0 10px 24px rgba(0,0,0,.45);
+    }
+    .coin-disc.tails { background:linear-gradient(145deg, #67e8f9, #0284c7); color:#042030; border-color:#cffafe; }
+
+    /* Nieuw: Pictionary Tekenbord */
+    #drawCanvas {
+      width:100%; height:260px; display:block; border-radius:14px; background:#ffffff;
+      border:2px solid var(--card-border); touch-action:none; cursor:crosshair; margin:10px 0;
+    }
 
     /* Checklist Progress Bar */
     .progress-track { width:100%; height:10px; border-radius:999px; background:rgba(255,255,255,.1); overflow:hidden; margin:8px 0 10px; }
@@ -264,7 +302,6 @@
     #dropNumber { font-size:clamp(5rem, 26vw, 11rem); font-weight:900; line-height:1; color:var(--accent-3); text-shadow:0 0 36px color-mix(in srgb, var(--accent) 80%, transparent); }
     #dropText { margin:12px 0 24px; font-size:clamp(1.2rem, 5vw, 1.8rem); font-weight:800; }
 
-    /* Neon Lichtkrant Overlay */
     #bannerOverlay { display:none; position:fixed; inset:0; z-index:105; background:#05020d; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; }
     #bannerOverlay.active { display:flex; }
     #bannerMarquee {
@@ -317,7 +354,7 @@
     <header class="hero">
       <div class="hero-left">
         <h1 id="partyTitleDisplay">Verjaardag Party Hub</h1>
-        <p class="hero-sub">45+ memes, DJ drum machine, quiz, Simon Says, lichtkrant, team-maker &amp; nog veel meer.</p>
+        <p class="hero-sub">31 party- &amp; retro-geluiden, DJ drum machine, memory, trivia, tekenbord, boter-kaas-eieren &amp; meer.</p>
       </div>
       <div class="hero-controls">
         <label class="sr-only" for="themeSelect">Kies thema</label>
@@ -335,18 +372,18 @@
 
     <nav class="tab-bar" aria-label="Onderdelen filter">
       <button type="button" class="tab-btn active" data-filter="all">Alles</button>
-      <button type="button" class="tab-btn" data-filter="music">Muziek, Beats &amp; Memes</button>
+      <button type="button" class="tab-btn" data-filter="music">Muziek, Beats &amp; Geluiden</button>
       <button type="button" class="tab-btn" data-filter="games">Spelletjes &amp; Show</button>
       <button type="button" class="tab-btn" data-filter="tools">Timer, Datum &amp; Lijst</button>
     </nav>
 
     <div class="grid">
-      <!-- 1. SOUNDBOARD XXL (+ Favorieten, Random, Pitch & Echo) -->
+      <!-- 1. SOUNDBOARD (31 geluiden, zonder memes) -->
       <section class="card span-12" data-cat="music" aria-labelledby="headingSound">
         <h2 id="headingSound">
-          <span>Meme &amp; Party Soundboard XXL (45 geluiden)</span>
+          <span>Party Soundboard (31 geluiden)</span>
           <div class="row">
-            <button type="button" id="btnRandomMeme" class="btn-gold btn-small">Verrassing!</button>
+            <button type="button" id="btnRandomSound" class="btn-gold btn-small">Verrassing!</button>
             <button type="button" id="btnStopAudio" class="btn-danger btn-small">Stop alles</button>
           </div>
         </h2>
@@ -355,7 +392,6 @@
           Sneltoetsen: <strong>1 t/m 9</strong> eerste 9 knoppen, <strong>Spatie</strong> confetti, <strong>F</strong> vuurwerk, <strong>M</strong> muziek, <strong>Esc</strong> alles stop. Klik op <strong>★</strong> om favorieten te bewaren.
         </p>
 
-        <!-- Nieuw: Soundboard Pitch & Echo -->
         <div class="audio-panel" style="margin-top:10px; margin-bottom:10px;">
           <div class="form-grid" style="margin-bottom:0; align-items:center;">
             <div class="volume-wrap">
@@ -374,46 +410,16 @@
 
         <div class="sound-toolbar">
           <div id="soundCats" class="sound-cats" role="group" aria-label="Categorieën">
-            <button type="button" class="cat-pill active" data-cat-filter="all">Alle (45)</button>
+            <button type="button" class="cat-pill active" data-cat-filter="all">Alle (31)</button>
             <button type="button" class="cat-pill" data-cat-filter="fav">★ Favorieten</button>
-            <button type="button" class="cat-pill" data-cat-filter="meme">Memes</button>
             <button type="button" class="cat-pill" data-cat-filter="party">Party</button>
             <button type="button" class="cat-pill" data-cat-filter="retro">Retro &amp; Tech</button>
             <button type="button" class="cat-pill" data-cat-filter="funny">Grappig</button>
           </div>
-          <input type="search" id="soundSearch" placeholder="Zoek geluid (bijv. faaah, patrick)..." style="max-width:250px;">
+          <input type="search" id="soundSearch" placeholder="Zoek geluid (bijv. airhorn, fanfare)..." style="max-width:260px;">
         </div>
 
         <div id="soundGrid" class="sound-grid"></div>
-
-        <details>
-          <summary>Eigen Stem-Meme Maker (Patrick-stijl of piepstem)</summary>
-          <div class="details-body">
-            <div class="row" style="margin-bottom:9px;">
-              <input type="text" id="ttsText" maxlength="100" value="Nee, dit is Patrick!" placeholder="Typ wat de stem moet zeggen..." style="flex:1; min-width:190px;">
-              <button type="button" id="btnTtsSpeak" class="btn-primary">Spreek uit!</button>
-            </div>
-            <div class="form-grid" style="margin-bottom:8px;">
-              <div class="volume-wrap">
-                <label for="ttsPitch">Toonhoogte</label>
-                <input type="range" id="ttsPitch" min="0.2" max="2.0" step="0.05" value="0.55">
-                <span id="ttsPitchVal" style="min-width:36px; text-align:right; font-weight:700;">0.55</span>
-              </div>
-              <div class="volume-wrap">
-                <label for="ttsRate">Snelheid</label>
-                <input type="range" id="ttsRate" min="0.5" max="1.6" step="0.05" value="0.9">
-                <span id="ttsRateVal" style="min-width:36px; text-align:right; font-weight:700;">0.90</span>
-              </div>
-            </div>
-            <div class="row">
-              <button type="button" class="btn-small tts-preset" data-text="FAAAAAAA-AAAH!" data-pitch="0.45" data-rate="0.65">Preset: FAAAAH!</button>
-              <button type="button" class="btn-small tts-preset" data-text="Nee, dit is Patrick!" data-pitch="0.52" data-rate="0.88">Preset: Patrick</button>
-              <button type="button" class="btn-small tts-preset" data-text="Is mayonaise een instrument?" data-pitch="0.50" data-rate="0.85">Preset: Mayonaise?</button>
-              <button type="button" class="btn-small tts-preset" data-text="Leedle leedle leedle lee!" data-pitch="1.8" data-rate="1.25">Preset: Leedle</button>
-              <button type="button" class="btn-small tts-preset" data-text="Hieperdepiep HOERA!" data-pitch="1.45" data-rate="1.05">Preset: Hoera!</button>
-            </div>
-          </div>
-        </details>
 
         <details>
           <summary>Eigen MP3/WAV geluiden toevoegen (blijft privé op dit toestel)</summary>
@@ -422,7 +428,7 @@
               Max. 6 MB per bestand. Wordt <strong>alleen lokaal in jouw browser</strong> bewaard en nooit naar GitHub gestuurd.
             </p>
             <div class="form-grid">
-              <div><label class="field-label" for="customName">Naam op de knop</label><input type="text" id="customName" maxlength="24" placeholder="Bijv. Echte Faaah"></div>
+              <div><label class="field-label" for="customName">Naam op de knop</label><input type="text" id="customName" maxlength="24" placeholder="Bijv. Party intro"></div>
               <div><label class="field-label" for="customFile">Kies audiobestand</label><input type="file" id="customFile" accept="audio/*"></div>
             </div>
             <button type="button" id="btnAddCustom" class="btn-cyan btn-small">Toevoegen aan soundboard</button>
@@ -431,7 +437,7 @@
         </details>
       </section>
 
-      <!-- 2. NIEUW: DJ DRUM MACHINE (8-staps Beat Maker) -->
+      <!-- 2. DJ DRUM MACHINE -->
       <section class="card span-12" data-cat="music" aria-labelledby="headingDrum">
         <h2 id="headingDrum">
           <span>DJ Drum Machine (Maak je eigen beat!)</span>
@@ -512,7 +518,83 @@
         <div class="stat-pill"><span id="hypeLevel">Sfeer: Opwarmen</span><span id="hypeCount" class="stat-big">0</span></div>
       </section>
 
-      <!-- 5. BALLONNEN-RUSH -->
+      <!-- 5. NIEUW (STIL): EMOJI MEMORY -->
+      <section class="card span-6" data-cat="games" aria-labelledby="headingMemory">
+        <h2 id="headingMemory"><span>Emoji Memory (Geen geluid)</span><span class="badge ok">Nieuw</span></h2>
+        <div class="game-stats">
+          <div class="mini-stat">Zetten<strong id="memMoves">0</strong></div>
+          <div class="mini-stat">Paren<strong id="memPairs">0/8</strong></div>
+          <div class="mini-stat">Beste<strong id="memBest">—</strong></div>
+        </div>
+        <div id="memGrid" class="mem-grid" role="group" aria-label="Memory kaarten"></div>
+        <button type="button" id="btnMemStart" class="btn-primary btn-big">Nieuw potje</button>
+      </section>
+
+      <!-- 6. NIEUW (STIL): BOTER, KAAS & EIEREN -->
+      <section class="card span-6" data-cat="games" aria-labelledby="headingTtt">
+        <h2 id="headingTtt"><span>Boter, Kaas &amp; Eieren (2 spelers)</span><span class="badge ok">Nieuw</span></h2>
+        <div class="game-stats">
+          <div class="mini-stat">Aan zet<strong id="tttTurn">X</strong></div>
+          <div class="mini-stat">Score X<strong id="tttScoreX">0</strong></div>
+          <div class="mini-stat">Score O<strong id="tttScoreO">0</strong></div>
+        </div>
+        <div id="tttBoard" class="ttt-board" role="group" aria-label="Boter kaas en eieren bord"></div>
+        <div class="row">
+          <button type="button" id="btnTttReset" class="btn-cyan" style="flex:1;">Opnieuw spelen</button>
+          <button type="button" id="btnTttClearScores" class="btn-danger btn-small">Reset score</button>
+        </div>
+      </section>
+
+      <!-- 7. NIEUW (STIL): PARTY TRIVIA QUIZ -->
+      <section class="card span-6" data-cat="games" aria-labelledby="headingTrivia">
+        <h2 id="headingTrivia"><span>Party Trivia Quiz (Stil)</span><span class="badge ok">Nieuw</span></h2>
+        <div class="game-stats">
+          <div class="mini-stat">Score<strong id="triviaScore">0</strong></div>
+          <div class="mini-stat">Streak<strong id="triviaStreak">0</strong></div>
+          <div class="mini-stat">Record<strong id="triviaBest">0</strong></div>
+        </div>
+        <div id="triviaQ" class="joke-box" style="min-height:58px; font-weight:700;">Druk op "Volgende vraag" om te starten!</div>
+        <div id="triviaOpts" class="quiz-opts"></div>
+        <div id="triviaMsg" class="status-box">Kies een antwoord zodra er een vraag staat.</div>
+        <button type="button" id="btnTriviaNext" class="btn-gold btn-big" style="margin-top:9px;">Volgende vraag</button>
+      </section>
+
+      <!-- 8. NIEUW (STIL): DOBBELSTENEN & MUNTJE -->
+      <section class="card span-6" data-cat="games" aria-labelledby="headingDice">
+        <h2 id="headingDice"><span>Dobbelstenen &amp; Kop/Munt</span><span class="badge ok">Nieuw</span></h2>
+        <div class="row" style="justify-content:center;">
+          <label class="chip-check"><input type="checkbox" id="diceTwo"> 2 dobbelstenen</label>
+          <button type="button" id="btnRollDice" class="btn-primary">Gooi dobbelsteen!</button>
+        </div>
+        <div id="diceTray" class="dice-tray">
+          <div class="die-box">?</div>
+        </div>
+        <p id="diceSum" class="note" style="text-align:center; margin-top:0;">Klik om te gooien!</p>
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--card-border); text-align:center;">
+          <div id="coinResult" class="coin-disc">KOP</div>
+          <button type="button" id="btnFlipCoin" class="btn-cyan" style="margin-top:6px;">Gooi muntje op</button>
+        </div>
+      </section>
+
+      <!-- 9. NIEUW (STIL): PICTIONARY TEKENBORD -->
+      <section class="card span-12" data-cat="games" aria-labelledby="headingDraw">
+        <h2 id="headingDraw"><span>Pictionary Tekenbord (Whiteboard)</span><span class="badge ok">Nieuw</span></h2>
+        <div class="row">
+          <label class="note" style="margin:0;" for="drawColor">Kleur:</label>
+          <input type="color" id="drawColor" value="#111111" aria-label="Tekenkleur">
+          <div class="volume-wrap" style="max-width:210px;">
+            <label for="drawSize" style="min-width:52px;">Dikte</label>
+            <input type="range" id="drawSize" min="2" max="24" value="6">
+          </div>
+          <button type="button" id="btnDrawEraser" class="btn-small">Gum: Uit</button>
+          <button type="button" id="btnDrawClear" class="btn-danger btn-small">Bord wissen</button>
+          <button type="button" id="btnDrawSave" class="btn-gold btn-small">Bewaar als PNG</button>
+        </div>
+        <canvas id="drawCanvas" width="900" height="320" aria-label="Tekenbord"></canvas>
+        <p class="note" style="margin-top:0;">Teken met muis of vinger! Super handig voor Pictionary of hint-spelletjes op een laptop of tablet.</p>
+      </section>
+
+      <!-- 10. BALLONNEN-RUSH -->
       <section class="card span-6" data-cat="games" aria-labelledby="headingGame">
         <h2 id="headingGame"><span>Mini-Game: Ballonnen-Rush</span><span class="badge">30 seconden</span></h2>
         <div class="game-stats">
@@ -527,7 +609,7 @@
         </div>
       </section>
 
-      <!-- 6. RAD VAN FORTUIN -->
+      <!-- 11. RAD VAN FORTUIN -->
       <section class="card span-6" data-cat="games" aria-labelledby="headingWheel">
         <h2 id="headingWheel"><span>Feest Rad van Fortuin</span><span class="badge">Aanpasbaar</span></h2>
         <div class="wheel-wrap"><div class="wheel-pointer" aria-hidden="true"></div><canvas id="wheelCanvas" width="600" height="600" aria-label="Rad van Fortuin"></canvas></div>
@@ -546,7 +628,7 @@
         </details>
       </section>
 
-      <!-- 7. NIEUW: LIVE MUZIEK-QUIZ -->
+      <!-- 12. LIVE MUZIEK-QUIZ -->
       <section class="card span-6" data-cat="games" aria-labelledby="headingQuiz">
         <h2 id="headingQuiz"><span>Muziek-Quiz (Raad de melodie!)</span><span class="badge">8 deuntjes</span></h2>
         <div class="game-stats">
@@ -559,7 +641,7 @@
         <div id="quizOpts" class="quiz-opts"></div>
       </section>
 
-      <!-- 8. NIEUW: SIMON SAYS -->
+      <!-- 13. SIMON SAYS -->
       <section class="card span-6" data-cat="games" aria-labelledby="headingSimon">
         <h2 id="headingSimon"><span>Simon Says: Kleuren-Geheugen</span><span id="simonBadge" class="badge">Klaar</span></h2>
         <div class="game-stats">
@@ -576,7 +658,7 @@
         <button type="button" id="btnSimonStart" class="btn-primary btn-big">Start Simon Says</button>
       </section>
 
-      <!-- 9. NIEUW: REACTIETEST -->
+      <!-- 14. REACTIETEST -->
       <section class="card span-6" data-cat="games" aria-labelledby="headingReact">
         <h2 id="headingReact"><span>Reactietest (Wie is het snelst?)</span><span class="badge">ms</span></h2>
         <div class="game-stats">
@@ -588,7 +670,7 @@
         <p class="note" style="margin-top:0;">Ideaal als snelle duel-challenge op feestjes. Wie haalt onder de 250 ms?</p>
       </section>
 
-      <!-- 10. NIEUW: NEON LICHTKRANT -->
+      <!-- 15. NEON LICHTKRANT -->
       <section class="card span-6" data-cat="games" aria-labelledby="headingBanner">
         <h2 id="headingBanner"><span>Neon Lichtkrant (Groot Scherm)</span><span class="badge">Full-screen</span></h2>
         <label class="field-label" for="bannerTextInput">Jouw tekst op volledig scherm</label>
@@ -616,7 +698,7 @@
         <button type="button" id="btnOpenBanner" class="btn-gold btn-big">Open Lichtkrant op Volledig Scherm</button>
       </section>
 
-      <!-- 11. NIEUW: NAAM-TREKKER & TEAM-MAKER -->
+      <!-- 16. NAAM-TREKKER & TEAM-MAKER -->
       <section class="card span-6" data-cat="games" aria-labelledby="headingPicker">
         <h2 id="headingPicker"><span>Naam-Trekker &amp; Team-Maker</span><span class="badge">Groep</span></h2>
         <label class="field-label" for="guestInput">Typ namen (één naam per regel)</label>
@@ -630,7 +712,7 @@
         <button type="button" id="btnApplyTeams" class="btn-small btn-gold" style="margin-top:8px; display:none;">Zet deze teams in Scorebord</button>
       </section>
 
-      <!-- 12. PARTY OPDRACHTEN & GRAPPEN -->
+      <!-- 17. PARTY OPDRACHTEN & GRAPPEN -->
       <section class="card span-6" data-cat="games" aria-labelledby="headingJokes">
         <h2 id="headingJokes"><span>Party Opdrachten &amp; Grappen</span><span class="badge">Gezellig</span></h2>
         <div class="row">
@@ -645,7 +727,7 @@
         <div id="jokeOutput" class="joke-box">Kies een knop hierboven voor een mop, compliment, waarheid of grappige opdracht!</div>
       </section>
 
-      <!-- 13. TEAM SCOREBORD -->
+      <!-- 18. TEAM SCOREBORD -->
       <section class="card span-6" data-cat="games" aria-labelledby="headingScoreboard">
         <h2 id="headingScoreboard">
           <span>Team &amp; Speler Scorebord</span>
@@ -658,7 +740,7 @@
         <ul id="teamList" class="item-list"></ul>
       </section>
 
-      <!-- 14. NIEUW: PARTY TIMER & TAART-ALARM -->
+      <!-- 19. PARTY TIMER & TAART-ALARM -->
       <section class="card span-6" data-cat="tools" aria-labelledby="headingTimer">
         <h2 id="headingTimer"><span>Party Timer &amp; Taart-Alarm</span><span id="timerBadge" class="badge">Uit</span></h2>
         <div id="timerDisplay" class="timer-display">05:00</div>
@@ -676,7 +758,7 @@
         </div>
       </section>
 
-      <!-- 15. AFTELKLOK & VERJAARDAG -->
+      <!-- 20. AFTELKLOK & VERJAARDAG -->
       <section class="card span-6" data-cat="tools" aria-labelledby="headingBirthday">
         <h2 id="headingBirthday"><span>Aftelklok &amp; jouw verjaardag</span><span id="saveStatus" class="badge">Klaar</span></h2>
         <div class="form-grid">
@@ -710,7 +792,7 @@
         </details>
       </section>
 
-      <!-- 16. LED-STRIP & SPRAAKBESTURING -->
+      <!-- 21. LED-STRIP & SPRAAKBESTURING -->
       <section class="card span-6" data-cat="tools" aria-labelledby="headingLed">
         <h2 id="headingLed"><span>LED-strip &amp; spraakbesturing</span><span id="voiceBadge" class="badge">Mic uit</span></h2>
         <button type="button" id="btnLedBirthday" class="btn-primary btn-big">LED / SCHERM: BIRTHDAY</button>
@@ -720,7 +802,7 @@
           <button type="button" id="btnLedOff" class="btn-danger">Uit</button>
         </div>
         <div id="ledStatus" class="status-box">Klaar. Zonder webhook opent het regenboog-schermlicht met vuurwerk.</div>
-        <div id="voiceStatus" class="status-box"><span>Zeg bijv. <strong>"birthday"</strong>, <strong>"faaah"</strong>, <strong>"patrick"</strong>, <strong>"beat"</strong>, <strong>"random"</strong>, <strong>"banner"</strong>, <strong>"muziek"</strong> of <strong>"stop"</strong>.</span></div>
+        <div id="voiceStatus" class="status-box"><span>Zeg bijv. <strong>"birthday"</strong>, <strong>"beat"</strong>, <strong>"random"</strong>, <strong>"banner"</strong>, <strong>"confetti"</strong>, <strong>"vuurwerk"</strong>, <strong>"rad"</strong>, <strong>"muziek"</strong> of <strong>"stop"</strong>.</span></div>
         <p id="voiceHeard" class="note">Laatst gehoord: —</p>
         <div class="row" style="margin-top:10px;">
           <div style="flex:1; min-width:145px;">
@@ -756,7 +838,7 @@
         </details>
       </section>
 
-      <!-- 17. NIEUW: FEEST-CHECKLIST & BACKUP -->
+      <!-- 22. FEEST-CHECKLIST & BACKUP -->
       <section class="card span-12" data-cat="tools" aria-labelledby="headingChecklist">
         <h2 id="headingChecklist"><span>Feest-Checklist &amp; Backup (Exporteer/Importeer)</span><span id="checkPct" class="badge ok">0% klaar</span></h2>
         <div class="progress-track"><div id="checkBar" class="progress-fill"></div></div>
@@ -775,7 +857,7 @@
         </div>
       </section>
 
-      <!-- 18. FEEST-WENSENBOEK -->
+      <!-- 23. FEEST-WENSENBOEK -->
       <section class="card span-12" data-cat="tools" aria-labelledby="headingWishes">
         <h2 id="headingWishes"><span>Feest-wensenbord (blijft privé op dit toestel)</span><span class="badge">Lokaal</span></h2>
         <div class="wish-form">
@@ -900,7 +982,6 @@
           compressor.threshold.value = -12; compressor.knee.value = 14; compressor.ratio.value = 6; compressor.attack.value = 0.004; compressor.release.value = 0.14;
           analyser = audioCtx.createAnalyser(); analyser.fftSize = 64; analyser.smoothingTimeConstant = 0.78;
 
-          // Aparte SFX bus met Echo-send zodat alleen soundboard-geluiden echo krijgen
           sfxBus = audioCtx.createGain();
           sfxBus.gain.value = 1;
           sfxBus.connect(masterGain);
@@ -958,23 +1039,6 @@
         osc.connect(g); g.connect(targetBus()); osc.start(t0); osc.stop(t1 + 0.025); registerNode(osc);
       }
 
-      function playToneFormant(freq, offset, dur, f1, f2, peak, endFreq) {
-        const ctx = getAudioCtx(); if (!ctx || !masterGain || freq <= 0) return;
-        const ts = sfxTimeScale(), fs = sfxFreqScale();
-        const osc = ctx.createOscillator(); osc.type = 'sawtooth';
-        const t0 = ctx.currentTime + Math.max(0, (offset || 0) * ts);
-        const t1 = t0 + Math.max(0.04, (dur || 0.3) * ts);
-        osc.frequency.setValueAtTime(Math.max(20, freq * fs), t0);
-        if (endFreq && endFreq > 0) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq * fs), t1);
-        const bp1 = ctx.createBiquadFilter(); bp1.type = 'bandpass'; bp1.frequency.setValueAtTime(Math.min(7000, f1 * Math.sqrt(fs)), t0); bp1.Q.value = 3.0;
-        const bp2 = ctx.createBiquadFilter(); bp2.type = 'bandpass'; bp2.frequency.setValueAtTime(Math.min(8000, f2 * Math.sqrt(fs)), t0); bp2.Q.value = 3.8;
-        const g1 = ctx.createGain(); g1.gain.setValueAtTime(0.0001, t0); g1.gain.linearRampToValueAtTime(peak || 0.65, t0 + 0.02); g1.gain.exponentialRampToValueAtTime(0.0001, t1);
-        const g2 = ctx.createGain(); g2.gain.setValueAtTime(0.0001, t0); g2.gain.linearRampToValueAtTime((peak || 0.65) * 0.72, t0 + 0.02); g2.gain.exponentialRampToValueAtTime(0.0001, t1);
-        osc.connect(bp1); bp1.connect(g1); g1.connect(targetBus());
-        osc.connect(bp2); bp2.connect(g2); g2.connect(targetBus());
-        osc.start(t0); osc.stop(t1 + 0.03); registerNode(osc);
-      }
-
       function playNoise(offset, dur, fFreq, fType, peak) {
         const ctx = getAudioCtx(); if (!ctx || !masterGain) return;
         const ts = sfxTimeScale(), fs = sfxFreqScale();
@@ -998,25 +1062,6 @@
       function playHat(open) { playNoise(0, open ? 0.12 : 0.04, 7200, 'highpass', open ? 0.24 : 0.16); }
       function playClap() { playNoise(0, 0.07, 1300, 'bandpass', 0.46); playNoise(0.014, 0.11, 1500, 'bandpass', 0.36); }
 
-      function speakMeme(text, pitch, rate, langPref) {
-        if (!('speechSynthesis' in window)) { showToast('Spraakstem wordt niet ondersteund.'); return; }
-        try {
-          window.speechSynthesis.cancel();
-          const utt = new SpeechSynthesisUtterance(String(text || ''));
-          const voices = window.speechSynthesis.getVoices() || [];
-          const want = langPref || 'nl';
-          const chosen = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(want.toLowerCase()))
-            || voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('nl'));
-          if (chosen) utt.voice = chosen;
-          utt.lang = chosen ? chosen.lang : 'nl-BE';
-          const pm = inSfxMode ? sfxPitch : 1;
-          utt.pitch = Math.min(2.0, Math.max(0.2, (Number(pitch) || 1) * pm));
-          utt.rate = Math.min(1.6, Math.max(0.5, Number(rate) || 1));
-          utt.volume = 1.0;
-          window.speechSynthesis.speak(utt);
-        } catch (e) {}
-      }
-
       function setMusicBadge(t, live) {
         const el = byId('musicStatus'); el.textContent = t; el.className = live ? 'badge live' : 'badge';
         document.body.classList.toggle('music-pulse', Boolean(live));
@@ -1036,7 +1081,6 @@
         stopDrum();
         activeNodes.forEach((n) => { try { n.stop(); } catch (e) {} }); activeNodes = [];
         activeAudioEls.forEach((a) => { try { a.pause(); a.currentTime = 0; } catch (e) {} }); activeAudioEls = [];
-        if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
         document.querySelectorAll('.music-btn').forEach((b) => b.classList.remove('active'));
         byId('btnAutoDj').textContent = 'Auto-DJ (wisselt zelf)';
         setMusicBadge('Stil', false);
@@ -1067,24 +1111,19 @@
         visRaf = requestAnimationFrame(loop);
       }
 
-      /* ================= 45 SOUNDS (+ FAVORIETEN & RANDOM) ================= */
+      /* ================= 31 SOUNDS (ZONDER MEMES) ================= */
       const SOUNDS = [
-        { id:'faaah', label:'FAAAAH! (Echo)', emoji:'😱', cat:'meme', tag:'MEME', play:()=>{ playTone(125,0,.72,'sine',.9,34); playNoise(0,.085,2900,'bandpass',.55); [0,.21,.43,.66,.92].forEach((d,i)=>{ const g=Math.pow(.56,i), fd=1-i*.06; playToneFormant(265*fd,d,i===0?.62:.48,760-i*50,1280-i*70,.95*g,140*fd); playTone(265*fd*.5,d,.45,'sawtooth',.22*g,110*fd); }); playNoise(.05,.45,950,'bandpass',.22); } },
-        { id:'patrickNo', label:'Patrick: Nee!', emoji:'⭐', cat:'meme', tag:'STEM', play:()=>{ playTone(150,0,.14,'triangle',.55,85); speakMeme('Nee, dit is Patrick!',.5,.88,'nl'); } },
-        { id:'leedle', label:'Leedle-Leedle', emoji:'🤪', cat:'meme', tag:'MEME', play:()=>{ const ctx=getAudioCtx(); if(!ctx||!masterGain) return; const ts=sfxTimeScale(), fs=sfxFreqScale(); const o=ctx.createOscillator(), lfo=ctx.createOscillator(), lg=ctx.createGain(), g=ctx.createGain(), t0=ctx.currentTime; o.type='sawtooth'; o.frequency.setValueAtTime(520*fs,t0); o.frequency.linearRampToValueAtTime(680*fs,t0+.55*ts); o.frequency.linearRampToValueAtTime(560*fs,t0+1.05*ts); o.frequency.linearRampToValueAtTime(840*fs,t0+1.35*ts); lfo.frequency.value=14; lg.gain.value=85*fs; lfo.connect(lg); lg.connect(o.frequency); const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1200; bp.Q.value=1.6; g.gain.setValueAtTime(.0001,t0); g.gain.linearRampToValueAtTime(.55,t0+.04); g.gain.exponentialRampToValueAtTime(.0001,t0+1.48*ts); o.connect(bp); bp.connect(g); g.connect(targetBus()); o.start(t0); lfo.start(t0); o.stop(t0+1.5*ts); lfo.stop(t0+1.5*ts); registerNode(o); registerNode(lfo); } },
-        { id:'vineboom', label:'Vine Boom', emoji:'💥', cat:'meme', tag:'MEME', play:()=>{ playTone(135,0,.95,'sine',1.05,31); playTone(72,0,.85,'triangle',.85,28); playTone(190,0,.25,'square',.24,42); playNoise(0,.14,180,'lowpass',.65); } },
-        { id:'metalpipe', label:'Metaal Pijp', emoji:'🔩', cat:'meme', tag:'MEME', play:()=>{ [418,687,991,1345,1789,2410,3120].forEach((f,idx)=>{ [0,.09,.16].forEach((h,k)=>playTone(f*(1+k*.015),h,(k===0?1.85:k===1?.85:.45)/(1+idx*.18),idx%2===0?'square':'sine',k===0?.22:k===1?.11:.06)); }); [0,.09,.16].forEach((h,k)=>playNoise(h,.08,3400,'highpass',.45*(1-k*.3))); } },
-        { id:'boowomp', label:'Boo-Womp', emoji:'🥺', cat:'meme', tag:'MEME', play:()=>{ playToneFormant(195,0,.16,480,920,.8,215); playToneFormant(215,.14,.56,380,740,.9,92); playTone(105,.14,.56,'triangle',.35,58); } },
-        { id:'bruh', label:'Bruhh', emoji:'🗿', cat:'meme', tag:'MEME', play:()=>{ playToneFormant(148,0,.58,430,880,.95,92); playTone(76,0,.55,'sine',.55,52); } },
         { id:'airhorn', label:'Airhorn', emoji:'🎺', cat:'party', tag:'PARTY', play:()=>{ [0,.2,.4].forEach((o,i)=>[349.2,466.16,471,698.46].forEach((f)=>playTone(f,o,i===2?.58:.17,'sawtooth',.21,f*.99))); } },
-        { id:'badumtss', label:'Ba Dum Tss', emoji:'🥁', cat:'funny', tag:'GRAP', play:()=>{ playTone(180,0,.12,'triangle',.72,80); playNoise(0,.08,1200,'highpass',.35); playTone(135,.2,.16,'triangle',.76,52); playNoise(.2,.11,900,'bandpass',.3); playNoise(.42,.62,5200,'highpass',.42); } },
-        { id:'mayo', label:'Mayonaise?', emoji:'🥫', cat:'meme', tag:'STEM', play:()=>{ playTone(210,0,.12,'sine',.35,420); speakMeme('Is mayonaise een instrument?',.48,.85,'nl'); } },
-        { id:'bonk', label:'Bonk!', emoji:'🏏', cat:'meme', tag:'MEME', play:()=>{ playTone(340,0,.11,'triangle',.95,130); playTone(580,0,.07,'sine',.55,240); playNoise(0,.045,920,'bandpass',.65); } },
-        { id:'yippee', label:'Yippee!', emoji:'🎉', cat:'meme', tag:'MEME', play:()=>{ [587.33,783.99,1046.5,1396.9].forEach((f,i)=>playTone(f,i*.065,.18,'square',.24,f*1.12)); fireConfetti(40); speakMeme('Yippee!',1.65,1.15,'en'); } },
-        { id:'sus', label:'Sus / Drama', emoji:'👀', cat:'meme', tag:'MEME', play:()=>{ playTone(110,0,.55,'sawtooth',.4,116); playTone(233.08,0,.55,'sawtooth',.26,220); playTone(135,.56,.85,'sine',1,34); } },
-        { id:'rizz', label:'Rizz Sparkle', emoji:'😎', cat:'meme', tag:'MEME', play:()=>{ playTone(95,0,.7,'sine',.85,48); [392,493.88,587.33,739.99,987.77,1174.66].forEach((f,i)=>playTone(f,i*.055,.55,'triangle',.24)); } },
-        { id:'oof', label:'Oef! (Hit)', emoji:'😵', cat:'meme', tag:'MEME', play:()=>{ playTone(240,0,.18,'square',.36,82); playTone(180,.01,.2,'triangle',.58,65); playNoise(0,.07,680,'bandpass',.38); } },
-        { id:'faaahVoice', label:'FAAAAH! (Stem)', emoji:'🗣️', cat:'meme', tag:'STEM', play:()=>{ playTone(120,0,.8,'sine',.85,36); speakMeme('FAAAAAAA-AAAH!',.42,.62,'en'); } },
+        { id:'applause', label:'Applaus', emoji:'👏', cat:'party', play:()=>{ for(let i=0;i<26;i++) playNoise(i*.065+Math.random()*.05,.075,950+Math.random()*1500,'bandpass',.25+Math.random()*.15); } },
+        { id:'cheer', label:'Juichend publiek', emoji:'🙌', cat:'party', play:()=>{ for(let i=0;i<22;i++) playNoise(i*.08,.22,600+Math.random()*900,'bandpass',.18); [523.25,659.25,783.99].forEach((f,i)=>playTone(f,.05*i,.65,'sawtooth',.14,f*1.12)); } },
+        { id:'blower', label:'Party Toeter', emoji:'🥳', cat:'party', play:()=>{ playTone(280,0,.45,'sawtooth',.34,660); playTone(560,.02,.4,'square',.18,1320); } },
+        { id:'fanfare', label:'Fanfare', emoji:'👑', cat:'party', play:()=>{ [[523.25,0,.12],[659.25,.13,.12],[783.99,.26,.12],[1046.5,.4,.65]].forEach(([f,o,d])=>{ playTone(f,o,d,'triangle',.45); playTone(f*.5,o,d,'sawtooth',.2); }); } },
+        { id:'drumroll', label:'Trommelroffel', emoji:'🥢', cat:'party', play:()=>{ for(let i=0;i<18;i++) playNoise(i*.058,.04,1500,'bandpass',.18+i*.015); playNoise(1.06,.5,4200,'highpass',.52); } },
+        { id:'siren', label:'Party Sirene', emoji:'🚨', cat:'party', play:()=>{ for(let i=0;i<3;i++){ playTone(440,i*.45,.22,'sawtooth',.28,960); playTone(960,i*.45+.22,.22,'sawtooth',.28,440); } } },
+        { id:'firework', label:'Vuurwerk', emoji:'🎆', cat:'party', play:()=>{ playTone(350,0,.4,'sine',.28,1450); playNoise(.42,.45,650,'lowpass',.62); for(let i=0;i<14;i++) playNoise(.48+Math.random()*.45,.06,2600+Math.random()*2400,'highpass',.24); } },
+        { id:'gong', label:'Epische Gong', emoji:'🥁', cat:'party', play:()=>{ [98,128,155,204,290,412].forEach((f,i)=>playTone(f,0,2.5-i*.2,i%2===0?'sine':'triangle',.26)); playNoise(0,1.8,700,'lowpass',.35); } },
+        { id:'pop', label:'Ballon Pop', emoji:'🎈', cat:'party', play:()=>{ playNoise(0,.05,1800,'highpass',.62); playTone(260,0,.08,'sine',.68,45); } },
+        { id:'scratch', label:'Record Scratch', emoji:'💿', cat:'party', play:()=>{ playTone(920,0,.12,'sawtooth',.38,120); playTone(160,.12,.12,'sawtooth',.38,860); playNoise(0,.22,2200,'bandpass',.26); } },
         { id:'winerr', label:'Foutmelding', emoji:'⚠️', cat:'retro', play:()=>{ playTone(261.63,0,.22,'sawtooth',.28); playTone(207.65,0,.22,'sawtooth',.26); playTone(155.56,0,.24,'triangle',.42); } },
         { id:'shutdown', label:'PC Afsluiten', emoji:'💻', cat:'retro', play:()=>{ [[783.99,0,.28],[587.33,.24,.28],[440,.48,.32],[329.63,.72,.68]].forEach(([f,o,d])=>{ playTone(f,o,d,'triangle',.34); playTone(f*.5,o,d,'sine',.22); }); } },
         { id:'chatping', label:'Chat Ping', emoji:'🔔', cat:'retro', play:()=>{ playTone(622,0,.08,'sine',.52); playTone(932,.075,.14,'sine',.48); } },
@@ -1097,16 +1136,7 @@
         { id:'laser', label:'Disco Laser', emoji:'🔫', cat:'retro', play:()=>{ playTone(1600,0,.18,'square',.28,170); playTone(1850,.18,.18,'sawtooth',.28,150); } },
         { id:'ufo', label:'UFO Beam', emoji:'🛸', cat:'retro', play:()=>{ const ctx=getAudioCtx(); if(!ctx||!masterGain) return; const ts=sfxTimeScale(), fs=sfxFreqScale(); const o=ctx.createOscillator(), lfo=ctx.createOscillator(), lg=ctx.createGain(), g=ctx.createGain(), t0=ctx.currentTime; o.type='sine'; o.frequency.setValueAtTime(640*fs,t0); o.frequency.exponentialRampToValueAtTime(220*fs,t0+1*ts); lfo.frequency.value=11; lg.gain.value=140*fs; lfo.connect(lg); lg.connect(o.frequency); g.gain.setValueAtTime(.45,t0); g.gain.exponentialRampToValueAtTime(.0001,t0+1.05*ts); o.connect(g); g.connect(targetBus()); o.start(t0); lfo.start(t0); o.stop(t0+1.08*ts); lfo.stop(t0+1.08*ts); registerNode(o); registerNode(lfo); } },
         { id:'mystery', label:'Mysterie', emoji:'🕵️', cat:'retro', play:()=>{ [[440,0,.28],[659.25,.26,.28],[587.33,.52,.28],[739.99,.78,.55]].forEach(([f,o,d])=>playTone(f,o,d,'sine',.34,f*1.02)); } },
-        { id:'applause', label:'Applaus', emoji:'👏', cat:'party', play:()=>{ for(let i=0;i<26;i++) playNoise(i*.065+Math.random()*.05,.075,950+Math.random()*1500,'bandpass',.25+Math.random()*.15); } },
-        { id:'cheer', label:'Juichend publiek', emoji:'🙌', cat:'party', play:()=>{ for(let i=0;i<22;i++) playNoise(i*.08,.22,600+Math.random()*900,'bandpass',.18); [523.25,659.25,783.99].forEach((f,i)=>playTone(f,.05*i,.65,'sawtooth',.14,f*1.12)); } },
-        { id:'blower', label:'Party Toeter', emoji:'🥳', cat:'party', play:()=>{ playTone(280,0,.45,'sawtooth',.34,660); playTone(560,.02,.4,'square',.18,1320); } },
-        { id:'fanfare', label:'Fanfare', emoji:'👑', cat:'party', play:()=>{ [[523.25,0,.12],[659.25,.13,.12],[783.99,.26,.12],[1046.5,.4,.65]].forEach(([f,o,d])=>{ playTone(f,o,d,'triangle',.45); playTone(f*.5,o,d,'sawtooth',.2); }); } },
-        { id:'drumroll', label:'Trommelroffel', emoji:'🥢', cat:'party', play:()=>{ for(let i=0;i<18;i++) playNoise(i*.058,.04,1500,'bandpass',.18+i*.015); playNoise(1.06,.5,4200,'highpass',.52); } },
-        { id:'siren', label:'Party Sirene', emoji:'🚨', cat:'party', play:()=>{ for(let i=0;i<3;i++){ playTone(440,i*.45,.22,'sawtooth',.28,960); playTone(960,i*.45+.22,.22,'sawtooth',.28,440); } } },
-        { id:'firework', label:'Vuurwerk', emoji:'🎆', cat:'party', play:()=>{ playTone(350,0,.4,'sine',.28,1450); playNoise(.42,.45,650,'lowpass',.62); for(let i=0;i<14;i++) playNoise(.48+Math.random()*.45,.06,2600+Math.random()*2400,'highpass',.24); } },
-        { id:'gong', label:'Epische Gong', emoji:'🥁', cat:'party', play:()=>{ [98,128,155,204,290,412].forEach((f,i)=>playTone(f,0,2.5-i*.2,i%2===0?'sine':'triangle',.26)); playNoise(0,1.8,700,'lowpass',.35); } },
-        { id:'pop', label:'Ballon Pop', emoji:'🎈', cat:'party', play:()=>{ playNoise(0,.05,1800,'highpass',.62); playTone(260,0,.08,'sine',.68,45); } },
-        { id:'scratch', label:'Record Scratch', emoji:'💿', cat:'party', play:()=>{ playTone(920,0,.12,'sawtooth',.38,120); playTone(160,.12,.12,'sawtooth',.38,860); playNoise(0,.22,2200,'bandpass',.26); } },
+        { id:'badumtss', label:'Ba Dum Tss', emoji:'🥁', cat:'funny', tag:'GRAP', play:()=>{ playTone(180,0,.12,'triangle',.72,80); playNoise(0,.08,1200,'highpass',.35); playTone(135,.2,.16,'triangle',.76,52); playNoise(.2,.11,900,'bandpass',.3); playNoise(.42,.62,5200,'highpass',.42); } },
         { id:'duck', label:'Gekke Piep', emoji:'🦆', cat:'funny', play:()=>{ playTone(620,0,.13,'sawtooth',.34,1220); playTone(540,.16,.15,'sawtooth',.34,980); } },
         { id:'sadtrombone', label:'Sad Trombone', emoji:'📉', cat:'funny', play:()=>{ playTone(293.66,0,.28,'sawtooth',.32,286); playTone(277.18,.32,.28,'sawtooth',.32,270); playTone(261.63,.64,.28,'sawtooth',.32,255); playTone(246.94,.96,.72,'sawtooth',.36,215); } },
         { id:'dundundun', label:'Dun Dun Dun!', emoji:'🎭', cat:'funny', play:()=>{ [[146.83,0,.28],[138.59,.32,.28],[110,.66,.95]].forEach(([f,o,d])=>{ playTone(f,o,d,'sawtooth',.38); playTone(f*2,o,d,'sawtooth',.2); }); } },
@@ -1116,8 +1146,11 @@
         { id:'awooga', label:'Awooga Horn', emoji:'🚗', cat:'funny', play:()=>{ playTone(230,0,.24,'sawtooth',.34,590); playTone(590,.22,.35,'sawtooth',.34,210); playTone(240,.58,.24,'sawtooth',.34,620); playTone(620,.8,.42,'sawtooth',.34,195); } }
       ];
 
-      let favSounds = readJson('fav_sounds', ['faaah', 'patrickNo', 'vineboom', 'metalpipe']);
+      const validSoundIds = new Set(SOUNDS.map((s) => s.id));
+      let favSounds = readJson('fav_sounds', ['airhorn', 'fanfare', 'levelup', 'applause']);
       if (!Array.isArray(favSounds)) favSounds = [];
+      favSounds = favSounds.filter((id) => validSoundIds.has(id));
+      setStore('fav_sounds', JSON.stringify(favSounds));
       let activeSoundCat = 'all';
 
       function triggerSound(id, useFx) {
@@ -1154,7 +1187,7 @@
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'sound-btn' + (s.cat === 'meme' ? ' meme-highlight' : '');
+        btn.className = 'sound-btn';
         btn.setAttribute('data-sound', s.id);
         if (idx < 9) { const kh = document.createElement('span'); kh.className = 'key-hint'; kh.textContent = String(idx + 1); btn.appendChild(kh); }
         const em = document.createElement('span'); em.className = 'emoji'; em.textContent = s.emoji;
@@ -1181,26 +1214,12 @@
         p.classList.add('active'); activeSoundCat = p.getAttribute('data-cat-filter'); filterSoundboard();
       }));
       soundSearch.addEventListener('input', filterSoundboard);
-      byId('btnRandomMeme').addEventListener('click', () => {
+      byId('btnRandomSound').addEventListener('click', () => {
         const pool = activeSoundCat === 'fav' && favSounds.length ? favSounds : SOUNDS.map((s) => s.id);
         const pick = pool[Math.floor(Math.random() * pool.length)];
         const obj = SOUNDS.find((x) => x.id === pick);
         triggerSound(pick, true); showToast(`Verrassing: ${obj ? obj.label : pick}!`);
       });
-
-      /* ================= STEM-MEME MAKER ================= */
-      byId('ttsPitch').addEventListener('input', (e) => byId('ttsPitchVal').textContent = Number(e.target.value).toFixed(2));
-      byId('ttsRate').addEventListener('input', (e) => byId('ttsRateVal').textContent = Number(e.target.value).toFixed(2));
-      byId('btnTtsSpeak').addEventListener('click', () => {
-        const t = byId('ttsText').value.trim(); if (!t) return;
-        speakMeme(t, byId('ttsPitch').value, byId('ttsRate').value, 'nl');
-      });
-      document.querySelectorAll('.tts-preset').forEach((b) => b.addEventListener('click', () => {
-        const t = b.getAttribute('data-text'), p = b.getAttribute('data-pitch'), r = b.getAttribute('data-rate');
-        byId('ttsText').value = t; byId('ttsPitch').value = p; byId('ttsRate').value = r;
-        byId('ttsPitchVal').textContent = Number(p).toFixed(2); byId('ttsRateVal').textContent = Number(r).toFixed(2);
-        speakMeme(t, p, r, t.toLowerCase().includes('faa') || t.toLowerCase().includes('leedle') ? 'en' : 'nl');
-      }));
 
       /* ================= EIGEN MP3/WAV UPLOADER (IndexedDB) ================= */
       const IDB_NAME = 'pw26_custom_audio_db', IDB_STORE = 'clips';
@@ -1269,7 +1288,7 @@
       });
       renderClips();
 
-      /* ================= NIEUW: DJ DRUM MACHINE (8-STAPS) ================= */
+      /* ================= DJ DRUM MACHINE ================= */
       const DRUM_ROWS = ['Kick', 'Snare', 'Hi-Hat', 'Clap', 'Bass'];
       const DEFAULT_DRUM = [
         [1,0,0,0,1,0,0,0],
@@ -1464,10 +1483,192 @@
         dropTimer = setInterval(() => {
           n -= 1;
           if (n > 0) { byId('dropNumber').textContent = String(n); playTone(440 + (5 - n) * 90, 0, .16, 'square', .34); }
-          else { clearInterval(dropTimer); dropTimer = null; byId('dropNumber').textContent = 'BOOM!'; byId('dropText').textContent = 'HAPPY BIRTHDAY!'; triggerSound('airhorn', false); triggerSound('vineboom', false); fireConfetti(180); fireFireworksShow(5); fireEmojiRain(30); startTrack('hbRemix', false); setTimeout(() => byId('dropOverlay').classList.remove('active'), 2600); }
+          else { clearInterval(dropTimer); dropTimer = null; byId('dropNumber').textContent = 'FEEST!'; byId('dropText').textContent = 'HAPPY BIRTHDAY!'; triggerSound('airhorn', false); triggerSound('fanfare', false); fireConfetti(180); fireFireworksShow(5); fireEmojiRain(30); startTrack('hbRemix', false); setTimeout(() => byId('dropOverlay').classList.remove('active'), 2600); }
         }, 880);
       }
       byId('btnStartDrop').addEventListener('click', startPartyDrop); byId('btnCancelDrop').addEventListener('click', cancelDrop);
+
+      /* ================= NIEUW (STIL): EMOJI MEMORY ================= */
+      const MEM_EMOJIS = ['🎈','🎂','🎁','🎉','🥳','🎸','🍕','⭐'];
+      let memCards = [], memFlipped = [], memLocked = false, memMoves = 0, memPairs = 0;
+      let memBest = Number(getStore('mem_best', '0')) || 0;
+      if (memBest > 0) byId('memBest').textContent = `${memBest}`;
+      function initMemory() {
+        memCards = MEM_EMOJIS.concat(MEM_EMOJIS).sort(() => Math.random() - 0.5).map((em, i) => ({ id:i, em, flipped:false, matched:false }));
+        memFlipped = []; memLocked = false; memMoves = 0; memPairs = 0;
+        byId('memMoves').textContent = '0'; byId('memPairs').textContent = '0/8';
+        renderMemory();
+      }
+      function renderMemory() {
+        const g = byId('memGrid'); g.textContent = '';
+        memCards.forEach((c, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'mem-card' + (c.matched ? ' matched' : c.flipped ? ' flipped' : '');
+          b.textContent = (c.flipped || c.matched) ? c.em : '?';
+          b.setAttribute('aria-label', c.flipped || c.matched ? c.em : 'Verborgen kaart');
+          b.addEventListener('click', () => {
+            if (memLocked || c.flipped || c.matched) return;
+            c.flipped = true; memFlipped.push(idx); renderMemory();
+            if (memFlipped.length === 2) {
+              memLocked = true; memMoves += 1; byId('memMoves').textContent = String(memMoves);
+              const [i1, i2] = memFlipped;
+              if (memCards[i1].em === memCards[i2].em) {
+                memCards[i1].matched = memCards[i2].matched = true;
+                memPairs += 1; byId('memPairs').textContent = `${memPairs}/8`;
+                memFlipped = []; memLocked = false; renderMemory();
+                if (memPairs === 8) {
+                  if (!memBest || memMoves < memBest) { memBest = memMoves; setStore('mem_best', memBest); byId('memBest').textContent = String(memBest); }
+                  fireConfetti(100); showToast(`Gewonnen in ${memMoves} zetten!`);
+                }
+              } else {
+                setTimeout(() => {
+                  memCards[i1].flipped = memCards[i2].flipped = false;
+                  memFlipped = []; memLocked = false; renderMemory();
+                }, 680);
+              }
+            }
+          });
+          g.appendChild(b);
+        });
+      }
+      byId('btnMemStart').addEventListener('click', initMemory);
+      initMemory();
+
+      /* ================= NIEUW (STIL): BOTER, KAAS & EIEREN ================= */
+      const TTT_WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      let tttState = Array(9).fill(''), tttTurn = 'X', tttOver = false, tttWinLine = [];
+      let tttScores = readJson('ttt_scores', { X:0, O:0 });
+      function drawTtt() {
+        byId('tttScoreX').textContent = String(tttScores.X || 0);
+        byId('tttScoreO').textContent = String(tttScores.O || 0);
+        byId('tttTurn').textContent = tttOver ? 'Klaar' : tttTurn;
+        const b = byId('tttBoard'); b.textContent = '';
+        tttState.forEach((v, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ttt-cell' + (v === 'X' ? ' x-mark' : v === 'O' ? ' o-mark' : '') + (tttWinLine.includes(i) ? ' win-cell' : '');
+          btn.textContent = v;
+          btn.setAttribute('aria-label', `Vak ${i + 1}`);
+          btn.addEventListener('click', () => {
+            if (tttOver || tttState[i]) return;
+            tttState[i] = tttTurn;
+            const win = TTT_WINS.find(([a, c, d]) => tttState[a] && tttState[a] === tttState[c] && tttState[a] === tttState[d]);
+            if (win) {
+              tttOver = true; tttWinLine = win; tttScores[tttTurn] = (tttScores[tttTurn] || 0) + 1;
+              setStore('ttt_scores', JSON.stringify(tttScores));
+              fireConfetti(70); showToast(`Speler ${tttTurn} wint!`);
+            } else if (tttState.every(Boolean)) {
+              tttOver = true; showToast('Gelijkspel!');
+            } else {
+              tttTurn = tttTurn === 'X' ? 'O' : 'X';
+            }
+            drawTtt();
+          });
+          b.appendChild(btn);
+        });
+      }
+      byId('btnTttReset').addEventListener('click', () => { tttState = Array(9).fill(''); tttTurn = 'X'; tttOver = false; tttWinLine = []; drawTtt(); });
+      byId('btnTttClearScores').addEventListener('click', () => { tttScores = { X:0, O:0 }; setStore('ttt_scores', JSON.stringify(tttScores)); drawTtt(); showToast('Score gewist.'); });
+      drawTtt();
+
+      /* ================= NIEUW (STIL): PARTY TRIVIA QUIZ ================= */
+      const TRIVIA = [
+        { q:'Hoeveel poten heeft een spin?', opts:['6','8','10','12'], a:'8' },
+        { q:'Wat is de grootste planeet van ons zonnestelsel?', opts:['Mars','Aarde','Jupiter','Saturnus'], a:'Jupiter' },
+        { q:'Welke kleur krijg je als je blauw en geel mengt?', opts:['Paars','Groen','Oranje','Bruin'], a:'Groen' },
+        { q:'Hoeveel minuten zitten er in 2 uur en een kwartier?', opts:['120','125','135','150'], a:'135' },
+        { q:'Welk land staat bekend om piramides en de sfinx?', opts:['Griekenland','Egypte','Peru','Italië'], a:'Egypte' },
+        { q:'Wat is het hoogste dier ter wereld?', opts:['Olifant','Giraf','Struisvogel','Kameel'], a:'Giraf' },
+        { q:'Hoeveel dagen heeft een schrikkeljaar?', opts:['364','365','366','367'], a:'366' },
+        { q:'Wat is de hoofdstad van België?', opts:['Antwerpen','Gent','Brussel','Luik'], a:'Brussel' },
+        { q:'Welke oceaan is de grootste op aarde?', opts:['Atlantische Oceaan','Indische Oceaan','Stille Oceaan','Noordelijke IJszee'], a:'Stille Oceaan' },
+        { q:'Hoeveel kanten heeft een zeshoek?', opts:['5','6','7','8'], a:'6' },
+        { q:'Welk instrument heeft standaard 88 toetsen?', opts:['Gitaar','Piano','Viool','Trompet'], a:'Piano' },
+        { q:'Hoeveel spelers per voetbalteam staan er tegelijk op het veld?', opts:['9','10','11','12'], a:'11' }
+      ];
+      let trScore = 0, trStreak = 0, trBest = Number(getStore('trivia_best', '0')) || 0, trLastIdx = -1, trActive = null;
+      byId('triviaBest').textContent = String(trBest);
+      function loadTrivia() {
+        let i = Math.floor(Math.random() * TRIVIA.length);
+        if (TRIVIA.length > 1 && i === trLastIdx) i = (i + 1) % TRIVIA.length;
+        trLastIdx = i; trActive = TRIVIA[i];
+        byId('triviaQ').textContent = trActive.q;
+        byId('triviaMsg').textContent = 'Kies het juiste antwoord!';
+        const box = byId('triviaOpts'); box.textContent = '';
+        trActive.opts.slice().sort(() => Math.random() - 0.5).forEach((opt) => {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            if (!trActive) return;
+            const ok = opt === trActive.a;
+            if (ok) {
+              trScore += 1; trStreak += 1;
+              if (trScore > trBest) { trBest = trScore; setStore('trivia_best', trBest); byId('triviaBest').textContent = String(trBest); }
+              byId('triviaMsg').textContent = `Juist! (${trActive.a})`; btn.className = 'btn-ok'; fireConfetti(40);
+            } else {
+              trStreak = 0; byId('triviaMsg').textContent = `Helaas! Het juiste antwoord was: ${trActive.a}`; btn.className = 'btn-danger';
+            }
+            byId('triviaScore').textContent = String(trScore); byId('triviaStreak').textContent = String(trStreak);
+            trActive = null; Array.from(box.children).forEach((el) => { el.disabled = true; });
+          });
+          box.appendChild(btn);
+        });
+      }
+      byId('btnTriviaNext').addEventListener('click', loadTrivia);
+
+      /* ================= NIEUW (STIL): DOBBELSTENEN & MUNTJE ================= */
+      byId('btnRollDice').addEventListener('click', () => {
+        const two = byId('diceTwo').checked, tray = byId('diceTray'); tray.textContent = '';
+        const vals = [];
+        for (let i = 0; i < (two ? 2 : 1); i++) {
+          const v = 1 + Math.floor(Math.random() * 6); vals.push(v);
+          const d = document.createElement('div'); d.className = 'die-box rolling'; d.textContent = String(v);
+          tray.appendChild(d);
+        }
+        byId('diceSum').textContent = two ? `Totaal: ${vals[0] + vals[1]} (${vals[0]} + ${vals[1]})` : `Gegooid: ${vals[0]}`;
+      });
+      byId('btnFlipCoin').addEventListener('click', () => {
+        const coin = byId('coinResult');
+        const isHeads = Math.random() < 0.5;
+        coin.classList.remove('flipping'); void coin.offsetWidth;
+        coin.className = 'coin-disc flipping' + (isHeads ? '' : ' tails');
+        coin.textContent = isHeads ? 'KOP' : 'MUNT';
+      });
+
+      /* ================= NIEUW (STIL): PICTIONARY TEKENBORD ================= */
+      const dCanvas = byId('drawCanvas'), dCtx = dCanvas.getContext('2d');
+      let drawing = false, erasing = false;
+      function fillDrawBg() { dCtx.fillStyle = '#ffffff'; dCtx.fillRect(0, 0, dCanvas.width, dCanvas.height); }
+      fillDrawBg();
+      function getDrawPos(e) {
+        const r = dCanvas.getBoundingClientRect();
+        return { x: (e.clientX - r.left) * (dCanvas.width / r.width), y: (e.clientY - r.top) * (dCanvas.height / r.height) };
+      }
+      dCanvas.addEventListener('pointerdown', (e) => {
+        drawing = true; dCanvas.setPointerCapture(e.pointerId);
+        const p = getDrawPos(e);
+        dCtx.beginPath(); dCtx.moveTo(p.x, p.y);
+      });
+      dCanvas.addEventListener('pointermove', (e) => {
+        if (!drawing) return;
+        const p = getDrawPos(e);
+        dCtx.lineCap = 'round'; dCtx.lineJoin = 'round';
+        dCtx.lineWidth = Number(byId('drawSize').value) * (erasing ? 2.5 : 1);
+        dCtx.strokeStyle = erasing ? '#ffffff' : byId('drawColor').value;
+        dCtx.lineTo(p.x, p.y); dCtx.stroke();
+      });
+      function stopDrawing() { drawing = false; dCtx.closePath(); }
+      dCanvas.addEventListener('pointerup', stopDrawing);
+      dCanvas.addEventListener('pointercancel', stopDrawing);
+      byId('btnDrawEraser').addEventListener('click', (e) => {
+        erasing = !erasing; e.currentTarget.textContent = erasing ? 'Gum: Aan' : 'Gum: Uit';
+        e.currentTarget.className = erasing ? 'btn-cyan btn-small' : 'btn-small';
+      });
+      byId('btnDrawClear').addEventListener('click', fillDrawBg);
+      byId('btnDrawSave').addEventListener('click', () => {
+        const a = document.createElement('a'); a.href = dCanvas.toDataURL('image/png'); a.download = 'pictionary-tekening.png';
+        document.body.appendChild(a); a.click(); a.remove(); showToast('Tekening gedownload!');
+      });
 
       /* ================= BALLONNEN-RUSH ================= */
       let gameTimer = null, gameSpawner = null, gameRunning = false, gScore = 0, gTime = 30;
@@ -1492,7 +1693,7 @@
         b.style.top = `${Math.floor(Math.random() * Math.max(10, ar.clientHeight - 66))}px`;
         b.addEventListener('click', () => {
           if (!gameRunning || !b.parentNode) return; b.remove();
-          if (bomb) { gScore = Math.max(0, gScore - 2); triggerSound('bonk', false); } else if (gold) { gScore += 3; triggerSound('coin', false); } else { gScore += 1; triggerSound('pop', false); }
+          if (bomb) { gScore = Math.max(0, gScore - 2); triggerSound('buzzer', false); } else if (gold) { gScore += 3; triggerSound('coin', false); } else { gScore += 1; triggerSound('pop', false); }
           byId('gameScore').textContent = String(gScore);
         });
         ar.appendChild(b); setTimeout(() => { if (b.parentNode) b.remove(); }, gold ? 1200 : 1900);
@@ -1507,7 +1708,7 @@
       byId('btnStopGame').addEventListener('click', () => stopBalloonGame(false));
 
       /* ================= RAD VAN FORTUIN ================= */
-      const DEFAULT_WHEEL = ['Doe een gekke dansmove','Kies het volgende liedje','Praat 30 sec als robot','Geef iedereen een compliment','FAAAAH-solo!','Groepspose voor foto','Beatbox 10 seconden','Vertel je beste mop','Noem 3 coole snacks'];
+      const DEFAULT_WHEEL = ['Doe een gekke dansmove','Kies het volgende liedje','Praat 30 sec als robot','Geef iedereen een compliment','Verzin een feestkreet!','Groepspose voor foto','Beatbox 10 seconden','Vertel je beste mop','Noem 3 coole snacks'];
       let wheelItems = readJson('wheel_items', null);
       if (!Array.isArray(wheelItems) || wheelItems.length < 2) wheelItems = DEFAULT_WHEEL.slice();
       const wheelInput = byId('wheelInput'), wCanvas = byId('wheelCanvas'), wCtx = wCanvas.getContext('2d');
@@ -1550,7 +1751,7 @@
       byId('btnResetWheel').addEventListener('click', () => { wheelItems = DEFAULT_WHEEL.slice(); wheelInput.value = wheelItems.join('\n'); setStore('wheel_items', JSON.stringify(wheelItems)); currentRot = 0; drawWheel(); });
       drawWheel();
 
-      /* ================= NIEUW: LIVE MUZIEK-QUIZ ================= */
+      /* ================= LIVE MUZIEK-QUIZ ================= */
       const QUIZ_SONGS = [
         { name:'Happy Birthday', notes:[[392,.22],[392,.14],[440,.28],[392,.28],[523.25,.28],[493.88,.48]] },
         { name:'Vader Jacob', notes:[[261.63,.24],[293.66,.24],[329.63,.24],[261.63,.24],[261.63,.24],[293.66,.24],[329.63,.24],[261.63,.24]] },
@@ -1595,7 +1796,7 @@
       }
       byId('btnQuizPlay').addEventListener('click', () => { if (qCurrent) playQuizMelody(qCurrent); else startQuizRound(); });
 
-      /* ================= NIEUW: SIMON SAYS ================= */
+      /* ================= SIMON SAYS ================= */
       const SIMON_FREQS = [261.63, 329.63, 392.00, 523.25];
       let simonSeq = [], simonIdx = 0, simonAccept = false, simonTimers = [], simonBest = Number(getStore('simon_best', '0')) || 0;
       byId('simonBest').textContent = String(simonBest);
@@ -1633,7 +1834,7 @@
       }));
       byId('btnSimonStart').addEventListener('click', () => { clearSimonTimers(); getAudioCtx(); simonSeq = []; nextSimonRound(); });
 
-      /* ================= NIEUW: REACTIETEST ================= */
+      /* ================= REACTIETEST ================= */
       const reactBox = byId('reactBox');
       let reactState = 'idle', reactTimer = null, reactGoAt = 0, reactTries = 0, reactBest = Number(getStore('react_best', '0')) || 0;
       if (reactBest > 0) byId('reactBest').textContent = `${reactBest} ms`;
@@ -1642,7 +1843,7 @@
           reactState = 'waiting'; reactBox.className = 'waiting'; reactBox.textContent = 'Wacht op GROEN... niet te vroeg!';
           reactTimer = setTimeout(() => { reactState = 'go'; reactGoAt = performance.now(); reactBox.className = 'go'; reactBox.textContent = 'KLIK NU!'; playTone(880, 0, .09, 'sine', .45); }, 1500 + Math.random() * 2800);
         } else if (reactState === 'waiting') {
-          clearTimeout(reactTimer); reactState = 'done'; reactBox.className = ''; reactBox.textContent = 'Te vroeg! Klik om opnieuw te proberen.'; triggerSound('bonk', false);
+          clearTimeout(reactTimer); reactState = 'done'; reactBox.className = ''; reactBox.textContent = 'Te vroeg! Klik om opnieuw te proberen.'; triggerSound('buzzer', false);
         } else if (reactState === 'go') {
           const ms = Math.round(performance.now() - reactGoAt); reactState = 'done'; reactTries += 1;
           reactBox.className = ''; reactBox.textContent = `${ms} ms! Klik om nog een keer te spelen.`;
@@ -1654,7 +1855,7 @@
       reactBox.addEventListener('click', handleReact);
       reactBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleReact(); } });
 
-      /* ================= NIEUW: NEON LICHTKRANT ================= */
+      /* ================= NEON LICHTKRANT ================= */
       const bannerOverlay = byId('bannerOverlay'), bannerMarquee = byId('bannerMarquee');
       function openBanner() {
         const txt = byId('bannerTextInput').value.trim() || 'HAPPY BIRTHDAY!';
@@ -1666,7 +1867,7 @@
       byId('btnOpenBanner').addEventListener('click', openBanner);
       byId('btnCloseBanner').addEventListener('click', () => bannerOverlay.classList.remove('active'));
 
-      /* ================= NIEUW: NAAM-TREKKER & TEAM-MAKER ================= */
+      /* ================= NAAM-TREKKER & TEAM-MAKER ================= */
       const guestInput = byId('guestInput'), pickerResult = byId('pickerResult'), btnApplyTeams = byId('btnApplyTeams');
       guestInput.value = getStore('guests', 'Sam\nAlex\nNoah\nMila');
       guestInput.addEventListener('input', () => setStore('guests', guestInput.value));
@@ -1705,8 +1906,8 @@
       const JOKES = ['Waarom neemt een skelet nooit taart? Omdat hij er geen maag voor heeft!','Wat zegt een ballon tegen een andere ballon? Pas op voor die cactus...','Hoe weet je dat het een goed feestje is? Als de confetti volgende maand nog in je sok zit.','Waarom was de kaars verdrietig? Iedereen wilde hem uitblazen!','Wat is het favoriete liedje van een DJ? Happy Beat-day!','Waarom at de computer zijn taart snel op? Heel veel bytes!'];
       const COMPLIMENTS = ['Jij brengt automatisch de beste sfeer in de kamer!','Officieel hoofd-DJ van vandaag!','Zelfs de confetti wordt blij van jou!','Level omhoog: onbeperkte party-energie!'];
       const TRUTHS = ['Wat is het grappigste dat je op een feestje meemaakte?','Welk liedje mag 10 keer achter elkaar op?','Welke snack mag nooit ontbreken?','Wie hier overleeft het langst in een zombie-game?'];
-      const DARES = ['Doe 10 sec je beste slow-motion loopje!','Praat tot je volgende beurt als nieuwslezer.','Speel een lucht-drumsolo!','Doe één meme-geluid na met je eigen stem!'];
-      const GROUPS = ['Muziek-Stop: zodra muziek stopt staat iedereen stokstijf!','Snelle 3: noem binnen 5 sec een dier, snack of game — geen herhaling!','Meme-battle: wie wint het luidste applaus?'];
+      const DARES = ['Doe 10 sec je beste slow-motion loopje!','Praat tot je volgende beurt als nieuwslezer.','Speel een lucht-drumsolo!','Doe een robotstem na voor 10 seconden!'];
+      const GROUPS = ['Muziek-Stop: zodra muziek stopt staat iedereen stokstijf!','Snelle 3: noem binnen 5 sec een dier, snack of game — geen herhaling!','Standbeeld-dans: zodra iemand KLAP roept bevries je!'];
       const lastMap = {};
       function showRandom(k, arr, pref, snd) {
         let i = Math.floor(Math.random() * arr.length); if (arr.length > 1 && i === lastMap[k]) i = (i + 1) % arr.length;
@@ -1714,7 +1915,7 @@
       }
       byId('btnJoke').addEventListener('click', () => showRandom('j', JOKES, 'Mop: ', 'badumtss'));
       byId('btnCompliment').addEventListener('click', () => { showRandom('c', COMPLIMENTS, 'Compliment: ', 'fanfare'); fireConfetti(50); });
-      byId('btnTruth').addEventListener('click', () => showRandom('t', TRUTHS, 'Waarheid: ', 'vineboom'));
+      byId('btnTruth').addEventListener('click', () => showRandom('t', TRUTHS, 'Waarheid: ', 'mystery'));
       byId('btnDare').addEventListener('click', () => showRandom('d', DARES, 'Doen: ', 'drumroll'));
       byId('btnGroupGame').addEventListener('click', () => showRandom('g', GROUPS, 'Groepsspel: ', 'cheer'));
 
@@ -1747,7 +1948,7 @@
       });
       renderTeams();
 
-      /* ================= NIEUW: PARTY TIMER & TAART-ALARM ================= */
+      /* ================= PARTY TIMER & TAART-ALARM ================= */
       let timerLeft = 300, timerIv = null;
       function drawTimer() { byId('timerDisplay').textContent = `${pad2(Math.floor(timerLeft / 60))}:${pad2(timerLeft % 60)}`; }
       function stopPartyTimer(reset) {
@@ -1849,7 +2050,7 @@
       });
       renderFriends();
 
-      /* ================= NIEUW: FEEST-CHECKLIST & BACKUP ================= */
+      /* ================= FEEST-CHECKLIST & BACKUP ================= */
       const DEF_CHECK = [{ text:'Muziekbox opladen', done:false }, { text:'Snacks & drankjes klaarzetten', done:false }, { text:'Taart / kaarsjes checken', done:false }, { text:'Slingers & sfeerverlichting aan', done:false }];
       function renderChecklist() {
         const items = readJson('checklist', DEF_CHECK), ul = byId('checkList'); ul.textContent = '';
@@ -1973,13 +2174,7 @@
         const now = Date.now(); if (now - lastCmd < 1100) return;
         const hit = (fn, m) => { lastCmd = now; fn(); vStat.textContent = m; };
         if (/\b(birthday|birday|bday|verjaardag)\b/.test(t)) hit(() => triggerBirthday(true), 'Herkend: BIRTHDAY!');
-        else if (/\b(fa+h+|fa+)\b/.test(t)) hit(() => triggerSound('faaah', true), 'Herkend: FAAAAH!');
-        else if (/\b(patrick)\b/.test(t)) hit(() => triggerSound('patrickNo', true), 'Herkend: PATRICK!');
-        else if (/\b(boom|boem|vine)\b/.test(t)) hit(() => triggerSound('vineboom', true), 'Herkend: BOOM!');
-        else if (/\b(pijp|pipe|metaal)\b/.test(t)) hit(() => triggerSound('metalpipe', true), 'Herkend: PIJP!');
-        else if (/\b(bonk)\b/.test(t)) hit(() => triggerSound('bonk', true), 'Herkend: BONK!');
-        else if (/\b(bruh+|bro)\b/.test(t)) hit(() => triggerSound('bruh', true), 'Herkend: BRUH!');
-        else if (/\b(random|verrassing)\b/.test(t)) hit(() => byId('btnRandomMeme').click(), 'Herkend: RANDOM!');
+        else if (/\b(random|verrassing)\b/.test(t)) hit(() => byId('btnRandomSound').click(), 'Herkend: RANDOM!');
         else if (/\b(beat|drum)\b/.test(t)) hit(() => { if (!drumRunning) startDrum(); }, 'Herkend: BEAT!');
         else if (/\b(banner|lichtkrant)\b/.test(t)) hit(openBanner, 'Herkend: LICHTKRANT!');
         else if (/\b(stop|uit|stil)\b/.test(t)) hit(() => { stopAllAudio(); triggerLedOff(); }, 'Herkend: STOP!');
