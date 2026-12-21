@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verjaardag Party Dashboard</title>
+  <style>
+    :root {
+      --bg-dark: #090514;
+      --bg-card: rgba(20, 12, 42, 0.86);
+      --bg-card-strong: rgba(28, 16, 56, 0.94);
+      --border-glow: rgba(255, 45, 198, 0.35);
+      --neon-purple: #a855f7;
+      --neon-magenta: #ff2dc6;
+      --neon-cyan: #22d3ee;
+      --neon-gold: #fbbf24;
+      --neon-green: #34d399;
+      --neon-red: #fb7185;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --radius: 20px;
+      --shadow-card: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 24px rgba(168, 85, 247, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.28), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(255, 45, 198, 0.24), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(34, 211, 238, 0.2), transparent 45%),
+        var(--bg-dark);
+      overflow-x: hidden;
+      transition: background 0.35s ease;
+    }
+
+    /* Scherm-disco lichtmodi */
+    body.disco-rainbow::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      background: linear-gradient(125deg, #a855f7, #ff2dc6, #22d3ee, #fbbf24, #34d399, #a855f7);
+      background-size: 400% 400%;
+      animation: rainbowShift 9s ease infinite;
+    }
+
+    body.disco-fast::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+      animation: fastDisco 0.6s linear infinite;
+    }
+
+    @keyframes rainbowShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fastDisco {
+      0% { background: rgba(255, 45, 198, 0.55); }
+      25% { background: rgba(34, 211, 238, 0.55); }
+      50% { background: rgba(251, 191, 36, 0.55); }
+      75% { background: rgba(168, 85, 247, 0.55); }
+      100% { background: rgba(52, 211, 153, 0.55); }
+    }
+
+    /* Fullscreen confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Ballonnen container */
+    #balloon-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 55;
+      overflow: hidden;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      width: 58px;
+      height: 74px;
+      border-radius: 50% 50% 46% 46%;
+      cursor: pointer;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: inset -8px -10px 18px rgba(0,0,0,0.28), 0 8px 18px rgba(0,0,0,0.35);
+      animation: floatUp linear forwards;
+      transition: transform 0.12s ease;
+      user-select: none;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      width: 2px;
+      height: 26px;
+      background: rgba(255, 255, 255, 0.6);
+      transform: translateX(-50%);
+    }
+
+    .balloon:active {
+      transform: scale(1.25);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(-4deg); opacity: 0.96; }
+      50% { transform: translateY(-55vh) rotate(5deg); opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(-6deg); opacity: 0.9; }
+    }
+
+    /* Aftel-overlay */
+    #countdown-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 5, 20, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      font-weight: 900;
+      font-size: clamp(4.5rem, 18vw, 11rem);
+      text-align: center;
+      color: var(--neon-gold);
+      text-shadow: 0 0 30px rgba(251, 191, 36, 0.8), 0 0 60px rgba(255, 45, 198, 0.65);
+    }
+
+    #countdown-overlay.active {
+      display: flex;
+      animation: popScale 0.45s ease;
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.45); opacity: 0; }
+      65% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Hoofdcontainer */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-bottom: 48px;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        padding: 24px;
+        gap: 22px;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(12px);
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 24px;
+      }
+    }
+
+    /* Header / Banner */
+    .hero-card {
+      text-align: center;
+      border-color: rgba(255, 45, 198, 0.35);
+      background: linear-gradient(145deg, rgba(35, 14, 68, 0.92), rgba(16, 12, 38, 0.92));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .neon-title {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--neon-gold), var(--neon-magenta), var(--neon-cyan), var(--neon-gold));
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: titleGlow 6s linear infinite;
+      filter: drop-shadow(0 0 18px rgba(255, 45, 198, 0.35));
+    }
+
+    @keyframes titleGlow {
+      to { background-position: 250% center; }
+    }
+
+    .hero-subtitle {
+      margin: 8px auto 16px;
+      color: var(--text-muted);
+      font-size: clamp(0.98rem, 2.5vw, 1.15rem);
+      max-width: 680px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(64px, 1fr));
+      gap: 10px;
+      max-width: 520px;
+      margin: 14px auto 18px;
+    }
+
+    .time-box {
+      background: rgba(9, 5, 20, 0.65);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 16px;
+      padding: 10px 6px;
+    }
+
+    .time-val {
+      display: block;
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      font-weight: 800;
+      color: var(--neon-cyan);
+    }
+
+    .time-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Knoppen algemeen */
+    button, .btn {
+      font-family: inherit;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      min-height: 46px;
+      cursor: pointer;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.96rem;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      min-height: 40px;
+      font-size: 0.88rem;
+      border-radius: 12px;
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #0891b2, #22d3ee);
+      color: #06121b;
+      border: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #fbbf24);
+      color: #1c1002;
+      border: none;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #e11d48, #fb7185);
+      border: none;
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.4);
+    }
+
+    /* Hoofdgrid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    /* Birthday mode & Spraak */
+    .birthday-cta {
+      width: 100%;
+      min-height: 92px;
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      border-radius: 22px;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      background: linear-gradient(135deg, var(--neon-magenta), var(--neon-purple), var(--neon-cyan));
+      background-size: 200% 200%;
+      box-shadow: 0 0 28px rgba(255, 45, 198, 0.55), 0 0 48px rgba(34, 211, 238, 0.25);
+      animation: ctaPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes ctaPulse {
+      0%, 100% { box-shadow: 0 0 26px rgba(255, 45, 198, 0.55), 0 0 44px rgba(34, 211, 238, 0.25); }
+      50% { box-shadow: 0 0 38px rgba(251, 191, 36, 0.72), 0 0 60px rgba(255, 45, 198, 0.55); }
+    }
+
+    .mic-btn {
+      width: 100%;
+      min-height: 60px;
+      font-size: 1.08rem;
+      background: linear-gradient(135deg, #4c1d95, #7e22ce);
+      border: 1px solid rgba(168, 85, 247, 0.65);
+      margin-top: 12px;
+    }
+
+    .mic-btn.listening {
+      background: linear-gradient(135deg, #be123c, #ff2dc6);
+      box-shadow: 0 0 26px rgba(255, 45, 198, 0.8);
+      animation: micPulse 1s infinite;
+    }
+
+    @keyframes micPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .status-pill {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(9, 5, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.94rem;
+      color: var(--text-main);
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.22);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #f3e8ff;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="datetime-local"],
+    select {
+      flex: 1;
+      min-width: 180px;
+      background: rgba(9, 5, 20, 0.8);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.22);
+    }
+
+    /* Section titels */
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+    }
+
+    /* Soundboard */
+    .sound-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(9, 5, 20, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 190px;
+      font-size: 0.92rem;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--neon-magenta);
+      cursor: pointer;
+    }
+
+    .sound-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .sound-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .pad-btn {
+      min-height: 82px;
+      flex-direction: column;
+      gap: 6px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-size: 0.94rem;
+      text-align: center;
+      padding: 12px 10px;
+      line-height: 1.2;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pad-btn .emoji {
+      font-size: 1.65rem;
+    }
+
+    .pad-btn.hit {
+      animation: padFlash 0.35s ease;
+    }
+
+    @keyframes padFlash {
+      0% { transform: scale(0.93); filter: brightness(1.6); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+
+    .pad-pink { background: linear-gradient(145deg, rgba(255, 45, 198, 0.48), rgba(131, 24, 67, 0.72)); }
+    .pad-cyan { background: linear-gradient(145deg, rgba(34, 211, 238, 0.42), rgba(14, 116, 144, 0.72)); }
+    .pad-gold { background: linear-gradient(145deg, rgba(251, 191, 36, 0.48), rgba(146, 64, 14, 0.75)); }
+    .pad-purple { background: linear-gradient(145deg, rgba(168, 85, 247, 0.48), rgba(88, 28, 135, 0.75)); }
+    .pad-green { background: linear-gradient(145deg, rgba(52, 211, 153, 0.45), rgba(6, 95, 70, 0.75)); }
+    .pad-red { background: linear-gradient(145deg, rgba(251, 113, 133, 0.48), rgba(159, 18, 57, 0.75)); }
+
+    /* Accordion / details */
+    details.panel {
+      background: rgba(9, 5, 20, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    details.panel summary {
+      padding: 14px 16px;
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1rem;
+    }
+
+    details.panel summary::-webkit-details-marker { display: none; }
+
+    .panel-body {
+      padding: 0 16px 16px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .tip-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fef3c7;
+      font-weight: 600;
+    }
+
+    /* Disco modes & extra's */
+    .mode-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn.active {
+      outline: 2px solid var(--neon-gold);
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-magenta));
+    }
+
+    /* Rad van Fortuin */
+    .wheel-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: min(320px, 84vw);
+      height: min(320px, 84vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 28px solid var(--neon-gold);
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+      z-index: 4;
+    }
+
+    #wheel-canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 0 28px rgba(168, 85, 247, 0.45), inset 0 0 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .task-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 190px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(9, 5, 20, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+
+    /* Modals / Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 3, 12, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #170d33;
+      border: 1px solid rgba(255, 45, 198, 0.45);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(20, 12, 42, 0.96);
+      border: 1px solid var(--neon-cyan);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      z-index: 110;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+  <div id="balloon-layer"></div>
+  <div id="countdown-overlay">3</div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <main class="app-shell">
+    <!-- 1. Header & Aanpasbare Feestbanner -->
+    <header class="card hero-card">
+      <h1 class="neon-title" id="banner-title">Gelukkige Verjaardag! 🎉</h1>
+      <p class="hero-subtitle" id="banner-subtitle">Tijd voor muziek, gekke geluiden, confetti en een legendarisch feestje!</p>
+
+      <div class="countdown-grid" aria-label="Aftelklok naar het feest">
+        <div class="time-box">
+          <span class="time-val" id="cd-days">00</span>
+          <span class="time-label">Dagen</span>
+        </div>
+        <div class="time-box">
+          <span class="time-val" id="cd-hours">00</span>
+          <span class="time-label">Uren</span>
+        </div>
+        <div class="time-box">
+          <span class="time-val" id="cd-mins">00</span>
+          <span class="time-label">Min</span>
+        </div>
+        <div class="time-box">
+          <span class="time-val" id="cd-secs">00</span>
+          <span class="time-label">Sec</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn-sm btn-cyan" id="btn-open-banner-modal">✏️ Naam &amp; feestdatum aanpassen</button>
+        <button class="btn-sm" id="btn-fullscreen">⛶ Volledig scherm</button>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <!-- LINKER KOLOM -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <!-- 2. Grote BIRTHDAY MODE Knop & Spraakcommando -->
+        <section class="card">
+          <h2 class="section-title">🚀 Birthday Mode &amp; Spraakbesturing</h2>
+
+          <button class="birthday-cta" id="btn-birthday-mode">
+            🎂 BIRTHDAY MODE
+          </button>
+
+          <button class="mic-btn" id="btn-mic">
+            🎤 Zeg een commando
+          </button>
+
+          <div class="status-pill" id="voice-status">
+            <span>ℹ️</span>
+            <span id="voice-status-text">Klaar! Tik op de microfoon of typ hieronder een commando.</span>
+          </div>
+
+          <div class="chips" aria-label="Voorbeeldcommando's">
+            <span class="chip">"birthday" / "birday"</span>
+            <span class="chip">"verjaardag" / "feest"</span>
+            <span class="chip">"confetti"</span>
+            <span class="chip">"toeter"</span>
+            <span class="chip">"muziek" / "beat"</span>
+            <span class="chip">"applaus"</span>
+            <span class="chip">"tromgeroffel"</span>
+            <span class="chip">"stop"</span>
+          </div>
+
+          <div class="input-row">
+            <input type="text" id="command-input" placeholder="Typ een commando om te testen (bv. birthday)" />
+            <button class="btn-cyan" id="btn-run-command">▶ Uitvoeren</button>
+          </div>
+
+          <!-- 3. Uitklapbaar LED-strip Koppeling -->
+          <div style="margin-top:16px;">
+            <details class="panel">
+              <summary>
+                <span>💡 LED-strip Koppeling (Geavanceerd)</span>
+                <span>▾</span>
+              </summary>
+              <div class="panel-body">
+                <p>
+                  Een gewone website kan niet rechtstreeks knoppen indrukken in een losse LED-strip app (zoals de app van een Kruidvat LED-strip).
+                  Gebruik je een smart-home routine met een webhook-URL? Vul die hier in, dan stuurt de knop <strong>BIRTHDAY MODE</strong> automatisch een signaal mee.
+                </p>
+
+                <div class="form-field">
+                  <label for="webhook-url">Webhook URL (optioneel)</label>
+                  <input type="url" id="webhook-url" placeholder="https://voorbeeld.be/webhook/birthday" />
+                </div>
+
+                <div class="input-row" style="margin-top:6px;">
+                  <select id="webhook-method" aria-label="HTTP methode" style="max-width:130px;">
+                    <option value="POST">POST</option>
+                    <option value="GET">GET</option>
+                  </select>
+                  <button class="btn-gold btn-sm" id="btn-save-webhook">💾 Opslaan</button>
+                  <button class="btn-cyan btn-sm" id="btn-test-webhook">🧪 Test webhook</button>
+                </div>
+
+                <div class="status-pill" id="webhook-status" style="margin-top:10px; font-size:0.88rem;">
+                  <span>📡</span>
+                  <span id="webhook-status-text">Nog geen webhook ingesteld.</span>
+                </div>
+
+                <div class="tip-box">
+                  💡 Tip: zet je LED-strip in de app op 'Birthday' — het scherm doet alvast mee!
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 4. Grappige Verjaardag Soundboard -->
+        <section class="card">
+          <h2 class="section-title">🔊 Verjaardag Soundboard</h2>
+
+          <div class="sound-controls">
+            <div class="slider-group">
+              <label for="volume-slider"><strong>Volume</strong></label>
+              <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.7" />
+              <span id="volume-label">70%</span>
+            </div>
+            <button class="btn-danger" id="btn-stop-all">🛑 STOP ALLES</button>
+          </div>
+
+          <div class="slider-group" style="margin-bottom:14px; padding:10px 12px; border-radius:12px; background:rgba(9,5,20,0.5);">
+            <label for="bpm-slider"><strong>🥁 Party Beat BPM</strong></label>
+            <input type="range" id="bpm-slider" min="90" max="140" step="1" value="116" />
+            <span id="bpm-label">116 BPM</span>
+          </div>
+
+          <div class="sound-grid">
+            <button class="pad-btn pad-pink" data-sound="airhorn">
+              <span class="emoji">📯</span>
+              <span>Feesttoeter</span>
+            </button>
+            <button class="pad-btn pad-gold" data-sound="melody">
+              <span class="emoji">🎵</span>
+              <span>Happy Birthday</span>
+            </button>
+            <button class="pad-btn pad-cyan" data-sound="confetti">
+              <span class="emoji">🎊</span>
+              <span>Confetti Knal</span>
+            </button>
+            <button class="pad-btn pad-green" data-sound="applause">
+              <span class="emoji">👏</span>
+              <span>Applaus &amp; Gejuich</span>
+            </button>
+            <button class="pad-btn pad-purple" data-sound="drumroll">
+              <span class="emoji">🥁</span>
+              <span>Tromgeroffel + Tss!</span>
+            </button>
+            <button class="pad-btn pad-red" data-sound="siren">
+              <span class="emoji">🚨</span>
+              <span>Feest Sirene</span>
+            </button>
+            <button class="pad-btn pad-cyan" id="btn-beat-toggle" data-sound="beat">
+              <span class="emoji">🪩</span>
+              <span id="beat-btn-text">Party Beat: UIT</span>
+            </button>
+            <button class="pad-btn pad-purple" data-sound="laser">
+              <span class="emoji">⚡</span>
+              <span>Laser / Pew-Pew</span>
+            </button>
+            <button class="pad-btn pad-gold" data-sound="sad">
+              <span class="emoji">🎺</span>
+              <span>Oeps / Sad Trombone</span>
+            </button>
+            <button class="pad-btn pad-pink" style="grid-column: span 2;" data-sound="countdown">
+              <span class="emoji">⏱️</span>
+              <span>Aftellen (3-2-1-FEEST!)</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- RECHTER KOLOM -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <!-- 5A. Scherm-Disco & Extra Party Functies -->
+        <section class="card">
+          <h2 class="section-title">🌈 Scherm-Disco &amp; Party Extra's</h2>
+
+          <p style="margin:0 0 8px; color:var(--text-muted); font-size:0.9rem;">Kies de lichtmodus van het scherm:</p>
+          <div class="mode-group">
+            <button class="btn-sm mode-btn" data-disco="off">Uit</button>
+            <button class="btn-sm mode-btn active" data-disco="rainbow">Rustige Regenboog</button>
+            <button class="btn-sm mode-btn" data-disco="fast">⚡ Snelle Flits</button>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <button class="btn-cyan" id="btn-confetti-cannon">🎉 Confetti Kanon</button>
+            <button class="btn-gold" id="btn-balloons-toggle">🎈 Ballonnen: UIT</button>
+          </div>
+        </section>
+
+        <!-- 5B. Feest Rad van Fortuin -->
+        <section class="card">
+          <h2 class="section-title">🎡 Feest Rad van Fortuin</h2>
+
+          <div class="wheel-wrap">
+            <div class="wheel-stage">
+              <div class="wheel-pointer"></div>
+              <canvas id="wheel-canvas" width="320" height="320"></canvas>
+            </div>
+
+            <button class="btn-gold" style="width:100%; min-height:52px; font-size:1.05rem;" id="btn-spin-wheel">
+              🎰 Draai aan het rad!
+            </button>
+
+            <div class="status-pill" style="width:100%; justify-content:center; text-align:center;" id="wheel-result">
+              <span>Klik op "Draai aan het rad!" voor een grappige opdracht!</span>
+            </div>
+
+            <details class="panel" style="width:100%;">
+              <summary>
+                <span>📝 Opdrachten aanpassen (<span id="task-count">0</span>)</span>
+                <span>▾</span>
+              </summary>
+              <div class="panel-body">
+                <div class="input-row" style="margin-bottom:10px;">
+                  <input type="text" id="new-task-input" placeholder="Nieuwe grappige opdracht..." />
+                  <button class="btn-cyan btn-sm" id="btn-add-task">➕ Toevoegen</button>
+                </div>
+                <div class="task-list" id="task-list"></div>
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal: Banner & Aftelklok aanpassen -->
+  <div class="modal-backdrop" id="banner-modal" role="dialog" aria-modal="true" aria-labelledby="banner-modal-title">
+    <div class="modal-card">
+      <h3 id="banner-modal-title">✏️ Feestbanner &amp; Aftelklok</h3>
+      <div class="form-field">
+        <label for="input-banner-title">Titel op het scherm</label>
+        <input type="text" id="input-banner-title" />
+      </div>
+      <div class="form-field">
+        <label for="input-banner-subtitle">Bericht / Ondertitel</label>
+        <input type="text" id="input-banner-subtitle" />
+      </div>
+      <div class="form-field">
+        <label for="input-party-date">Datum &amp; tijd van het feest</label>
+        <input type="datetime-local" id="input-party-date" />
+      </div>
+      <div class="input-row" style="justify-content:flex-end;">
+        <button class="btn-sm" id="btn-close-banner-modal">Annuleren</button>
+        <button class="btn-sm btn-cyan" id="btn-save-banner">Opslaan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Waarschuwing Snelle Feestflits -->
+  <div class="modal-backdrop" id="flash-warning-modal" role="dialog" aria-modal="true" aria-labelledby="flash-warning-title">
+    <div class="modal-card">
+      <h3 id="flash-warning-title">⚠️ Waarschuwing lichtgevoeligheid</h3>
+      <p style="color:var(--text-muted); line-height:1.5;">
+        De stand <strong>Snelle Feestflits</strong> laat de achtergrond snel van kleur wisselen.
+        Dit is mogelijk niet geschikt voor mensen die gevoelig zijn voor knipperend licht.
+        Wil je deze modus aanzetten?
+      </p>
+      <div class="input-row" style="justify-content:flex-end;">
+        <button class="btn-sm" id="btn-cancel-flash">Liever veilig houden</button>
+        <button class="btn-sm btn-danger" id="btn-confirm-flash">Ja, zet aan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // =========================
+      // LOCALSTORAGE HULPFUNCTIES
+      // =========================
+      const STORAGE_KEYS = {
+        banner: "verjaardag_banner_v1",
+        webhook: "verjaardag_webhook_v1",
+        tasks: "verjaardag_wheel_tasks_v1"
+      };
+
+      const DEFAULT_BANNER = {
+        title: "Gelukkige Verjaardag! 🎉",
+        subtitle: "Tijd voor muziek, gekke geluiden, confetti en een legendarisch feestje!",
+        partyDate: "2026-12-26T19:00"
+      };
+
+      const DEFAULT_TASKS = [
+        "Doe een gek dansje van 10 seconden",
+        "Geef de jarige een high-five",
+        "Zing de eerste regel van Happy Birthday als een operazanger",
+        "Vertel je flauwste mop",
+        "Maak een gekke groepsfoto",
+        "Noem 3 coole dingen over de jarige",
+        "Doe 5 seconden een robot na",
+        "Kies het volgende liedje"
+      ];
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+          // Negeer opslagfouten in privémodus
+        }
+      }
+
+      // =========================
+      // TOAST MELDING
+      // =========================
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg, duration = 3000) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), duration);
+      }
+
+      // =========================
+      // 1. BANNER & AFTELKLOK
+      // =========================
+      let bannerData = { ...DEFAULT_BANNER, ...readJSON(STORAGE_KEYS.banner, {}) };
+      const elBannerTitle = document.getElementById("banner-title");
+      const elBannerSub = document.getElementById("banner-subtitle");
+      const cdDays = document.getElementById("cd-days");
+      const cdHours = document.getElementById("cd-hours");
+      const cdMins = document.getElementById("cd-mins");
+      const cdSecs = document.getElementById("cd-secs");
+
+      function renderBanner() {
+        elBannerTitle.textContent = bannerData.title;
+        elBannerSub.textContent = bannerData.subtitle;
+      }
+
+      function updateCountdown() {
+        const target = new Date(bannerData.partyDate).getTime();
+        const now = Date.now();
+        let diff = target - now;
+        if (Number.isNaN(target) || diff <= 0) {
+          cdDays.textContent = "00";
+          cdHours.textContent = "00";
+          cdMins.textContent = "00";
+          cdSecs.textContent = "00";
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff %= 1000 * 60 * 60 * 24;
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        diff %= 1000 * 60 * 60;
+        const mins = Math.floor(diff / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        cdDays.textContent = String(days).padStart(2, "0");
+        cdHours.textContent = String(hours).padStart(2, "0");
+        cdMins.textContent = String(mins).padStart(2, "0");
+        cdSecs.textContent = String(secs).padStart(2, "0");
+      }
+
+      renderBanner();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Banner modal
+      const bannerModal = document.getElementById("banner-modal");
+      document.getElementById("btn-open-banner-modal").addEventListener("click", () => {
+        document.getElementById("input-banner-title").value = bannerData.title;
+        document.getElementById("input-banner-subtitle").value = bannerData.subtitle;
+        document.getElementById("input-party-date").value = bannerData.partyDate;
+        bannerModal.classList.add("open");
+      });
+
+      document.getElementById("btn-close-banner-modal").addEventListener("click", () => {
+        bannerModal.classList.remove("open");
+      });
+
+      document.getElementById("btn-save-banner").addEventListener("click", () => {
+        bannerData = {
+          title: document.getElementById("input-banner-title").value.trim() || DEFAULT_BANNER.title,
+          subtitle: document.getElementById("input-banner-subtitle").value.trim() || DEFAULT_BANNER.subtitle,
+          partyDate: document.getElementById("input-party-date").value || DEFAULT_BANNER.partyDate
+        };
+        writeJSON(STORAGE_KEYS.banner, bannerData);
+        renderBanner();
+        updateCountdown();
+        bannerModal.classList.remove("open");
+        showToast("✅ Feestbanner & datum opgeslagen!");
+      });
+
+      // Volledig scherm
+      document.getElementById("btn-fullscreen").addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {
+            showToast("Volledig scherm wordt hier niet ondersteund.");
+          });
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      // =========================
+      // 2. CONFETTI CANVAS
+      // =========================
+      const confettiCanvas = document.getElementById("confetti-canvas");
+      const cCtx = confettiCanvas.getContext("2d");
+      let confettiParticles = [];
+      let confettiAnimId = null;
+
+      function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeConfetti);
+      resizeConfetti();
+
+      const CONFETTI_COLORS = ["#ff2dc6", "#22d3ee", "#fbbf24", "#a855f7", "#34d399", "#fb7185", "#ffffff"];
+
+      function launchConfetti(count = 160) {
+        const w = confettiCanvas.width;
+        const h = confettiCanvas.height;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 5 + Math.random() * 11;
+          confettiParticles.push({
+            x: w * (0.2 + Math.random() * 0.6),
+            y: h * 0.35 + (Math.random() - 0.5) * 80,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 6,
+            size: 6 + Math.random() * 7,
+            color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+            rot: Math.random() * 360,
+            vrot: (Math.random() - 0.5) * 14,
+            gravity: 0.24 + Math.random() * 0.14,
+            life: 1
+          });
+        }
+        if (!confettiAnimId) animateConfetti();
+      }
+
+      function animateConfetti() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiParticles = confettiParticles.filter(p => p.life > 0 && p.y < confettiCanvas.height + 30);
+
+        for (const p of confettiParticles) {
+          p.vy += p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.99;
+          p.rot += p.vrot;
+          p.life -= 0.0065;
+
+          cCtx.save();
+          cCtx.globalAlpha = Math.max(0, p.life);
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate((p.rot * Math.PI) / 180);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.6);
+          cCtx.restore();
+        }
+
+        if (confettiParticles.length > 0) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiAnimId = null;
+        }
+      }
+
+      // =========================
+      // 3. WEB AUDIO API SOUNDBOARD
+      // =========================
+      let audioCtx = null;
+      let masterGain = null;
+      let activeNodes = [];
+      let beatTimer = null;
+      let beatStep = 0;
+      let beatPlaying = false;
+      let countdownTimer = null;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = parseFloat(document.getElementById("volume-slider").value);
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      }
+
+      function trackNode(node) {
+        activeNodes.push(node);
+        node.onended = () => {
+          activeNodes = activeNodes.filter(n => n !== node);
+        };
+        return node;
+      }
+
+      function stopAllAudio() {
+        if (beatTimer) {
+          clearInterval(beatTimer);
+          beatTimer = null;
+        }
+        beatPlaying = false;
+        document.getElementById("beat-btn-text").textContent = "Party Beat: UIT";
+
+        if (countdownTimer) {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+          document.getElementById("countdown-overlay").classList.remove("active");
+        }
+
+        activeNodes.forEach(n => {
+          try { n.stop?.(); } catch {}
+          try { n.disconnect?.(); } catch {}
+        });
+        activeNodes = [];
+      }
+
+      function createNoiseBuffer(duration = 1) {
+        ensureAudio();
+        const len = Math.floor(audioCtx.sampleRate * duration);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        return buf;
+      }
+
+      function playTone(freq, startOffset, duration, type = "sine", gainVal = 0.25) {
+        ensureAudio();
+        const t = audioCtx.currentTime + startOffset;
+        const osc = trackNode(audioCtx.createOscillator());
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(gainVal, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + duration);
+        osc.connect(g).connect(masterGain);
+        osc.start(t);
+        osc.stop(t + duration + 0.02);
+      }
+
+      function playAirhorn() {
+        ensureAudio();
+        const freqs = [392, 494, 587, 784];
+        [0, 0.22, 0.44].forEach((offset, idx) => {
+          const dur = idx === 2 ? 0.55 : 0.18;
+          freqs.forEach(f => playTone(f, offset, dur, "sawtooth", 0.1));
+        });
+      }
+
+      function playHappyBirthdayMelody() {
+        ensureAudio();
+        // C4=261.63, D4=293.66, E4=329.63, F4=349.23, G4=392, A4=440, Bb4=466.16, C5=523.25
+        const notes = [
+          [261.63, 0.0, 0.25], [261.63, 0.28, 0.18], [293.66, 0.5, 0.45], [261.63, 0.98, 0.45], [349.23, 1.46, 0.45], [329.63, 1.94, 0.78],
+          [261.63, 2.85, 0.25], [261.63, 3.13, 0.18], [293.66, 3.35, 0.45], [261.63, 3.83, 0.45], [392.0, 4.31, 0.45], [349.23, 4.79, 0.85]
+        ];
+        notes.forEach(([f, s, d]) => {
+          playTone(f, s, d, "triangle", 0.28);
+          playTone(f * 2, s, d * 0.7, "sine", 0.08);
+        });
+      }
+
+      function playConfettiPop() {
+        ensureAudio();
+        const t = audioCtx.currentTime;
+        const src = trackNode(audioCtx.createBufferSource());
+        src.buffer = createNoiseBuffer(0.35);
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1400, t);
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.65, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+        src.connect(filter).connect(g).connect(masterGain);
+        src.start(t);
+        playTone(180, 0, 0.18, "sine", 0.35);
+        launchConfetti(120);
+      }
+
+      function playBalloonPop() {
+        ensureAudio();
+        const t = audioCtx.currentTime;
+        const src = trackNode(audioCtx.createBufferSource());
+        src.buffer = createNoiseBuffer(0.14);
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.55, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+        src.connect(g).connect(masterGain);
+        src.start(t);
+      }
+
+      function playApplause() {
+        ensureAudio();
+        const src = trackNode(audioCtx.createBufferSource());
+        src.buffer = createNoiseBuffer(2.0);
+        const t = audioCtx.currentTime;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1800, t);
+        filter.Q.value = 0.7;
+
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.01, t);
+        for (let i = 0; i < 16; i++) {
+          const pt = t + i * 0.11;
+          g.gain.linearRampToValueAtTime(0.28 + Math.random() * 0.18, pt + 0.03);
+          g.gain.linearRampToValueAtTime(0.08, pt + 0.09);
+        }
+        g.gain.exponentialRampToValueAtTime(0.001, t + 1.95);
+        src.connect(filter).connect(g).connect(masterGain);
+        src.start(t);
+        // Vrolijk gejuich-akkoord
+        playTone(523.25, 0.15, 0.6, "triangle", 0.09);
+        playTone(659.25, 0.25, 0.65, "triangle", 0.08);
+      }
+
+      function playDrumroll() {
+        ensureAudio();
+        const t = audioCtx.currentTime;
+        for (let i = 0; i < 20; i++) {
+          const s = i * 0.075;
+          const src = trackNode(audioCtx.createBufferSource());
+          src.buffer = createNoiseBuffer(0.07);
+          const f = audioCtx.createBiquadFilter();
+          f.type = "highpass";
+          f.frequency.value = 900;
+          const g = audioCtx.createGain();
+          g.gain.setValueAtTime(0.14 + i * 0.012, t + s);
+          g.gain.exponentialRampToValueAtTime(0.001, t + s + 0.06);
+          src.connect(f).connect(g).connect(masterGain);
+          src.start(t + s);
+        }
+        // Ba-Dum-Tss!
+        playTone(130, 1.65, 0.22, "triangle", 0.4);
+        playTone(95, 1.92, 0.28, "sine", 0.45);
+        const crash = trackNode(audioCtx.createBufferSource());
+        crash.buffer = createNoiseBuffer(0.65);
+        const hp = audioCtx.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.value = 4200;
+        const cg = audioCtx.createGain();
+        cg.gain.setValueAtTime(0.38, t + 2.18);
+        cg.gain.exponentialRampToValueAtTime(0.001, t + 2.8);
+        crash.connect(hp).connect(cg).connect(masterGain);
+        crash.start(t + 2.18);
+      }
+
+      function playSiren() {
+        ensureAudio();
+        const t = audioCtx.currentTime;
+        const osc = trackNode(audioCtx.createOscillator());
+        const g = audioCtx.createGain();
+        osc.type = "sawtooth";
+        g.gain.setValueAtTime(0.18, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 1.8);
+        osc.frequency.setValueAtTime(520, t);
+        osc.frequency.linearRampToValueAtTime(1180, t + 0.45);
+        osc.frequency.linearRampToValueAtTime(520, t + 0.9);
+        osc.frequency.linearRampToValueAtTime(1180, t + 1.35);
+        osc.frequency.linearRampToValueAtTime(520, t + 1.8);
+        osc.connect(g).connect(masterGain);
+        osc.start(t);
+        osc.stop(t + 1.82);
+      }
+
+      function playLaser() {
+        ensureAudio();
+        [0, 0.16, 0.32].forEach(offset => {
+          const t = audioCtx.currentTime + offset;
+          const osc = trackNode(audioCtx.createOscillator());
+          const g = audioCtx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(1400, t);
+          osc.frequency.exponentialRampToValueAtTime(140, t + 0.14);
+          g.gain.setValueAtTime(0.22, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+          osc.connect(g).connect(masterGain);
+          osc.start(t);
+          osc.stop(t + 0.16);
+        });
+      }
+
+      function playSadTrombone() {
+        ensureAudio();
+        const t = audioCtx.currentTime;
+        const seq = [
+          [293.66, 0.0, 0.38],
+          [277.18, 0.42, 0.38],
+          [261.63, 0.84, 0.38],
+          [246.94, 1.26, 0.9]
+        ];
+        seq.forEach(([f, s, d], idx) => {
+          const osc = trackNode(audioCtx.createOscillator());
+          const g = audioCtx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(f, t + s);
+          if (idx === 3) {
+            osc.frequency.linearRampToValueAtTime(220, t + s + d);
+          }
+          g.gain.setValueAtTime(0.18, t + s);
+          g.gain.exponentialRampToValueAtTime(0.001, t + s + d);
+          osc.connect(g).connect(masterGain);
+          osc.start(t + s);
+          osc.stop(t + s + d + 0.02);
+        });
+      }
+
+      function playBeatTick() {
+        ensureAudio();
+        const step = beatStep % 8;
+        beatStep++;
+        const t = audioCtx.currentTime;
+        // Kick
+        if (step % 2 === 0) {
+          const osc = trackNode(audioCtx.createOscillator());
+          const g = audioCtx.createGain();
+          osc.frequency.setValueAtTime(150, t);
+          osc.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+          g.gain.setValueAtTime(0.45, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+          osc.connect(g).connect(masterGain);
+          osc.start(t);
+          osc.stop(t + 0.17);
+        }
+        // Hi-hat
+        const src = trackNode(audioCtx.createBufferSource());
+        src.buffer = createNoiseBuffer(0.05);
+        const hp = audioCtx.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.value = 6000;
+        const hg = audioCtx.createGain();
+        hg.gain.setValueAtTime(step % 2 === 1 ? 0.16 : 0.06, t);
+        hg.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+        src.connect(hp).connect(hg).connect(masterGain);
+        src.start(t);
+        // Bassline
+        const bassNotes = [130.81, 0, 146.83, 0, 164.81, 0, 196.0, 146.83];
+        if (bassNotes[step] > 0) {
+          playTone(bassNotes[step], 0, 0.18, "triangle", 0.22);
+        }
+      }
+
+      function toggleBeat(forceState = null) {
+        const shouldPlay = forceState !== null ? forceState : !beatPlaying;
+        if (beatTimer) {
+          clearInterval(beatTimer);
+          beatTimer = null;
+        }
+        beatPlaying = shouldPlay;
+        document.getElementById("beat-btn-text").textContent = beatPlaying ? "Party Beat: AAN" : "Party Beat: UIT";
+        if (beatPlaying) {
+          const bpm = parseInt(document.getElementById("bpm-slider").value, 10) || 116;
+          const intervalMs = (60 / bpm / 2) * 1000;
+          playBeatTick();
+          beatTimer = setInterval(playBeatTick, intervalMs);
+        }
+      }
+
+      function runCountdown() {
+        const overlay = document.getElementById("countdown-overlay");
+        let n = 3;
+        overlay.textContent = String(n);
+        overlay.classList.add("active");
+        playTone(523.25, 0, 0.25, "triangle", 0.3);
+        clearInterval(countdownTimer);
+        countdownTimer = setInterval(() => {
+          n--;
+          if (n > 0) {
+            overlay.textContent = String(n);
+            playTone(523.25 + (3 - n) * 90, 0, 0.25, "triangle", 0.3);
+          } else if (n === 0) {
+            overlay.textContent = "FEEST! 🎉";
+            playAirhorn();
+            launchConfetti(220);
+          } else {
+            clearInterval(countdownTimer);
+            countdownTimer = null;
+            overlay.classList.remove("active");
+          }
+        }, 850);
+      }
+
+      // Volume & BPM
+      document.getElementById("volume-slider").addEventListener("input", (e) => {
+        const val = parseFloat(e.target.value);
+        document.getElementById("volume-label").textContent = `${Math.round(val * 100)}%`;
+        if (masterGain) masterGain.gain.value = val;
+      });
+
+      document.getElementById("bpm-slider").addEventListener("input", (e) => {
+        document.getElementById("bpm-label").textContent = `${e.target.value} BPM`;
+        if (beatPlaying) toggleBeat(true);
+      });
+
+      document.getElementById("btn-stop-all").addEventListener("click", () => {
+        stopAllAudio();
+        showToast("🛑 Alle geluiden gestopt!");
+      });
+
+      // Soundboard knoppen
+      document.querySelectorAll("[data-sound]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          btn.classList.remove("hit");
+          void btn.offsetWidth;
+          btn.classList.add("hit");
+
+          const sound = btn.dataset.sound;
+          switch (sound) {
+            case "airhorn": playAirhorn(); break;
+            case "melody": playHappyBirthdayMelody(); break;
+            case "confetti": playConfettiPop(); break;
+            case "applause": playApplause(); break;
+            case "drumroll": playDrumroll(); break;
+            case "siren": playSiren(); break;
+            case "beat": toggleBeat(); break;
+            case "laser": playLaser(); break;
+            case "sad": playSadTrombone(); break;
+            case "countdown": runCountdown(); break;
+          }
+        });
+      });
+
+      // =========================
+      // 4. DISCO MODI & BALLONNEN
+      // =========================
+      let discoMode = "rainbow";
+      const discoButtons = document.querySelectorAll(".mode-btn");
+      const flashModal = document.getElementById("flash-warning-modal");
+
+      function setDiscoMode(mode) {
+        discoMode = mode;
+        document.body.classList.remove("disco-rainbow", "disco-fast");
+        if (mode === "rainbow") document.body.classList.add("disco-rainbow");
+        if (mode === "fast") document.body.classList.add("disco-fast");
+        discoButtons.forEach(b => b.classList.toggle("active", b.dataset.disco === mode));
+      }
+
+      setDiscoMode("rainbow");
+
+      discoButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.disco;
+          if (target === "fast") {
+            flashModal.classList.add("open");
+          } else {
+            setDiscoMode(target);
+          }
+        });
+      });
+
+      document.getElementById("btn-cancel-flash").addEventListener("click", () => {
+        flashModal.classList.remove("open");
+      });
+
+      document.getElementById("btn-confirm-flash").addEventListener("click", () => {
+        flashModal.classList.remove("open");
+        setDiscoMode("fast");
+        showToast("⚡ Snelle Feestflits staat aan!");
+      });
+
+      document.getElementById("btn-confetti-cannon").addEventListener("click", () => {
+        playConfettiPop();
+      });
+
+      // Ballonnen
+      let balloonsActive = false;
+      let balloonInterval = null;
+      const balloonLayer = document.getElementById("balloon-layer");
+      const btnBalloons = document.getElementById("btn-balloons-toggle");
+      const BALLOON_COLORS = ["#ff2dc6", "#22d3ee", "#fbbf24", "#a855f7", "#34d399", "#fb7185"];
+
+      function spawnBalloon() {
+        const b = document.createElement("div");
+        b.className = "balloon";
+        const color = BALLOON_COLORS[Math.floor(Math.random() * BALLOON_COLORS.length)];
+        b.style.background = `radial-gradient(circle at 30% 30%, #ffffff88, ${color})`;
+        b.style.left = `${5 + Math.random() * 88}vw`;
+        const dur = 5.5 + Math.random() * 3.5;
+        b.style.animationDuration = `${dur}s`;
+        b.textContent = "🎈";
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playBalloonPop();
+          launchConfetti(20);
+          b.remove();
+        });
+        balloonLayer.appendChild(b);
+        setTimeout(() => b.remove(), dur * 1000 + 200);
+      }
+
+      btnBalloons.addEventListener("click", () => {
+        balloonsActive = !balloonsActive;
+        btnBalloons.textContent = balloonsActive ? "🎈 Ballonnen: AAN" : "🎈 Ballonnen: UIT";
+        if (balloonsActive) {
+          spawnBalloon();
+          spawnBalloon();
+          balloonInterval = setInterval(spawnBalloon, 1100);
+        } else {
+          clearInterval(balloonInterval);
+          balloonInterval = null;
+          balloonLayer.innerHTML = "";
+        }
+      });
+
+      // =========================
+      // 5. LED WEBHOOK & BIRTHDAY MODE
+      // =========================
+      const webhookUrlInput = document.getElementById("webhook-url");
+      const webhookMethodSelect = document.getElementById("webhook-method");
+      const webhookStatusText = document.getElementById("webhook-status-text");
+
+      const savedWebhook = readJSON(STORAGE_KEYS.webhook, { url: "", method: "POST" });
+      webhookUrlInput.value = savedWebhook.url || "";
+      webhookMethodSelect.value = savedWebhook.method || "POST";
+      if (savedWebhook.url) {
+        webhookStatusText.textContent = `Webhook opgeslagen (${savedWebhook.method}).`;
+      }
+
+      document.getElementById("btn-save-webhook").addEventListener("click", () => {
+        const data = { url: webhookUrlInput.value.trim(), method: webhookMethodSelect.value };
+        writeJSON(STORAGE_KEYS.webhook, data);
+        webhookStatusText.textContent = data.url
+          ? `✅ Opgeslagen: ${data.method} naar webhook.`
+          : "Geen webhook ingesteld.";
+        showToast("💾 Webhook-instellingen opgeslagen!");
+      });
+
+      async function triggerWebhook() {
+        const url = webhookUrlInput.value.trim();
+        const method = webhookMethodSelect.value || "POST";
+        if (!url) return;
+
+        webhookStatusText.textContent = "⏳ Webhook signaal wordt verstuurd...";
+        try {
+          const res = await fetch(url, {
+            method,
+            mode: "no-cors",
+            headers: method === "POST" ? { "Content-Type": "application/json" } : undefined,
+            body: method === "POST" ? JSON.stringify({ event: "birthday_mode", mode: "Birthday", timestamp: new Date().toISOString() }) : undefined
+          });
+          if (res.type === "opaque") {
+            webhookStatusText.textContent = "📡 Verzoek verstuurd (browser kan antwoord verbergen door CORS).";
+          } else {
+            webhookStatusText.textContent = `✅ Webhook verstuurd (status ${res.status}).`;
+          }
+        } catch {
+          webhookStatusText.textContent = "⚠️ Kon webhook niet bereiken (controleer URL of CORS), maar het feest gaat door!";
+        }
+      }
+
+      document.getElementById("btn-test-webhook").addEventListener("click", () => {
+        if (!webhookUrlInput.value.trim()) {
+          webhookStatusText.textContent = "⚠️ Vul eerst een webhook-URL in.";
+          return;
+        }
+        triggerWebhook();
+      });
+
+      function activateBirthdayMode() {
+        setDiscoMode("rainbow");
+        launchConfetti(220);
+        playHappyBirthdayMelody();
+        playAirhorn();
+        showToast("🎂 BIRTHDAY MODE AAN! Tip: zet je LED-strip in de app op 'Birthday'!");
+        triggerWebhook();
+      }
+
+      document.getElementById("btn-birthday-mode").addEventListener("click", activateBirthdayMode);
+
+      // =========================
+      // 6. SPRAAKBESTURING
+      // =========================
+      const voiceStatusText = document.getElementById("voice-status-text");
+      const btnMic = document.getElementById("btn-mic");
+      const commandInput = document.getElementById("command-input");
+
+      function handleCommand(rawText) {
+        const text = (rawText || "").toLowerCase().trim();
+        if (!text) return;
+        voiceStatusText.textContent = `Gehoord / uitgevoerd: "${rawText}"`;
+
+        if (/(birthday|birday|verjaardag|feest|party)/.test(text)) {
+          activateBirthdayMode();
+        } else if (/confetti/.test(text)) {
+          playConfettiPop();
+          showToast("🎊 Confetti!");
+        } else if (/(toeter|horn)/.test(text)) {
+          playAirhorn();
+          showToast("📯 Feesttoeter!");
+        } else if (/(muziek|beat)/.test(text)) {
+          toggleBeat(true);
+          showToast("🪩 Party Beat gestart!");
+        } else if (/applaus/.test(text)) {
+          playApplause();
+          showToast("👏 Applaus!");
+        } else if (/tromgeroffel/.test(text)) {
+          playDrumroll();
+          showToast("🥁 Tromgeroffel!");
+        } else if (/stop/.test(text)) {
+          stopAllAudio();
+          showToast("🛑 Gestopt!");
+        } else {
+          showToast(`Commando "${rawText}" niet herkend. Probeer bv. "birthday" of "confetti".`);
+        }
+      }
+
+      document.getElementById("btn-run-command").addEventListener("click", () => {
+        handleCommand(commandInput.value);
+      });
+      commandInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleCommand(commandInput.value);
+      });
+
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+      let isListening = false;
+
+      if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.lang = "nl-BE";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        recognition.onstart = () => {
+          isListening = true;
+          btnMic.classList.add("listening");
+          btnMic.textContent = "🎙️ Aan het luisteren... zeg een commando!";
+          voiceStatusText.textContent = "Luisteren (nl-BE / nl-NL)...";
+        };
+
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          commandInput.value = transcript;
+          handleCommand(transcript);
+        };
+
+        recognition.onerror = (event) => {
+          voiceStatusText.textContent = event.error === "not-allowed"
+            ? "Microfoontoegang geweigerd. Gebruik het tekstveld hieronder om te testen."
+            : `Spraakherkenning niet gelukt (${event.error}). Probeer opnieuw of typ het commando.`;
+        };
+
+        recognition.onend = () => {
+          isListening = false;
+          btnMic.classList.remove("listening");
+          btnMic.textContent = "🎤 Zeg een commando";
+        };
+
+        btnMic.addEventListener("click", () => {
+          if (isListening) {
+            recognition.stop();
+          } else {
+            try {
+              recognition.start();
+            } catch {
+              voiceStatusText.textContent = "Kon microfoon niet starten. Typ het commando hieronder.";
+            }
+          }
+        });
+      } else {
+        voiceStatusText.textContent = "Spraakherkenning wordt niet ondersteund door deze browser. Gebruik het tekstveld hieronder!";
+        btnMic.addEventListener("click", () => {
+          showToast("Gebruik Chrome/Edge of typ een commando in het tekstveld!");
+          commandInput.focus();
+        });
+      }
+
+      // =========================
+      // 7. FEEST RAD VAN FORTUIN
+      // =========================
+      let tasks = readJSON(STORAGE_KEYS.tasks, DEFAULT_TASKS);
+      if (!Array.isArray(tasks) || tasks.length === 0) tasks = [...DEFAULT_TASKS];
+
+      const wheelCanvas = document.getElementById("wheel-canvas");
+      const wCtx = wheelCanvas.getContext("2d");
+      const wheelResult = document.getElementById("wheel-result");
+      const taskListEl = document.getElementById("task-list");
+      const taskCountEl = document.getElementById("task-count");
+      const WHEEL_COLORS = ["#a855f7", "#ff2dc6", "#0891b2", "#d97706", "#059669", "#e11d48", "#4f46e5", "#0284c7"];
+
+      let currentAngle = 0;
+      let isSpinning = false;
+
+      function drawWheel() {
+        const size = wheelCanvas.width;
+        const r = size / 2;
+        const cx = r;
+        const cy = r;
+        const slice = (Math.PI * 2) / tasks.length;
+
+        wCtx.clearRect(0, 0, size, size);
+        wCtx.save();
+        wCtx.translate(cx, cy);
+        wCtx.rotate(currentAngle);
+
+        tasks.forEach((task, i) => {
+          const start = i * slice;
+          const end = start + slice;
+          wCtx.beginPath();
+          wCtx.moveTo(0, 0);
+          wCtx.arc(0, 0, r - 4, start, end);
+          wCtx.closePath();
+          wCtx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+          wCtx.fill();
+          wCtx.lineWidth = 2;
+          wCtx.strokeStyle = "rgba(255,255,255,0.45)";
+          wCtx.stroke();
+
+          // Tekst
+          wCtx.save();
+          wCtx.rotate(start + slice / 2);
+          wCtx.textAlign = "right";
+          wCtx.fillStyle = "#ffffff";
+          wCtx.font = "bold 12px system-ui, sans-serif";
+          const label = task.length > 18 ? task.slice(0, 17) + "…" : task;
+          wCtx.fillText(label, r - 16, 4);
+          wCtx.restore();
+        });
+
+        // Middenknop
+        wCtx.beginPath();
+        wCtx.arc(0, 0, 22, 0, Math.PI * 2);
+        wCtx.fillStyle = "#090514";
+        wCtx.fill();
+        wCtx.lineWidth = 3;
+        wCtx.strokeStyle = "#fbbf24";
+        wCtx.stroke();
+        wCtx.restore();
+      }
+
+      function renderTaskList() {
+        taskCountEl.textContent = String(tasks.length);
+        taskListEl.innerHTML = "";
+        tasks.forEach((task, idx) => {
+          const row = document.createElement("div");
+          row.className = "task-item";
+          const span = document.createElement("span");
+          span.textContent = task;
+          const del = document.createElement("button");
+          del.className = "btn-sm btn-danger";
+          del.style.minHeight = "30px";
+          del.style.padding = "4px 8px";
+          del.textContent = "✕";
+          del.title = "Verwijder opdracht";
+          del.addEventListener("click", () => {
+            if (tasks.length <= 2) {
+              showToast("Laat minstens 2 opdrachten in het rad staan!");
+              return;
+            }
+            tasks.splice(idx, 1);
+            writeJSON(STORAGE_KEYS.tasks, tasks);
+            renderTaskList();
+            drawWheel();
+          });
+          row.append(span, del);
+          taskListEl.appendChild(row);
+        });
+      }
+
+      document.getElementById("btn-add-task").addEventListener("click", () => {
+        const input = document.getElementById("new-task-input");
+        const val = input.value.trim();
+        if (!val) return;
+        tasks.push(val);
+        input.value = "";
+        writeJSON(STORAGE_KEYS.tasks, tasks);
+        renderTaskList();
+        drawWheel();
+        showToast("➕ Opdracht toegevoegd!");
+      });
+
+      document.getElementById("btn-spin-wheel").addEventListener("click", () => {
+        if (isSpinning || tasks.length === 0) return;
+        isSpinning = true;
+        ensureAudio();
+        const extraSpins = 5 + Math.random() * 3;
+        const targetDelta = extraSpins * Math.PI * 2 + Math.random() * Math.PI * 2;
+        const startAngle = currentAngle;
+        const duration = 3600;
+        const startTime = performance.now();
+
+        function easeOutCubic(t) {
+          return 1 - Math.pow(1 - t, 3);
+        }
+
+        function animateSpin(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          currentAngle = startAngle + targetDelta * easeOutCubic(progress);
+          drawWheel();
+          if (progress < 1) {
+            requestAnimationFrame(animateSpin);
+          } else {
+            isSpinning = false;
+            const slice = (Math.PI * 2) / tasks.length;
+            // Pointer staat bovenaan (-PI/2)
+            const normalized = ((-Math.PI / 2 - currentAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+            const winnerIdx = Math.floor(normalized / slice) % tasks.length;
+            const winner = tasks[winnerIdx];
+            wheelResult.innerHTML = `<strong>🎉 Opdracht:</strong>&nbsp;${winner}`;
+            playTone(659.25, 0, 0.2, "triangle", 0.25);
+            playTone(880, 0.14, 0.35, "triangle", 0.28);
+            launchConfetti(80);
+          }
+        }
+        requestAnimationFrame(animateSpin);
+      });
+
+      renderTaskList();
+      drawWheel();
+    })();
+  </script>
+</body>
+</html>
