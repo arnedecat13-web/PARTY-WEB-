@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0d071b">
-  <title>Verjaardag Party Hub</title>
+  <title>Verjaardag Party Hub XL</title>
   <style>
     :root {
       --bg: #0c0618;
       --bg-2: #170b2e;
-      --card: rgba(255, 255, 255, 0.065);
+      --card: rgba(255, 255, 255, 0.068);
       --card-border: rgba(255, 255, 255, 0.14);
       --text: #f8f7ff;
       --muted: #b9b2d8;
@@ -19,14 +19,14 @@
       --danger: #ff4f64;
       --ok: #38e59d;
       --radius: 20px;
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
     }
 
     html[data-theme="gold"] {
       --bg: #0f0b05;
       --bg-2: #241908;
       --card: rgba(255, 232, 180, 0.07);
-      --card-border: rgba(255, 210, 102, 0.22);
+      --card-border: rgba(255, 210, 102, 0.24);
       --text: #fff9ec;
       --muted: #d8c7a3;
       --accent: #ffbe3b;
@@ -38,7 +38,7 @@
       --bg: #050d1c;
       --bg-2: #0a1f3d;
       --card: rgba(120, 210, 255, 0.07);
-      --card-border: rgba(70, 210, 255, 0.22);
+      --card-border: rgba(70, 210, 255, 0.24);
       --text: #eff8ff;
       --muted: #9ec5e6;
       --accent: #28d7ff;
@@ -50,12 +50,24 @@
       --bg: #041716;
       --bg-2: #082e2a;
       --card: rgba(110, 255, 220, 0.07);
-      --card-border: rgba(80, 255, 200, 0.2);
+      --card-border: rgba(80, 255, 200, 0.22);
       --text: #f3fffc;
       --muted: #9fd4c7;
       --accent: #ff6b6b;
       --accent-2: #6dff8f;
       --accent-3: #ffe66d;
+    }
+
+    html[data-theme="sunset"] {
+      --bg: #160612;
+      --bg-2: #2c0f24;
+      --card: rgba(255, 160, 120, 0.08);
+      --card-border: rgba(255, 145, 90, 0.24);
+      --text: #fff6f2;
+      --muted: #e3b8ad;
+      --accent: #ff6b35;
+      --accent-2: #ff4f9a;
+      --accent-3: #ffd166;
     }
 
     * {
@@ -80,11 +92,16 @@
       background-attachment: fixed;
     }
 
+    body.music-pulse .card {
+      border-color: color-mix(in srgb, var(--accent-2) 32%, var(--card-border));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), 0 0 18px color-mix(in srgb, var(--accent) 16%, transparent);
+    }
+
     .app {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 16px 14px calc(48px + env(safe-area-inset-bottom));
+      padding: 14px 14px calc(54px + env(safe-area-inset-bottom));
       position: relative;
       z-index: 2;
     }
@@ -96,8 +113,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
       border-radius: var(--radius);
       background: var(--card);
       border: 1px solid var(--card-border);
@@ -108,7 +125,7 @@
 
     .hero-left h1 {
       margin: 0;
-      font-size: clamp(1.55rem, 4vw, 2.35rem);
+      font-size: clamp(1.5rem, 4vw, 2.3rem);
       letter-spacing: -0.02em;
       background: linear-gradient(90deg, var(--accent), var(--accent-3), var(--accent-2));
       -webkit-background-clip: text;
@@ -118,7 +135,7 @@
 
     .hero-sub {
       margin: 4px 0 0;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
@@ -127,6 +144,44 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+    }
+
+    /* Quick Tab Filter Bar */
+    .tab-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      background: rgba(12, 7, 26, 0.84);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 1;
+      min-width: fit-content;
+      white-space: nowrap;
+      padding: 9px 14px;
+      min-height: 38px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent-2) 60%, var(--accent)));
+      color: #fff;
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 32%, transparent);
     }
 
     /* Grid */
@@ -145,17 +200,23 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       box-shadow: var(--shadow);
+      transition: border-color 0.25s, box-shadow 0.25s;
     }
 
-    @media (min-width: 820px) {
+    .card.hidden-tab {
+      display: none;
+    }
+
+    @media (min-width: 840px) {
       .span-6 { grid-column: span 6; }
       .span-7 { grid-column: span 7; }
       .span-5 { grid-column: span 5; }
+      .span-12 { grid-column: span 12; }
     }
 
     .card h2 {
       margin: 0 0 12px;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -164,8 +225,8 @@
     }
 
     .badge {
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.1);
@@ -188,13 +249,13 @@
 
     @keyframes pulseBadge {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
+      50% { transform: scale(1.06); }
     }
 
     /* Inputs & Buttons */
     label.field-label {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
       margin-bottom: 5px;
       font-weight: 600;
@@ -208,12 +269,12 @@
     select,
     textarea {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--card-border);
-      background: rgba(8, 6, 20, 0.62);
+      background: rgba(8, 6, 20, 0.65);
       color: var(--text);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-family: inherit;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
@@ -221,24 +282,24 @@
 
     input:focus, select:focus, textarea:focus {
       border-color: var(--accent-2);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-2) 25%, transparent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-2) 24%, transparent);
     }
 
     textarea {
       resize: vertical;
-      min-height: 92px;
+      min-height: 86px;
     }
 
     .row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
       align-items: center;
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
       margin-bottom: 12px;
     }
@@ -248,17 +309,17 @@
       border: 1px solid var(--card-border);
       background: rgba(255, 255, 255, 0.09);
       color: var(--text);
-      padding: 11px 15px;
+      padding: 10px 14px;
       border-radius: 13px;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      min-height: 44px;
+      gap: 6px;
+      min-height: 43px;
       transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
@@ -267,23 +328,15 @@
       border-color: rgba(255, 255, 255, 0.34);
     }
 
-    button:active {
-      transform: scale(0.96);
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-    }
+    button:active { transform: scale(0.96); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 68%, #6d28d9));
       border-color: transparent;
-      color: #ffffff;
-      box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 34%, transparent);
+      color: #fff;
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 32%, transparent);
     }
-
     .btn-primary:hover {
       filter: brightness(1.08);
       background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 68%, #6d28d9));
@@ -301,6 +354,12 @@
       color: #1f1402;
     }
 
+    .btn-ok {
+      background: linear-gradient(135deg, #38e59d, #059669);
+      border-color: transparent;
+      color: #042416;
+    }
+
     .btn-danger {
       background: color-mix(in srgb, var(--danger) 24%, transparent);
       border-color: color-mix(in srgb, var(--danger) 55%, transparent);
@@ -309,16 +368,144 @@
 
     .btn-big {
       width: 100%;
-      padding: 15px 18px;
-      font-size: 1.08rem;
-      min-height: 56px;
+      padding: 14px 16px;
+      font-size: 1.04rem;
+      min-height: 54px;
     }
 
     .btn-small {
       padding: 7px 11px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       min-height: 34px;
       border-radius: 10px;
+    }
+
+    /* Visualizer & Audio Controls */
+    #visualizerCanvas {
+      width: 100%;
+      height: 78px;
+      display: block;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid var(--card-border);
+      margin-bottom: 12px;
+    }
+
+    .audio-panel {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--card-border);
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .volume-wrap label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      min-width: 58px;
+    }
+
+    .volume-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent-2);
+      cursor: pointer;
+    }
+
+    .toggle-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chip-check input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent-3);
+      cursor: pointer;
+    }
+
+    .music-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+      gap: 9px;
+    }
+
+    .music-btn {
+      flex-direction: column;
+      padding: 11px 10px;
+      min-height: 60px;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .music-btn small {
+      font-size: 0.72rem;
+      font-weight: 600;
+      opacity: 0.82;
+    }
+
+    .music-btn.active {
+      border-color: var(--accent-3);
+      box-shadow: 0 0 20px color-mix(in srgb, var(--accent-3) 50%, transparent);
+      outline: 2px solid var(--accent-3);
+      outline-offset: 1px;
+    }
+
+    /* Soundboard */
+    .sound-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .sound-btn {
+      flex-direction: column;
+      padding: 12px 8px;
+      min-height: 76px;
+      font-size: 0.83rem;
+      text-align: center;
+      position: relative;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+    }
+
+    .sound-btn .emoji { font-size: 1.45rem; line-height: 1; }
+    .sound-btn .key-hint {
+      position: absolute;
+      top: 5px;
+      right: 7px;
+      font-size: 0.65rem;
+      color: var(--muted);
+      opacity: 0.7;
+    }
+
+    .sound-btn.playing {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--accent-2) 48%, transparent);
     }
 
     /* Countdown */
@@ -329,7 +516,7 @@
       border-radius: 14px;
       text-align: center;
       font-weight: 800;
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       color: #1a0918;
       background: linear-gradient(90deg, var(--accent-3), var(--accent), var(--accent-2));
       background-size: 200% 200%;
@@ -346,19 +533,19 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
-      margin: 14px 0 8px;
+      margin: 12px 0 8px;
     }
 
     .cd-box {
       text-align: center;
-      padding: 12px 6px;
+      padding: 11px 6px;
       border-radius: 14px;
       background: rgba(0, 0, 0, 0.34);
       border: 1px solid var(--card-border);
     }
 
     .cd-num {
-      font-size: clamp(1.35rem, 4.5vw, 2.2rem);
+      font-size: clamp(1.3rem, 4.4vw, 2.15rem);
       font-weight: 900;
       line-height: 1.1;
       color: var(--accent-3);
@@ -366,7 +553,7 @@
     }
 
     .cd-lbl {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--muted);
       margin-top: 3px;
       text-transform: uppercase;
@@ -374,29 +561,28 @@
     }
 
     .note {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.44;
       margin: 8px 0 0;
     }
 
     .warn-text {
       color: #ffd089;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       line-height: 1.4;
       margin-top: 8px;
     }
 
-    /* Status line */
     .status-box {
       margin-top: 10px;
       padding: 10px 12px;
       border-radius: 12px;
       background: rgba(0, 0, 0, 0.32);
       border: 1px solid var(--card-border);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text);
-      min-height: 42px;
+      min-height: 40px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -404,67 +590,12 @@
       word-break: break-word;
     }
 
-    /* Soundboard */
-    .sound-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .sound-btn {
-      flex-direction: column;
-      padding: 14px 10px;
-      min-height: 82px;
-      font-size: 0.88rem;
-      text-align: center;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
-    }
-
-    .sound-btn .emoji {
-      font-size: 1.55rem;
-      line-height: 1;
-    }
-
-    .sound-btn.playing {
-      border-color: var(--accent-2);
-      box-shadow: 0 0 18px color-mix(in srgb, var(--accent-2) 45%, transparent);
-    }
-
-    .volume-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-      min-width: 170px;
-    }
-
-    .volume-wrap input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent-2);
-      cursor: pointer;
-    }
-
-    /* Music buttons */
-    .music-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .music-btn.active {
-      border-color: var(--accent-3);
-      box-shadow: 0 0 18px color-mix(in srgb, var(--accent-3) 45%, transparent);
-      background: color-mix(in srgb, var(--accent-3) 22%, transparent);
-    }
-
     /* Wheel */
     .wheel-wrap {
       position: relative;
-      width: min(310px, 84vw);
-      height: min(310px, 84vw);
-      margin: 14px auto 12px;
+      width: min(300px, 82vw);
+      height: min(300px, 82vw);
+      margin: 12px auto;
     }
 
     #wheelCanvas {
@@ -492,18 +623,169 @@
 
     .wheel-result {
       text-align: center;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-radius: 12px;
       background: rgba(0, 0, 0, 0.36);
       border: 1px solid var(--card-border);
-      min-height: 46px;
+      min-height: 44px;
       color: var(--accent-3);
       margin-bottom: 10px;
     }
 
-    /* Details/Settings */
+    /* Mini-Game Arena */
+    .game-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .mini-stat {
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--card-border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #gameArena {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.45));
+      border: 1px dashed var(--accent-2);
+      overflow: hidden;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+
+    .game-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.96rem;
+      pointer-events: none;
+    }
+
+    .game-balloon {
+      position: absolute;
+      width: 50px;
+      height: 60px;
+      border-radius: 50% 50% 48% 48%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #0e071a;
+      box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.24), inset 6px 8px 12px rgba(255, 255, 255, 0.34);
+      animation: popIn 0.16s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.4); opacity: 0.3; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Lists (Friends, Teams, Wishes) */
+    .item-list {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      font-size: 0.92rem;
+    }
+
+    .list-row strong { color: var(--text); }
+    .list-row span.sub {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .score-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .score-val {
+      min-width: 34px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--accent-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Jokes / Prompts Box */
+    .joke-box {
+      margin-top: 10px;
+      padding: 15px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed var(--accent-2);
+      font-size: 1rem;
+      line-height: 1.48;
+      min-height: 70px;
+      color: var(--text);
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--card-border);
+      margin-top: 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .stat-big {
+      font-size: 1.38rem;
+      color: var(--accent-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Details */
     details {
       margin-top: 12px;
       border: 1px solid var(--card-border);
@@ -524,29 +806,16 @@
       user-select: none;
     }
 
-    summary::-webkit-details-marker {
-      display: none;
-    }
-
-    summary::after {
-      content: "▼";
-      font-size: 0.72rem;
-      transition: transform 0.2s;
-    }
-
-    details[open] summary::after {
-      transform: rotate(180deg);
-    }
-
-    .details-body {
-      margin-top: 12px;
-    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "▼"; font-size: 0.72rem; transition: transform 0.2s; }
+    details[open] summary::after { transform: rotate(180deg); }
+    .details-body { margin-top: 12px; }
 
     .checkbox-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       cursor: pointer;
       user-select: none;
     }
@@ -558,89 +827,21 @@
       cursor: pointer;
     }
 
-    /* Friends list */
-    .friends-list {
-      list-style: none;
-      margin: 10px 0 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .friend-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--card-border);
-      font-size: 0.92rem;
-    }
-
-    .friend-info strong {
-      color: var(--text);
-    }
-
-    .friend-info span {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    /* Hype & Joke */
-    .stat-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid var(--card-border);
-      margin-top: 10px;
-      font-weight: 700;
-    }
-
-    .stat-big {
-      font-size: 1.45rem;
-      color: var(--accent-3);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .joke-box {
-      margin-top: 10px;
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.34);
-      border: 1px dashed var(--accent-2);
-      font-size: 0.98rem;
-      line-height: 1.48;
-      min-height: 62px;
-      color: var(--text);
-    }
-
-    /* Secret input group */
     .secret-group {
       display: flex;
       gap: 6px;
       align-items: stretch;
     }
+    .secret-group input { flex: 1; }
 
-    .secret-group input {
-      flex: 1;
-    }
-
-    /* Floating Layers */
-    #confettiCanvas {
+    /* Floating Effect Layers */
+    #fxCanvas {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
       pointer-events: none;
-      z-index: 60;
+      z-index: 65;
     }
 
     #balloonLayer {
@@ -664,21 +865,6 @@
       user-select: none;
     }
 
-    .balloon::before {
-      content: "";
-      position: absolute;
-      bottom: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      border-left: 6px solid transparent;
-      border-right: 6px solid transparent;
-      border-bottom: 10px solid inherit;
-      width: 10px;
-      height: 10px;
-      background: inherit;
-      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-    }
-
     .balloon::after {
       content: "";
       position: absolute;
@@ -696,7 +882,7 @@
       100% { transform: translateY(-130vh) translateX(-14px) rotate(-4deg); }
     }
 
-    /* Fullscreen Birthday LED Overlay (veilige snelheid < 3 Hz) */
+    /* Disco Schermlicht (veilig kleurverloop < 3 Hz) */
     #discoOverlay {
       display: none;
       position: fixed;
@@ -712,13 +898,8 @@
       animation: calmWave 6s ease infinite;
     }
 
-    #discoOverlay.active {
-      display: flex;
-    }
-
-    #discoOverlay.party-speed {
-      animation: partyWave 2s ease infinite;
-    }
+    #discoOverlay.active { display: flex; }
+    #discoOverlay.party-speed { animation: partyWave 2s ease infinite; }
 
     @keyframes calmWave {
       0% { background-position: 0% 50%; }
@@ -733,7 +914,7 @@
     }
 
     .disco-panel {
-      background: rgba(12, 8, 26, 0.62);
+      background: rgba(12, 8, 26, 0.68);
       border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 24px;
       padding: 22px 24px;
@@ -743,10 +924,34 @@
       -webkit-backdrop-filter: blur(10px);
     }
 
-    .disco-panel h2 {
-      margin: 0 0 8px;
+    /* Party Countdown Drop Overlay */
+    #dropOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      font-size: 1.8rem;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle, rgba(255, 71, 184, 0.35), rgba(8, 4, 20, 0.96));
+    }
+
+    #dropOverlay.active { display: flex; }
+
+    #dropNumber {
+      font-size: clamp(5rem, 26vw, 11rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--accent-3);
+      text-shadow: 0 0 36px color-mix(in srgb, var(--accent) 80%, transparent);
+    }
+
+    #dropText {
+      margin: 12px 0 24px;
+      font-size: clamp(1.2rem, 5vw, 1.8rem);
+      font-weight: 800;
     }
 
     /* Toasts */
@@ -764,7 +969,7 @@
     }
 
     .toast {
-      background: rgba(14, 10, 30, 0.94);
+      background: rgba(14, 10, 30, 0.95);
       border: 1px solid var(--accent-2);
       color: var(--text);
       padding: 10px 14px;
@@ -799,23 +1004,30 @@
   </style>
 </head>
 <body>
-  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
   <div id="balloonLayer" aria-hidden="true"></div>
   <div id="toastContainer" role="status" aria-live="polite"></div>
 
-  <!-- Volledig scherm LED-licht modus -->
+  <!-- Schermlicht overlay -->
   <div id="discoOverlay" role="dialog" aria-modal="true" aria-label="Birthday lichtmodus">
     <div class="disco-panel">
-      <h2 id="discoModeLabel">BIRTHDAY LICHT</h2>
-      <p class="note" style="color: #fff; margin-bottom: 14px;">Zet je schermhelderheid hoog voor extra sfeer in een donkere kamer. Deze modus blijft bewust onder flitsgrenzen.</p>
-      <div class="row" style="justify-content: center;">
+      <h2 id="discoModeLabel" style="margin:0 0 8px; font-size:1.7rem;">BIRTHDAY LICHT</h2>
+      <p class="note" style="color:#fff; margin-bottom:14px;">Zet je schermhelderheid hoog voor extra sfeer. Deze modus gebruikt een rustig kleurverloop.</p>
+      <div class="row" style="justify-content:center;">
         <button type="button" id="btnDiscoCalm" class="btn-small">Rustige regenboog</button>
         <button type="button" id="btnDiscoParty" class="btn-small btn-gold">Sneller kleurverloop</button>
       </div>
-      <div style="margin-top: 14px;">
+      <div style="margin-top:14px;">
         <button type="button" id="btnCloseDisco" class="btn-danger btn-big">Sluit schermlicht</button>
       </div>
     </div>
+  </div>
+
+  <!-- 5-4-3-2-1 Aftel-Drop overlay -->
+  <div id="dropOverlay" role="dialog" aria-modal="true" aria-label="Party countdown drop">
+    <div id="dropNumber">5</div>
+    <div id="dropText">Maak je klaar voor het feest!</div>
+    <button type="button" id="btnCancelDrop" class="btn-danger">Sluiten</button>
   </div>
 
   <main class="app">
@@ -823,24 +1035,229 @@
     <header class="hero">
       <div class="hero-left">
         <h1 id="partyTitleDisplay">Verjaardag Party Hub</h1>
-        <p class="hero-sub">Soundboard, spraakbesturing, LED-strip knop en mini-feestgames voor laptop en gsm.</p>
+        <p class="hero-sub">Extra luide muziekbox, 18 geluiden, vuurwerk, games, spraak &amp; aftelklok.</p>
       </div>
       <div class="hero-controls">
         <label class="sr-only" for="themeSelect">Kies thema</label>
-        <select id="themeSelect" aria-label="Kies thema" style="width: auto; min-width: 148px;">
+        <select id="themeSelect" aria-label="Kies thema" style="width:auto; min-width:146px;">
           <option value="neon">Thema: Neon Party</option>
           <option value="gold">Thema: Disco Goud</option>
           <option value="cyber">Thema: Cyber Blauw</option>
           <option value="tropical">Thema: Tropical</option>
+          <option value="sunset">Thema: Sunset</option>
         </select>
         <button type="button" id="btnQuickConfetti" class="btn-gold">Confetti!</button>
         <span id="storageStatus" class="badge ok">Opslag actief</span>
       </div>
     </header>
 
+    <!-- Snelle tabbladen -->
+    <nav class="tab-bar" aria-label="Onderdelen filter">
+      <button type="button" class="tab-btn active" data-filter="all">Alles</button>
+      <button type="button" class="tab-btn" data-filter="music">Muziek &amp; Sound</button>
+      <button type="button" class="tab-btn" data-filter="games">Spelletjes &amp; Show</button>
+      <button type="button" class="tab-btn" data-filter="tools">Datum, LED &amp; Lijst</button>
+    </nav>
+
     <div class="grid">
-      <!-- 1. Aftelklok & Blijvende Verjaardag -->
-      <section class="card span-6" aria-labelledby="headingBirthday">
+      <!-- 1. MUZIEKBOX XL (Harder, Langer & Auto-DJ) -->
+      <section class="card span-7" data-cat="music" aria-labelledby="headingMusic">
+        <h2 id="headingMusic">
+          <span>Muziekbox XL (Extra Luid &amp; Lang)</span>
+          <span id="musicStatus" class="badge">Stil</span>
+        </h2>
+
+        <canvas id="visualizerCanvas" width="600" height="120" aria-label="Muziek visualizer"></canvas>
+
+        <div class="audio-panel">
+          <div class="volume-wrap">
+            <label for="volumeSlider">Volume</label>
+            <input type="range" id="volumeSlider" min="0" max="200" step="5" value="125">
+            <span id="volumeValue" style="min-width:48px; text-align:right; font-weight:800; color:var(--accent-3); font-variant-numeric:tabular-nums;">125%</span>
+          </div>
+          <div class="volume-wrap">
+            <label for="tempoSlider">Tempo</label>
+            <input type="range" id="tempoSlider" min="0.75" max="1.35" step="0.05" value="1">
+            <span id="tempoValue" style="min-width:48px; text-align:right; font-weight:800; color:var(--accent-2); font-variant-numeric:tabular-nums;">1.00×</span>
+          </div>
+          <div class="toggle-chips">
+            <label class="chip-check"><input type="checkbox" id="chkTurboLoud" checked> Turbo Boost (Extra Hard)</label>
+            <label class="chip-check"><input type="checkbox" id="chkBassBoost" checked> Bass Boost</label>
+            <label class="chip-check"><input type="checkbox" id="chkMusicLoop" checked> Blijf herhalen (Loop)</label>
+          </div>
+          <p class="note" style="margin:0;">Let op je oren als je oortjes draagt — Turbo Boost + 200% is vooral bedoeld voor boxen of gsm-speaker.</p>
+        </div>
+
+        <div class="music-grid">
+          <button type="button" id="btnTrackHbClassic" class="music-btn btn-gold">
+            Happy Birthday (XL)
+            <small>2 coupletten + Hoera-einde</small>
+          </button>
+          <button type="button" id="btnTrackHb8bit" class="music-btn btn-cyan">
+            Happy Birthday (8-Bit XL)
+            <small>Arcade remix met drums</small>
+          </button>
+          <button type="button" id="btnTrackHbRemix" class="music-btn btn-primary">
+            Happy Birthday (Dance)
+            <small>Club kick + synth lead</small>
+          </button>
+          <button type="button" id="btnTrackFestival" class="music-btn btn-ok">
+            Festival Synth Drop
+            <small>Opzwepende mainstage beat</small>
+          </button>
+          <button type="button" id="btnTrackTechno" class="music-btn">
+            Party Techno Beat
+            <small>128 BPM + build &amp; drop</small>
+          </button>
+          <button type="button" id="btnTrackDisco" class="music-btn">
+            Funky Disco Groove
+            <small>118 BPM + akkoorden</small>
+          </button>
+          <button type="button" id="btnTrackSummer" class="music-btn">
+            Summer Party Beat
+            <small>98 BPM zomerse groove</small>
+          </button>
+          <button type="button" id="btnTrackDnb" class="music-btn">
+            Neon Drum &amp; Bass
+            <small>156 BPM volle energie</small>
+          </button>
+        </div>
+
+        <div class="row" style="margin-top:11px;">
+          <button type="button" id="btnAutoDj" class="btn-cyan" style="flex:1;">Auto-DJ (wisselt zelf)</button>
+          <button type="button" id="btnNextTrack" class="btn-small" style="min-height:43px;">Volgende</button>
+          <button type="button" id="btnMusicStop" class="btn-danger" style="min-height:43px;">Stop muziek</button>
+        </div>
+      </section>
+
+      <!-- 2. FEEST-SHOW & PARTY ACTIES -->
+      <section class="card span-5" data-cat="games" aria-labelledby="headingShow">
+        <h2 id="headingShow">
+          <span>Feest-Show &amp; Hype</span>
+          <span class="badge">Live FX</span>
+        </h2>
+
+        <button type="button" id="btnStartDrop" class="btn-primary btn-big">AFTEL-DROP: 5 - 4 - 3 - 2 - 1!</button>
+
+        <div class="row" style="margin-top:10px;">
+          <button type="button" id="btnFireworks" class="btn-gold" style="flex:1;">Vuurwerk-show</button>
+          <button type="button" id="btnConfetti" class="btn-cyan" style="flex:1;">Confetti-kanon</button>
+        </div>
+        <div class="row" style="margin-top:9px;">
+          <button type="button" id="btnEmojiRain" style="flex:1;">Emoji-regen</button>
+          <button type="button" id="btnBalloons" style="flex:1;">Zweef-ballonnen</button>
+        </div>
+
+        <div class="stat-pill">
+          <span>Geprikte ballonnen:</span>
+          <span id="popCount" class="stat-big">0</span>
+        </div>
+
+        <button type="button" id="btnHype" class="btn-ok btn-big" style="margin-top:10px;">HOE HARD IS HET FEEST? (+1)</button>
+        <div class="stat-pill">
+          <span id="hypeLevel">Sfeer: Opwarmen</span>
+          <span id="hypeCount" class="stat-big">0</span>
+        </div>
+      </section>
+
+      <!-- 3. SOUNDBOARD (18 geluiden) -->
+      <section class="card span-12" data-cat="music" aria-labelledby="headingSound">
+        <h2 id="headingSound">
+          <span>Grappig Soundboard (18 extra luide effecten)</span>
+          <button type="button" id="btnStopAudio" class="btn-danger btn-small">Stop alle geluid</button>
+        </h2>
+        <p class="note" style="margin-top:0;">Op laptop kun je toetsen <strong>1 t/m 9</strong> drukken voor de eerste 9 geluiden, <strong>Spatie</strong> voor confetti, <strong>F</strong> voor vuurwerk en <strong>M</strong> voor muziek.</p>
+        <div id="soundGrid" class="sound-grid"></div>
+      </section>
+
+      <!-- 4. MINI-GAME: BALLONNEN-RUSH (30 sec) -->
+      <section class="card span-6" data-cat="games" aria-labelledby="headingGame">
+        <h2 id="headingGame">
+          <span>Mini-Game: Ballonnen-Rush</span>
+          <span class="badge">30 seconden</span>
+        </h2>
+
+        <div class="game-stats">
+          <div class="mini-stat">Score<strong id="gameScore">0</strong></div>
+          <div class="mini-stat">Tijd<strong id="gameTime">30s</strong></div>
+          <div class="mini-stat">Record<strong id="gameHighscore">0</strong></div>
+        </div>
+
+        <div id="gameArena">
+          <div id="gameHint" class="game-hint">Prik zo veel mogelijk ballonnen! Gouden = +3 punten, Bom = pas op (-2).</div>
+        </div>
+
+        <div class="row">
+          <button type="button" id="btnStartGame" class="btn-primary" style="flex:1;">Start Ballonnen-Rush</button>
+          <button type="button" id="btnStopGame" class="btn-danger btn-small">Stop</button>
+        </div>
+      </section>
+
+      <!-- 5. RAD VAN FORTUIN -->
+      <section class="card span-6" data-cat="games" aria-labelledby="headingWheel">
+        <h2 id="headingWheel">
+          <span>Feest Rad van Fortuin</span>
+          <span class="badge">Aanpasbaar</span>
+        </h2>
+
+        <div class="wheel-wrap">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <canvas id="wheelCanvas" width="600" height="600" aria-label="Rad van Fortuin"></canvas>
+        </div>
+
+        <div id="wheelResult" class="wheel-result">Druk op Draaien voor een opdracht!</div>
+
+        <button type="button" id="btnSpinWheel" class="btn-primary btn-big">DRAAI HET RAD!</button>
+
+        <details>
+          <summary>Eigen opdrachten aanpassen</summary>
+          <div class="details-body">
+            <label class="field-label" for="wheelInput">Eén opdracht per regel (minstens 2 regels)</label>
+            <textarea id="wheelInput"></textarea>
+            <div class="row" style="margin-top:8px;">
+              <button type="button" id="btnSaveWheel" class="btn-cyan btn-small">Opslaan</button>
+              <button type="button" id="btnResetWheel" class="btn-small">Standaard herstellen</button>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 6. WAARHEID / DOEN / GRAPPEN / GROEPSSPEL -->
+      <section class="card span-6" data-cat="games" aria-labelledby="headingJokes">
+        <h2 id="headingJokes">
+          <span>Party Opdrachten &amp; Grappen</span>
+          <span class="badge">Gezellig</span>
+        </h2>
+
+        <div class="row">
+          <button type="button" id="btnTruth" class="btn-cyan" style="flex:1;">Waarheid</button>
+          <button type="button" id="btnDare" class="btn-primary" style="flex:1;">Doen!</button>
+          <button type="button" id="btnGroupGame" class="btn-ok" style="flex:1;">Groepsspel</button>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <button type="button" id="btnJoke" class="btn-gold" style="flex:1;">Vertel een mop</button>
+          <button type="button" id="btnCompliment" style="flex:1;">Feest-compliment</button>
+        </div>
+
+        <div id="jokeOutput" class="joke-box">Kies een knop hierboven voor een mop, compliment, waarheid of grappige opdracht!</div>
+      </section>
+
+      <!-- 7. TEAM SCOREBORD -->
+      <section class="card span-6" data-cat="games" aria-labelledby="headingScoreboard">
+        <h2 id="headingScoreboard">
+          <span>Team &amp; Speler Scorebord</span>
+          <button type="button" id="btnResetScores" class="btn-small btn-danger">Reset punten</button>
+        </h2>
+
+        <div class="row">
+          <input type="text" id="teamNameInput" maxlength="24" placeholder="Bijv. Team Neon of naam" style="flex:1; min-width:140px;">
+          <button type="button" id="btnAddTeam" class="btn-cyan">Toevoegen</button>
+        </div>
+        <ul id="teamList" class="item-list"></ul>
+      </section>
+
+      <!-- 8. AFTELKLOK & VERJAARDAG -->
+      <section class="card span-6" data-cat="tools" aria-labelledby="headingBirthday">
         <h2 id="headingBirthday">
           <span>Aftelklok &amp; jouw verjaardag</span>
           <span id="saveStatus" class="badge">Klaar</span>
@@ -869,14 +1286,14 @@
 
         <div id="birthdayBanner" class="birthday-banner">VANDAAG IS HET FEEST! HAPPY BIRTHDAY!</div>
 
-        <div id="countdownWrap" class="countdown-grid" aria-live="polite">
+        <div class="countdown-grid" aria-live="polite">
           <div class="cd-box"><div id="cdDays" class="cd-num">00</div><div class="cd-lbl">Dagen</div></div>
           <div class="cd-box"><div id="cdHours" class="cd-num">00</div><div class="cd-lbl">Uren</div></div>
           <div class="cd-box"><div id="cdMins" class="cd-num">00</div><div class="cd-lbl">Minuten</div></div>
           <div class="cd-box"><div id="cdSecs" class="cd-num">00</div><div class="cd-lbl">Seconden</div></div>
         </div>
 
-        <p id="countdownNote" class="note">Kies een datum hierboven. Alles wordt automatisch op jouw eigen apparaat bewaard.</p>
+        <p id="countdownNote" class="note">Kies een datum hierboven. Alles blijft op jouw eigen toestel bewaard.</p>
 
         <details>
           <summary>Extra verjaardagen bewaren (vriendenlijstje op jouw toestel)</summary>
@@ -892,34 +1309,34 @@
               </div>
             </div>
             <button type="button" id="btnAddFriend" class="btn-cyan btn-small">Toevoegen aan lijst</button>
-            <ul id="friendsList" class="friends-list"></ul>
+            <ul id="friendsList" class="item-list"></ul>
           </div>
         </details>
       </section>
 
-      <!-- 2. Kruidvat LED-strip & Spraakcommando -->
-      <section class="card span-6" aria-labelledby="headingLed">
+      <!-- 9. LED-STRIP & SPRAAKBESTURING -->
+      <section class="card span-6" data-cat="tools" aria-labelledby="headingLed">
         <h2 id="headingLed">
           <span>LED-strip &amp; spraakbesturing</span>
           <span id="voiceBadge" class="badge">Mic uit</span>
         </h2>
 
-        <button type="button" id="btnLedBirthday" class="btn-primary btn-big">LED-STRIP: BIRTHDAY</button>
+        <button type="button" id="btnLedBirthday" class="btn-primary btn-big">LED / SCHERM: BIRTHDAY</button>
 
-        <div class="row" style="margin-top: 10px;">
-          <button type="button" id="btnVoiceToggle" class="btn-cyan" style="flex: 1;">Spraak aanzetten</button>
+        <div class="row" style="margin-top:10px;">
+          <button type="button" id="btnVoiceToggle" class="btn-cyan" style="flex:1;">Spraak aanzetten</button>
           <button type="button" id="btnLedDisco">Schermlicht</button>
-          <button type="button" id="btnLedOff" class="btn-danger">LED uit</button>
+          <button type="button" id="btnLedOff" class="btn-danger">Uit</button>
         </div>
 
-        <div id="ledStatus" class="status-box">LED klaar. Zonder webhook gebruikt de knop meteen het regenboog-schermlicht.</div>
+        <div id="ledStatus" class="status-box">Klaar. Zonder webhook opent de knop het regenboog-schermlicht met vuurwerk en fanfare.</div>
         <div id="voiceStatus" class="status-box">
-          <span>Spraak: nog niet gestart. Zeg bijv. <strong>"birthday"</strong>, <strong>"verjaardag"</strong>, <strong>"confetti"</strong>, <strong>"toeter"</strong>, <strong>"applaus"</strong>, <strong>"muziek"</strong> of <strong>"stop"</strong>.</span>
+          <span>Spraak: zeg bijv. <strong>"birthday"</strong>, <strong>"muziek"</strong>, <strong>"harder"</strong>, <strong>"volgende"</strong>, <strong>"vuurwerk"</strong>, <strong>"confetti"</strong>, <strong>"aftellen"</strong>, <strong>"rad"</strong> of <strong>"stop"</strong>.</span>
         </div>
         <p id="voiceHeard" class="note">Laatst gehoord: —</p>
 
-        <div class="row" style="margin-top: 10px;">
-          <div style="flex: 1; min-width: 150px;">
+        <div class="row" style="margin-top:10px;">
+          <div style="flex:1; min-width:145px;">
             <label class="field-label" for="voiceLang">Spraaktaal</label>
             <select id="voiceLang">
               <option value="nl-BE">Nederlands (België)</option>
@@ -927,181 +1344,73 @@
               <option value="en-US">Engels (voor "birthday")</option>
             </select>
           </div>
-          <label class="checkbox-row" style="margin-top: 18px;">
+          <label class="checkbox-row" style="margin-top:18px;">
             <input type="checkbox" id="chkContinuous">
             <span>Blijf doorluisteren</span>
           </label>
         </div>
 
         <details>
-          <summary>Kruidvat LED-strip webhook instellen (optioneel)</summary>
+          <summary>Optionele LED-webhook instellen (alleen lokaal bewaard)</summary>
           <div class="details-body">
-            <p class="note" style="margin-top: 0; margin-bottom: 10px;">
-              Een website kan een Kruidvat/Tuya LED-strip niet rechtstreeks over wifi bedienen. Koppel de scène <strong>birthday</strong> uit je lampen-app via een webhook (bijv. IFTTT, Home Assistant of MacroDroid/Shortcuts) en plak de link hieronder. Deze link wordt <strong>alleen lokaal in jouw browser</strong> bewaard en staat niet in de openbare GitHub-code.
-            </p>
             <label class="field-label" for="webhookUrlOn">Webhook URL — Birthday / Aan</label>
-            <div class="secret-group" style="margin-bottom: 10px;">
+            <div class="secret-group" style="margin-bottom:10px;">
               <input type="password" id="webhookUrlOn" placeholder="https://..." autocomplete="off">
               <button type="button" id="btnToggleSecret" class="btn-small">Toon</button>
             </div>
-
             <label class="field-label" for="webhookUrlOff">Webhook URL — Uit (optioneel)</label>
-            <input type="password" id="webhookUrlOff" placeholder="https://..." autocomplete="off" style="margin-bottom: 10px;">
-
-            <div class="row" style="margin-bottom: 10px;">
-              <div style="min-width: 120px;">
+            <input type="password" id="webhookUrlOff" placeholder="https://..." autocomplete="off" style="margin-bottom:10px;">
+            <div class="row" style="margin-bottom:10px;">
+              <div style="min-width:110px;">
                 <label class="field-label" for="webhookMethod">Methode</label>
                 <select id="webhookMethod">
                   <option value="POST">POST</option>
                   <option value="GET">GET</option>
                 </select>
               </div>
-              <label class="checkbox-row" style="margin-top: 18px;">
+              <label class="checkbox-row" style="margin-top:18px;">
                 <input type="checkbox" id="chkNoCors" checked>
-                <span>no-cors (tegen CORS-fouten)</span>
+                <span>no-cors</span>
               </label>
             </div>
-
             <div class="row">
               <button type="button" id="btnSaveLed" class="btn-primary btn-small">Webhook bewaren</button>
               <button type="button" id="btnTestWebhook" class="btn-small">Test Birthday-signaal</button>
             </div>
-            <p id="mixedContentWarn" class="warn-text" style="display: none;">
-              Let op: op GitHub Pages (HTTPS) blokkeren browsers losse http://-links naar je thuisnetwerk. Gebruik een https://-webhook.
-            </p>
+            <p id="mixedContentWarn" class="warn-text" style="display:none;">Gebruik op GitHub Pages (HTTPS) alleen een https://-webhook.</p>
           </div>
         </details>
       </section>
 
-      <!-- 3. Soundboard -->
-      <section class="card span-7" aria-labelledby="headingSound">
-        <h2 id="headingSound">
-          <span>Grappig Verjaardag Soundboard</span>
-          <span class="badge">14 geluiden</span>
+      <!-- 10. LOKAAL GASTENBOEK / WENSEN -->
+      <section class="card span-12" data-cat="tools" aria-labelledby="headingWishes">
+        <h2 id="headingWishes">
+          <span>Feest-wensenbord (blijft privé op dit toestel)</span>
+          <span class="badge">Lokaal</span>
         </h2>
-
-        <div class="row">
-          <div class="volume-wrap">
-            <label for="volumeSlider" style="font-size: 0.88rem; font-weight: 700;">Volume</label>
-            <input type="range" id="volumeSlider" min="0" max="100" value="75">
-            <span id="volumeValue" style="min-width: 38px; text-align: right; font-variant-numeric: tabular-nums;">75%</span>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="wishAuthor">Naam / bijnaam</label>
+            <input type="text" id="wishAuthor" maxlength="25" placeholder="Bijv. Alex">
           </div>
-          <button type="button" id="btnStopAudio" class="btn-danger btn-small">Stop alle geluid</button>
-        </div>
-
-        <div id="soundGrid" class="sound-grid"></div>
-      </section>
-
-      <!-- 4. Muziekbox -->
-      <section class="card span-5" aria-labelledby="headingMusic">
-        <h2 id="headingMusic">
-          <span>Mini Muziekbox</span>
-          <span id="musicStatus" class="badge">Stil</span>
-        </h2>
-        <p class="note" style="margin-top: 0;">Klik op een liedje of beat. Alles speelt live in je browser zonder downloads.</p>
-
-        <div class="music-grid">
-          <button type="button" id="btnMusicClassic" class="music-btn btn-gold">Happy Birthday (Klassiek)</button>
-          <button type="button" id="btnMusic8bit" class="music-btn btn-cyan">Happy Birthday (8-Bit)</button>
-          <button type="button" id="btnMusicTechno" class="music-btn btn-primary">Party Techno Beat</button>
-          <button type="button" id="btnMusicFunk" class="music-btn">Funky Bass Loop</button>
-        </div>
-        <div style="margin-top: 10px;">
-          <button type="button" id="btnMusicStop" class="btn-danger" style="width: 100%;">Stop muziek</button>
-        </div>
-
-        <hr style="border: 0; border-top: 1px solid var(--card-border); margin: 16px 0;">
-
-        <h2 style="font-size: 1.05rem; margin-bottom: 10px;">Feest-acties &amp; teller</h2>
-        <div class="row">
-          <button type="button" id="btnConfetti" class="btn-gold" style="flex: 1;">Confetti-kanon</button>
-          <button type="button" id="btnBalloons" class="btn-cyan" style="flex: 1;">Ballonnen!</button>
-        </div>
-        <div class="stat-pill">
-          <span>Geprikte ballonnen:</span>
-          <span id="popCount" class="stat-big">0</span>
-        </div>
-
-        <button type="button" id="btnHype" class="btn-primary btn-big" style="margin-top: 10px;">HOE HARD IS HET FEEST? (+1)</button>
-        <div class="stat-pill">
-          <span id="hypeLevel">Sfeer: Opwarmen</span>
-          <span id="hypeCount" class="stat-big">0</span>
-        </div>
-      </section>
-
-      <!-- 5. Rad van Fortuin -->
-      <section class="card span-6" aria-labelledby="headingWheel">
-        <h2 id="headingWheel">
-          <span>Feest Rad van Fortuin</span>
-          <span class="badge">Aanpasbaar</span>
-        </h2>
-
-        <div class="wheel-wrap">
-          <div class="wheel-pointer" aria-hidden="true"></div>
-          <canvas id="wheelCanvas" width="600" height="600" aria-label="Rad van Fortuin"></canvas>
-        </div>
-
-        <div id="wheelResult" class="wheel-result">Druk op Draaien voor een grappige opdracht!</div>
-
-        <div class="row">
-          <button type="button" id="btnSpinWheel" class="btn-primary btn-big">DRAAI HET RAD!</button>
-        </div>
-
-        <details>
-          <summary>Eigen opdrachten aanpassen</summary>
-          <div class="details-body">
-            <label class="field-label" for="wheelInput">Eén opdracht per regel (minstens 2 regels)</label>
-            <textarea id="wheelInput"></textarea>
-            <div class="row" style="margin-top: 8px;">
-              <button type="button" id="btnSaveWheel" class="btn-cyan btn-small">Opslaan</button>
-              <button type="button" id="btnResetWheel" class="btn-small">Standaard herstellen</button>
-            </div>
+          <div style="grid-column: span 2;">
+            <label class="field-label" for="wishText">Grappige wens of berichtje</label>
+            <input type="text" id="wishText" maxlength="120" placeholder="Fijne verjaardag en goed feestje!">
           </div>
-        </details>
-      </section>
-
-      <!-- 6. Grappen & Complimenten -->
-      <section class="card span-6" aria-labelledby="headingJokes">
-        <h2 id="headingJokes">
-          <span>Grappen &amp; Feest-berichten</span>
-          <span class="badge">Vrolijk</span>
-        </h2>
-        <p class="note" style="margin-top: 0;">Ideaal voor op de party: een flauwe verjaardagsmop of een extra hype-berichtje.</p>
-
-        <div class="row" style="margin-top: 12px;">
-          <button type="button" id="btnJoke" class="btn-gold" style="flex: 1;">Vertel een mop</button>
-          <button type="button" id="btnCompliment" class="btn-cyan" style="flex: 1;">Feest-compliment</button>
         </div>
-
-        <div id="jokeOutput" class="joke-box">Klik op een knop hierboven voor een verjaardagsmop of compliment!</div>
-
-        <details>
-          <summary>Snelle spraakcommando's overzicht</summary>
-          <div class="details-body">
-            <ul style="margin: 0; padding-left: 18px; line-height: 1.7; font-size: 0.9rem; color: var(--muted);">
-              <li><strong>"birthday" / "birday" / "verjaardag"</strong> — LED Birthday + fanfare + confetti</li>
-              <li><strong>"confetti"</strong> — Confetti-kanon afvuren</li>
-              <li><strong>"ballon" / "ballonnen"</strong> — Zwevende ballonnen (klik om te prikken)</li>
-              <li><strong>"toeter" / "airhorn"</strong> — Airhorn geluid</li>
-              <li><strong>"applaus"</strong> — Applaus afspelen</li>
-              <li><strong>"muziek" / "liedje"</strong> — Happy Birthday starten</li>
-              <li><strong>"rad" / "draai"</strong> — Rad van Fortuin draaien</li>
-              <li><strong>"disco" / "regenboog"</strong> — Schermlicht openen</li>
-              <li><strong>"stop" / "uit" / "stil"</strong> — Muziek, schermlicht en optionele LED uit</li>
-            </ul>
-          </div>
-        </details>
+        <button type="button" id="btnAddWish" class="btn-gold">Plaats wens</button>
+        <ul id="wishList" class="item-list"></ul>
       </section>
     </div>
 
-    <p class="footer-note">Alle gegevens (datum, lijstje, instellingen en webhook-URL) blijven privé in de opslag van jouw eigen browser staan.</p>
+    <p class="footer-note">Alle gegevens (datum, wensen, scorebord, record en instellingen) blijven alleen lokaal in jouw eigen browser bewaard — niets wordt openbaar naar GitHub gestuurd.</p>
   </main>
 
   <script>
     (function () {
       'use strict';
 
-      /* ================= VEILIGE OPSLAG (localStorage + fallback) ================= */
+      /* ================= VEILIGE OPSLAG ================= */
       const PREFIX = 'pw26_';
       const memStore = Object.create(null);
       let storageAvailable = true;
@@ -1110,7 +1419,7 @@
         const testKey = PREFIX + '__test__';
         window.localStorage.setItem(testKey, '1');
         window.localStorage.removeItem(testKey);
-      } catch (err) {
+      } catch (e) {
         storageAvailable = false;
       }
 
@@ -1120,7 +1429,7 @@
           try {
             const val = window.localStorage.getItem(fullKey);
             return val === null ? fallback : val;
-          } catch (err) {
+          } catch (e) {
             return memStore[fullKey] !== undefined ? memStore[fullKey] : fallback;
           }
         }
@@ -1129,15 +1438,12 @@
 
       function setStore(key, value) {
         const fullKey = PREFIX + key;
-        const strVal = String(value);
-        memStore[fullKey] = strVal;
+        memStore[fullKey] = String(value);
         if (storageAvailable) {
           try {
-            window.localStorage.setItem(fullKey, strVal);
+            window.localStorage.setItem(fullKey, String(value));
             return true;
-          } catch (err) {
-            return false;
-          }
+          } catch (e) { return false; }
         }
         return false;
       }
@@ -1146,18 +1452,11 @@
         const fullKey = PREFIX + key;
         delete memStore[fullKey];
         if (storageAvailable) {
-          try {
-            window.localStorage.removeItem(fullKey);
-          } catch (err) {
-            /* negeer */
-          }
+          try { window.localStorage.removeItem(fullKey); } catch (e) {}
         }
       }
 
-      /* ================= HULPFUNCTIES ================= */
-      function byId(id) {
-        return document.getElementById(id);
-      }
+      function byId(id) { return document.getElementById(id); }
 
       function showToast(msg) {
         const wrap = byId('toastContainer');
@@ -1166,72 +1465,42 @@
         el.className = 'toast';
         el.textContent = msg;
         wrap.appendChild(el);
-        setTimeout(() => {
-          el.remove();
-        }, 2800);
+        setTimeout(() => el.remove(), 2700);
       }
 
-      function pad2(n) {
-        return String(n).padStart(2, '0');
+      function pad2(n) { return String(n).padStart(2, '0'); }
+
+      function readJson(key, fallback) {
+        try {
+          const parsed = JSON.parse(getStore(key, ''));
+          return parsed !== null && parsed !== undefined ? parsed : fallback;
+        } catch (e) {
+          return fallback;
+        }
       }
 
-      function formatLocalISO(dt) {
-        return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
-      }
-
-      function parseLocalDate(str) {
-        if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
-        const parts = str.split('-').map(Number);
-        const y = parts[0];
-        const m = parts[1];
-        const d = parts[2];
-        const dt = new Date(y, m - 1, d, 0, 0, 0, 0);
-        if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
-          return null;
-        }
-        return dt;
-      }
-
-      function getNextOccurrence(dateObj, timeStr) {
-        const now = new Date();
-        let hh = 0;
-        let mm = 0;
-        if (timeStr && /^\d{2}:\d{2}$/.test(timeStr)) {
-          const tp = timeStr.split(':').map(Number);
-          hh = tp[0];
-          mm = tp[1];
-        }
-
-        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
-        const chosenStart = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 0, 0, 0, 0);
-
-        // Als exact dezelfde dag en maand als vandaag -> feest!
-        if (chosenStart.getMonth() === todayStart.getMonth() && chosenStart.getDate() === todayStart.getDate()) {
-          return { isToday: true, target: new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0, 0), isRecurring: chosenStart < todayStart };
-        }
-
-        // Als gekozen datum in de toekomst ligt -> gebruik exact die datum
-        if (chosenStart > todayStart) {
-          return { isToday: false, target: new Date(chosenStart.getFullYear(), chosenStart.getMonth(), chosenStart.getDate(), hh, mm, 0, 0), isRecurring: false };
-        }
-
-        // Als gekozen datum in het verleden ligt (bijv. geboortedatum) -> tel af naar volgende jaarlijkse verjaardag
-        let next = new Date(now.getFullYear(), dateObj.getMonth(), dateObj.getDate(), hh, mm, 0, 0);
-        // Schrikkeldag (29 feb) veilig naar 28 feb of 1 mrt in niet-schrikkeljaar
-        if (dateObj.getMonth() === 1 && dateObj.getDate() === 29 && next.getMonth() !== 1) {
-          next = new Date(now.getFullYear(), 1, 28, hh, mm, 0, 0);
-        }
-        if (next <= now) {
-          const nextYear = now.getFullYear() + 1;
-          next = new Date(nextYear, dateObj.getMonth(), dateObj.getDate(), hh, mm, 0, 0);
-          if (dateObj.getMonth() === 1 && dateObj.getDate() === 29 && next.getMonth() !== 1) {
-            next = new Date(nextYear, 1, 28, hh, mm, 0, 0);
+      /* ================= TABBLADEN FILTER ================= */
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const cards = document.querySelectorAll('.card[data-cat]');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          tabBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          cards.forEach((c) => {
+            if (filter === 'all' || c.getAttribute('data-cat') === filter) {
+              c.classList.remove('hidden-tab');
+            } else {
+              c.classList.add('hidden-tab');
+            }
+          });
+          if (filter === 'all' || filter === 'games') {
+            drawWheel();
           }
-        }
-        return { isToday: false, target: next, isRecurring: true };
-      }
+        });
+      });
 
-      /* ================= OPSLAGSTATUS & THEMA ================= */
+      /* ================= THEMA & OPSLAGSTATUS ================= */
       const storageBadge = byId('storageStatus');
       if (!storageAvailable) {
         storageBadge.textContent = 'Tijdelijke opslag';
@@ -1240,7 +1509,7 @@
 
       const themeSelect = byId('themeSelect');
       function applyTheme(name) {
-        const allowed = ['neon', 'gold', 'cyber', 'tropical'];
+        const allowed = ['neon', 'gold', 'cyber', 'tropical', 'sunset'];
         const chosen = allowed.includes(name) ? name : 'neon';
         document.documentElement.setAttribute('data-theme', chosen);
         themeSelect.value = chosen;
@@ -1249,7 +1518,45 @@
       applyTheme(getStore('theme', 'neon'));
       themeSelect.addEventListener('change', () => applyTheme(themeSelect.value));
 
-      /* ================= VERJAARDAG OPSLAAN & AFTELKLOK ================= */
+      /* ================= VERJAARDAG & AFTELKLOK ================= */
+      function formatLocalISO(dt) {
+        return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+      }
+
+      function parseLocalDate(str) {
+        if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+        const p = str.split('-').map(Number);
+        const dt = new Date(p[0], p[1] - 1, p[2], 0, 0, 0, 0);
+        if (dt.getFullYear() !== p[0] || dt.getMonth() !== p[1] - 1 || dt.getDate() !== p[2]) return null;
+        return dt;
+      }
+
+      function getNextOccurrence(dateObj, timeStr) {
+        const now = new Date();
+        let hh = 0, mm = 0;
+        if (timeStr && /^\d{2}:\d{2}$/.test(timeStr)) {
+          const tp = timeStr.split(':').map(Number);
+          hh = tp[0]; mm = tp[1];
+        }
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+        const chosenStart = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 0, 0, 0, 0);
+
+        if (chosenStart.getMonth() === todayStart.getMonth() && chosenStart.getDate() === todayStart.getDate()) {
+          return { isToday: true, target: new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0, 0), isRecurring: chosenStart < todayStart };
+        }
+        if (chosenStart > todayStart) {
+          return { isToday: false, target: new Date(chosenStart.getFullYear(), chosenStart.getMonth(), chosenStart.getDate(), hh, mm, 0, 0), isRecurring: false };
+        }
+        let next = new Date(now.getFullYear(), dateObj.getMonth(), dateObj.getDate(), hh, mm, 0, 0);
+        if (dateObj.getMonth() === 1 && dateObj.getDate() === 29 && next.getMonth() !== 1) next = new Date(now.getFullYear(), 1, 28, hh, mm, 0, 0);
+        if (next <= now) {
+          const ny = now.getFullYear() + 1;
+          next = new Date(ny, dateObj.getMonth(), dateObj.getDate(), hh, mm, 0, 0);
+          if (dateObj.getMonth() === 1 && dateObj.getDate() === 29 && next.getMonth() !== 1) next = new Date(ny, 1, 28, hh, mm, 0, 0);
+        }
+        return { isToday: false, target: next, isRecurring: true };
+      }
+
       const inputPartyName = byId('inputPartyName');
       const inputBirthdayDate = byId('inputBirthdayDate');
       const inputPartyTime = byId('inputPartyTime');
@@ -1257,292 +1564,208 @@
       const saveStatus = byId('saveStatus');
       const birthdayBanner = byId('birthdayBanner');
       const countdownNote = byId('countdownNote');
-      const cdDays = byId('cdDays');
-      const cdHours = byId('cdHours');
-      const cdMins = byId('cdMins');
-      const cdSecs = byId('cdSecs');
 
       function loadBirthdayFields() {
-        const savedName = getStore('party_name', '');
-        const savedDate = getStore('party_date', '');
-        const savedTime = getStore('party_time', '');
-
-        if (savedName) {
-          inputPartyName.value = savedName;
-          partyTitleDisplay.textContent = savedName;
-        } else {
-          partyTitleDisplay.textContent = 'Verjaardag Party Hub';
-        }
-        if (savedDate && parseLocalDate(savedDate)) {
-          inputBirthdayDate.value = savedDate;
-        }
-        if (savedTime && /^\d{2}:\d{2}$/.test(savedTime)) {
-          inputPartyTime.value = savedTime;
-        }
-      }
-
-      function markSaved(msg) {
-        saveStatus.textContent = msg;
-        saveStatus.className = 'badge ok';
+        const sn = getStore('party_name', '');
+        const sd = getStore('party_date', '');
+        const st = getStore('party_time', '');
+        inputPartyName.value = sn;
+        partyTitleDisplay.textContent = sn || 'Verjaardag Party Hub';
+        if (sd && parseLocalDate(sd)) inputBirthdayDate.value = sd;
+        if (st && /^\d{2}:\d{2}$/.test(st)) inputPartyTime.value = st;
       }
 
       function saveBirthdayFields(notify) {
         const cleanName = inputPartyName.value.trim().slice(0, 40);
         const cleanDate = inputBirthdayDate.value.trim();
         const cleanTime = inputPartyTime.value.trim();
-
         setStore('party_name', cleanName);
         partyTitleDisplay.textContent = cleanName || 'Verjaardag Party Hub';
-
-        if (cleanDate && parseLocalDate(cleanDate)) {
-          setStore('party_date', cleanDate);
-        } else if (cleanDate === '') {
-          removeStore('party_date');
-        }
-
-        if (cleanTime && /^\d{2}:\d{2}$/.test(cleanTime)) {
-          setStore('party_time', cleanTime);
-        } else if (cleanTime === '') {
-          removeStore('party_time');
-        }
-
+        if (cleanDate && parseLocalDate(cleanDate)) setStore('party_date', cleanDate);
+        else if (cleanDate === '') removeStore('party_date');
+        if (cleanTime && /^\d{2}:\d{2}$/.test(cleanTime)) setStore('party_time', cleanTime);
+        else if (cleanTime === '') removeStore('party_time');
         updateCountdown();
-        markSaved('Bewaard');
-        if (notify) {
-          showToast('Verjaardag en titel opgeslagen op dit toestel!');
-        }
+        saveStatus.textContent = 'Bewaard';
+        saveStatus.className = 'badge ok';
+        if (notify) showToast('Verjaardag en titel bewaard op dit toestel!');
       }
 
       function updateCountdown() {
-        const dateVal = inputBirthdayDate.value.trim();
-        const dt = parseLocalDate(dateVal);
-
+        const dt = parseLocalDate(inputBirthdayDate.value.trim());
         if (!dt) {
-          cdDays.textContent = '00';
-          cdHours.textContent = '00';
-          cdMins.textContent = '00';
-          cdSecs.textContent = '00';
+          byId('cdDays').textContent = '00'; byId('cdHours').textContent = '00';
+          byId('cdMins').textContent = '00'; byId('cdSecs').textContent = '00';
           birthdayBanner.style.display = 'none';
-          countdownNote.textContent = 'Kies een datum hierboven. Alles wordt automatisch op jouw eigen apparaat bewaard.';
+          countdownNote.textContent = 'Kies een datum hierboven. Alles blijft op jouw eigen toestel bewaard.';
           return;
         }
-
         const timeVal = inputPartyTime.value.trim();
         const info = getNextOccurrence(dt, timeVal);
         const now = new Date();
-
         if (info.isToday) {
           birthdayBanner.style.display = 'block';
-          const diffToday = info.target.getTime() - now.getTime();
-          if (diffToday > 0 && timeVal) {
-            const h = Math.floor(diffToday / 3600000);
-            const m = Math.floor((diffToday % 3600000) / 60000);
-            const s = Math.floor((diffToday % 60000) / 1000);
-            cdDays.textContent = '00';
-            cdHours.textContent = pad2(h);
-            cdMins.textContent = pad2(m);
-            cdSecs.textContent = pad2(s);
-            countdownNote.textContent = `Vandaag is het feest! Aftellen tot start om ${timeVal}.`;
+          const diffT = info.target.getTime() - now.getTime();
+          if (diffT > 0 && timeVal) {
+            byId('cdDays').textContent = '00';
+            byId('cdHours').textContent = pad2(Math.floor(diffT / 3600000));
+            byId('cdMins').textContent = pad2(Math.floor((diffT % 3600000) / 60000));
+            byId('cdSecs').textContent = pad2(Math.floor((diffT % 60000) / 1000));
+            countdownNote.textContent = `Vandaag is het feest! Start om ${timeVal}.`;
           } else {
-            cdDays.textContent = '00';
-            cdHours.textContent = '00';
-            cdMins.textContent = '00';
-            cdSecs.textContent = '00';
-            countdownNote.textContent = 'Het is vandaag jouw verjaardag! Zet het geluid en de LED-strip maar aan!';
+            byId('cdDays').textContent = '00'; byId('cdHours').textContent = '00';
+            byId('cdMins').textContent = '00'; byId('cdSecs').textContent = '00';
+            countdownNote.textContent = 'Het is vandaag jouw verjaardag! Zet de muziekbox maar aan!';
           }
           return;
         }
-
         birthdayBanner.style.display = 'none';
         const diff = Math.max(0, info.target.getTime() - now.getTime());
-        const days = Math.floor(diff / 86400000);
-        const hours = Math.floor((diff % 86400000) / 3600000);
-        const mins = Math.floor((diff % 3600000) / 60000);
-        const secs = Math.floor((diff % 60000) / 1000);
-
-        cdDays.textContent = String(days).padStart(2, '0');
-        cdHours.textContent = pad2(hours);
-        cdMins.textContent = pad2(mins);
-        cdSecs.textContent = pad2(secs);
-
-        const dateLabel = info.target.toLocaleDateString('nl-BE', {
-          weekday: 'long',
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric'
-        });
-        countdownNote.textContent = info.isRecurring
-          ? `Volgende verjaardag: ${dateLabel}`
-          : `Feestdatum: ${dateLabel}${timeVal ? ' om ' + timeVal : ''}`;
+        byId('cdDays').textContent = pad2(Math.floor(diff / 86400000));
+        byId('cdHours').textContent = pad2(Math.floor((diff % 86400000) / 3600000));
+        byId('cdMins').textContent = pad2(Math.floor((diff % 3600000) / 60000));
+        byId('cdSecs').textContent = pad2(Math.floor((diff % 60000) / 1000));
+        const label = info.target.toLocaleDateString('nl-BE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        countdownNote.textContent = info.isRecurring ? `Volgende verjaardag: ${label}` : `Feestdatum: ${label}${timeVal ? ' om ' + timeVal : ''}`;
       }
 
       inputPartyName.addEventListener('input', () => saveBirthdayFields(false));
       inputBirthdayDate.addEventListener('change', () => saveBirthdayFields(false));
       inputBirthdayDate.addEventListener('input', () => saveBirthdayFields(false));
-      inputBirthdayDate.addEventListener('blur', () => saveBirthdayFields(false));
       inputPartyTime.addEventListener('change', () => saveBirthdayFields(false));
-      inputPartyTime.addEventListener('input', () => saveBirthdayFields(false));
-
       byId('btnSaveBirthday').addEventListener('click', () => saveBirthdayFields(true));
-
       byId('btnSetSaturday').addEventListener('click', () => {
         const now = new Date();
         const diffToSat = (6 - now.getDay() + 7) % 7;
-        const sat = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToSat, 0, 0, 0, 0);
+        const sat = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToSat);
         inputBirthdayDate.value = formatLocalISO(sat);
-        if (!inputPartyTime.value) {
-          inputPartyTime.value = '20:00';
-        }
+        if (!inputPartyTime.value) inputPartyTime.value = '20:00';
         saveBirthdayFields(true);
       });
-
       byId('btnClearBirthday').addEventListener('click', () => {
         inputBirthdayDate.value = '';
         removeStore('party_date');
         updateCountdown();
-        saveStatus.textContent = 'Gewist';
-        saveStatus.className = 'badge';
-        showToast('Datum gewist.');
+        saveStatus.textContent = 'Gewist'; saveStatus.className = 'badge';
       });
-
       loadBirthdayFields();
       updateCountdown();
       setInterval(updateCountdown, 1000);
       window.addEventListener('pageshow', loadBirthdayFields);
 
-      /* ================= EXTRA VERJAARDAGEN (VRIENDENLIJST) ================= */
-      const friendNameEl = byId('friendName');
-      const friendDateEl = byId('friendDate');
-      const friendsListEl = byId('friendsList');
-
-      function readFriends() {
-        try {
-          const raw = getStore('friends', '[]');
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (err) {
-          return [];
-        }
-      }
-
-      function saveFriends(arr) {
-        setStore('friends', JSON.stringify(arr));
-      }
-
+      /* ================= VRIENDENLIJST ================= */
       function renderFriends() {
-        const friends = readFriends();
-        friendsListEl.textContent = '';
-
-        if (friends.length === 0) {
-          const li = document.createElement('li');
-          li.className = 'note';
-          li.textContent = 'Nog geen extra verjaardagen opgeslagen.';
-          friendsListEl.appendChild(li);
-          return;
+        const list = readJson('friends', []);
+        const ul = byId('friendsList');
+        ul.textContent = '';
+        if (!Array.isArray(list) || list.length === 0) {
+          const li = document.createElement('li'); li.className = 'note'; li.textContent = 'Nog geen extra verjaardagen opgeslagen.'; ul.appendChild(li); return;
         }
-
         const now = new Date();
-        const decorated = friends.map((item, idx) => {
+        const rows = list.map((item, idx) => {
           const dt = parseLocalDate(item.date);
-          let daysAway = 999;
-          let labelDate = item.date;
+          let days = 999, label = item.date;
           if (dt) {
             const info = getNextOccurrence(dt, '00:00');
-            if (info.isToday) {
-              daysAway = 0;
-            } else {
-              daysAway = Math.ceil((info.target.getTime() - now.getTime()) / 86400000);
-            }
-            labelDate = dt.toLocaleDateString('nl-BE', { day: 'numeric', month: 'long' });
+            days = info.isToday ? 0 : Math.ceil((info.target.getTime() - now.getTime()) / 86400000);
+            label = dt.toLocaleDateString('nl-BE', { day: 'numeric', month: 'long' });
           }
-          return { item, idx, daysAway, labelDate };
-        });
+          return { item, idx, days, label };
+        }).sort((a, b) => a.days - b.days);
 
-        decorated.sort((a, b) => a.daysAway - b.daysAway);
-
-        decorated.forEach((entry) => {
-          const li = document.createElement('li');
-          li.className = 'friend-item';
-
-          const infoDiv = document.createElement('div');
-          infoDiv.className = 'friend-info';
-
-          const strong = document.createElement('strong');
-          strong.textContent = entry.item.name;
-
-          const sub = document.createElement('span');
-          if (entry.daysAway === 0) {
-            sub.textContent = `${entry.labelDate} — Vandaag jarig!`;
-          } else {
-            sub.textContent = `${entry.labelDate} — nog ${entry.daysAway} ${entry.daysAway === 1 ? 'dag' : 'dagen'}`;
-          }
-
-          infoDiv.appendChild(strong);
-          infoDiv.appendChild(sub);
-
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'btn-danger btn-small';
-          delBtn.textContent = 'Verwijder';
-          delBtn.addEventListener('click', () => {
-            const list = readFriends();
-            list.splice(entry.idx, 1);
-            saveFriends(list);
-            renderFriends();
+        rows.forEach((r) => {
+          const li = document.createElement('li'); li.className = 'list-row';
+          const info = document.createElement('div');
+          const st = document.createElement('strong'); st.textContent = r.item.name;
+          const sub = document.createElement('span'); sub.className = 'sub';
+          sub.textContent = r.days === 0 ? `${r.label} — Vandaag jarig!` : `${r.label} — nog ${r.days} ${r.days === 1 ? 'dag' : 'dagen'}`;
+          info.appendChild(st); info.appendChild(sub);
+          const del = document.createElement('button'); del.type = 'button'; del.className = 'btn-danger btn-small'; del.textContent = 'Wis';
+          del.addEventListener('click', () => {
+            const arr = readJson('friends', []); arr.splice(r.idx, 1); setStore('friends', JSON.stringify(arr)); renderFriends();
           });
-
-          li.appendChild(infoDiv);
-          li.appendChild(delBtn);
-          friendsListEl.appendChild(li);
+          li.appendChild(info); li.appendChild(del); ul.appendChild(li);
         });
       }
-
       byId('btnAddFriend').addEventListener('click', () => {
-        const name = friendNameEl.value.trim().slice(0, 30);
-        const date = friendDateEl.value.trim();
-        if (!name || !parseLocalDate(date)) {
-          showToast('Vul eerst een naam en een geldige datum in.');
-          return;
-        }
-        const list = readFriends();
-        list.push({ name, date });
-        saveFriends(list);
-        friendNameEl.value = '';
-        friendDateEl.value = '';
-        renderFriends();
-        showToast(`${name} toegevoegd aan jouw lijst!`);
+        const name = byId('friendName').value.trim().slice(0, 30);
+        const date = byId('friendDate').value.trim();
+        if (!name || !parseLocalDate(date)) { showToast('Vul eerst naam en datum in.'); return; }
+        const arr = readJson('friends', []); arr.push({ name, date }); setStore('friends', JSON.stringify(arr));
+        byId('friendName').value = ''; byId('friendDate').value = ''; renderFriends(); showToast(`${name} toegevoegd!`);
       });
-
       renderFriends();
 
-      /* ================= WEB AUDIO ENGINE ================= */
+      /* ================= KRACHTIGE WEB AUDIO ENGINE (LOUD + BASS + COMPRESSOR) ================= */
       let audioCtx = null;
       let masterGain = null;
+      let bassFilter = null;
+      let compressor = null;
+      let analyser = null;
       let activeNodes = [];
-      let musicTimers = [];
-      let beatInterval = null;
-      let currentVolume = Math.min(100, Math.max(0, Number(getStore('volume', '75')) || 75));
+      let musicRunId = 0;
+      let musicTimer = null;
+      let autoDjActive = false;
+      let currentTrackKey = null;
+
+      let currentVolume = Math.min(200, Math.max(0, Number(getStore('volume', '125')) || 125));
+      let turboLoud = getStore('music_boost', '1') !== '0';
+      let bassBoost = getStore('bass_boost', '1') !== '0';
+      let musicLoop = getStore('music_loop', '1') !== '0';
+      let tempoFactor = Math.min(1.35, Math.max(0.75, Number(getStore('music_tempo', '1')) || 1));
 
       const volumeSlider = byId('volumeSlider');
       const volumeValue = byId('volumeValue');
+      const tempoSlider = byId('tempoSlider');
+      const tempoValue = byId('tempoValue');
+      const chkTurboLoud = byId('chkTurboLoud');
+      const chkBassBoost = byId('chkBassBoost');
+      const chkMusicLoop = byId('chkMusicLoop');
+
       volumeSlider.value = String(currentVolume);
       volumeValue.textContent = `${currentVolume}%`;
+      tempoSlider.value = String(tempoFactor);
+      tempoValue.textContent = `${tempoFactor.toFixed(2)}×`;
+      chkTurboLoud.checked = turboLoud;
+      chkBassBoost.checked = bassBoost;
+      chkMusicLoop.checked = musicLoop;
+
+      function applyAudioMix() {
+        if (!audioCtx || !masterGain || !bassFilter) return;
+        const gainVal = Math.min(3.1, (currentVolume / 100) * (turboLoud ? 1.55 : 1.0));
+        masterGain.gain.setTargetAtTime(gainVal, audioCtx.currentTime, 0.02);
+        bassFilter.gain.setTargetAtTime(bassBoost ? 7.5 : 0, audioCtx.currentTime, 0.03);
+      }
 
       function getAudioCtx() {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) {
-          showToast('Geluid wordt niet ondersteund in deze browser.');
-          return null;
-        }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { showToast('Audio wordt niet ondersteund in deze browser.'); return null; }
         if (!audioCtx) {
-          audioCtx = new AudioContextClass();
+          audioCtx = new AC();
           masterGain = audioCtx.createGain();
-          masterGain.gain.value = currentVolume / 100;
-          masterGain.connect(audioCtx.destination);
+          bassFilter = audioCtx.createBiquadFilter();
+          bassFilter.type = 'lowshelf';
+          bassFilter.frequency.value = 145;
+
+          compressor = audioCtx.createDynamicsCompressor();
+          compressor.threshold.value = -12;
+          compressor.knee.value = 14;
+          compressor.ratio.value = 6;
+          compressor.attack.value = 0.004;
+          compressor.release.value = 0.14;
+
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 64;
+          analyser.smoothingTimeConstant = 0.78;
+
+          masterGain.connect(bassFilter);
+          bassFilter.connect(compressor);
+          compressor.connect(analyser);
+          analyser.connect(audioCtx.destination);
+          applyAudioMix();
+          startVisualizer();
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         return audioCtx;
       }
 
@@ -1550,912 +1773,908 @@
         currentVolume = Number(volumeSlider.value);
         volumeValue.textContent = `${currentVolume}%`;
         setStore('volume', String(currentVolume));
-        if (masterGain && audioCtx) {
-          masterGain.gain.setTargetAtTime(currentVolume / 100, audioCtx.currentTime, 0.02);
-        }
+        applyAudioMix();
+      });
+
+      tempoSlider.addEventListener('input', () => {
+        tempoFactor = Number(tempoSlider.value);
+        tempoValue.textContent = `${tempoFactor.toFixed(2)}×`;
+        setStore('music_tempo', String(tempoFactor));
+      });
+
+      chkTurboLoud.addEventListener('change', () => {
+        turboLoud = chkTurboLoud.checked; setStore('music_boost', turboLoud ? '1' : '0'); applyAudioMix();
+        showToast(turboLoud ? 'Turbo Boost AAN!' : 'Turbo Boost uit.');
+      });
+
+      chkBassBoost.addEventListener('change', () => {
+        bassBoost = chkBassBoost.checked; setStore('bass_boost', bassBoost ? '1' : '0'); applyAudioMix();
+        showToast(bassBoost ? 'Bass Boost AAN!' : 'Bass Boost uit.');
+      });
+
+      chkMusicLoop.addEventListener('change', () => {
+        musicLoop = chkMusicLoop.checked; setStore('music_loop', musicLoop ? '1' : '0');
       });
 
       function registerNode(node) {
         activeNodes.push(node);
-        if (activeNodes.length > 80) {
-          activeNodes = activeNodes.slice(-40);
-        }
+        if (activeNodes.length > 90) activeNodes = activeNodes.slice(-45);
       }
 
       function createNoiseBuffer(ctx, duration) {
-        const length = Math.max(1, Math.floor(ctx.sampleRate * duration));
-        const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < length; i++) {
-          data[i] = Math.random() * 2 - 1;
-        }
-        return buffer;
+        const len = Math.max(1, Math.floor(ctx.sampleRate * duration));
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        return buf;
       }
 
-      function playTone(freq, startOffset, duration, type, gainPeak, endFreq) {
+      function playTone(freq, offset, dur, type, peak, endFreq) {
         const ctx = getAudioCtx();
         if (!ctx || !masterGain || freq <= 0) return;
-
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
         osc.type = type || 'triangle';
-
-        const t0 = ctx.currentTime + Math.max(0, startOffset || 0);
-        const t1 = t0 + Math.max(0.02, duration || 0.2);
-
+        const t0 = ctx.currentTime + Math.max(0, offset || 0);
+        const t1 = t0 + Math.max(0.02, dur || 0.2);
         osc.frequency.setValueAtTime(freq, t0);
-        if (endFreq && endFreq > 0) {
-          osc.frequency.exponentialRampToValueAtTime(endFreq, t1);
-        }
-
-        const peak = gainPeak || 0.35;
+        if (endFreq && endFreq > 0) osc.frequency.exponentialRampToValueAtTime(endFreq, t1);
+        const vol = peak || 0.45;
         g.gain.setValueAtTime(0.0001, t0);
-        g.gain.linearRampToValueAtTime(peak, t0 + 0.012);
+        g.gain.linearRampToValueAtTime(vol, t0 + 0.01);
         g.gain.exponentialRampToValueAtTime(0.0001, t1);
-
-        osc.connect(g);
-        g.connect(masterGain);
-        osc.start(t0);
-        osc.stop(t1 + 0.03);
+        osc.connect(g); g.connect(masterGain);
+        osc.start(t0); osc.stop(t1 + 0.025);
         registerNode(osc);
       }
 
-      function playNoise(startOffset, duration, filterFreq, filterType, gainPeak) {
+      function playRichLead(freq, dur, wave, peak) {
+        // Dubbele oscillator voor extra hard & breed geluid
+        playTone(freq, 0, dur, wave || 'sawtooth', peak || 0.34);
+        playTone(freq * 1.004, 0, dur, wave || 'triangle', (peak || 0.34) * 0.6);
+        playTone(freq * 0.5, 0, dur * 0.9, 'sine', (peak || 0.34) * 0.55);
+      }
+
+      function playNoise(offset, dur, fFreq, fType, peak) {
         const ctx = getAudioCtx();
         if (!ctx || !masterGain) return;
-
         const src = ctx.createBufferSource();
-        src.buffer = createNoiseBuffer(ctx, duration + 0.05);
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = filterType || 'bandpass';
-        filter.frequency.value = filterFreq || 1200;
-        filter.Q.value = 1.0;
-
+        src.buffer = createNoiseBuffer(ctx, dur + 0.04);
+        const f = ctx.createBiquadFilter();
+        f.type = fType || 'bandpass'; f.frequency.value = fFreq || 1300; f.Q.value = 1.0;
         const g = ctx.createGain();
-        const t0 = ctx.currentTime + Math.max(0, startOffset || 0);
-        const t1 = t0 + Math.max(0.02, duration || 0.2);
-        const peak = gainPeak || 0.3;
-
+        const t0 = ctx.currentTime + Math.max(0, offset || 0);
+        const t1 = t0 + Math.max(0.02, dur || 0.16);
         g.gain.setValueAtTime(0.0001, t0);
-        g.gain.linearRampToValueAtTime(peak, t0 + 0.008);
+        g.gain.linearRampToValueAtTime(peak || 0.42, t0 + 0.006);
         g.gain.exponentialRampToValueAtTime(0.0001, t1);
-
-        src.connect(filter);
-        filter.connect(g);
-        g.connect(masterGain);
-        src.start(t0);
-        src.stop(t1 + 0.02);
+        src.connect(f); f.connect(g); g.connect(masterGain);
+        src.start(t0); src.stop(t1 + 0.02);
         registerNode(src);
       }
 
-      function stopAllAudio() {
-        musicTimers.forEach((id) => clearTimeout(id));
-        musicTimers = [];
-        if (beatInterval !== null) {
-          clearInterval(beatInterval);
-          beatInterval = null;
-        }
-        activeNodes.forEach((node) => {
-          try { node.stop(); } catch (err) { /* al gestopt */ }
-        });
-        activeNodes = [];
-        setMusicBadge('Stil', false);
-        document.querySelectorAll('.music-btn').forEach((b) => b.classList.remove('active'));
+      function playKick(peak) {
+        playTone(160, 0, 0.16, 'sine', peak || 0.78, 40);
+        playNoise(0, 0.025, 2200, 'lowpass', 0.16);
+      }
+      function playSnare(peak) {
+        playNoise(0, 0.12, 1800, 'highpass', peak || 0.42);
+        playTone(190, 0, 0.08, 'triangle', (peak || 0.42) * 0.6, 85);
+      }
+      function playHat(open) {
+        playNoise(0, open ? 0.12 : 0.04, 7200, 'highpass', open ? 0.24 : 0.16);
       }
 
-      byId('btnStopAudio').addEventListener('click', () => {
-        stopAllAudio();
-        showToast('Alle geluiden gestopt.');
-      });
+      function setMusicBadge(text, live) {
+        const el = byId('musicStatus');
+        el.textContent = text;
+        el.className = live ? 'badge live' : 'badge';
+        document.body.classList.toggle('music-pulse', Boolean(live));
+      }
 
-      /* ================= SOUNDBOARD (14 effecten) ================= */
-      const SOUNDS = [
-        {
-          id: 'airhorn', label: 'Airhorn', emoji: '🎺',
-          play: () => {
-            [0, 0.22, 0.44].forEach((offset, idx) => {
-              const dur = idx === 2 ? 0.55 : 0.18;
-              [349.2, 466.16, 471.0, 698.46].forEach((f) => {
-                playTone(f, offset, dur, 'sawtooth', 0.13, f * 0.99);
-              });
-            });
+      function stopAllAudio() {
+        musicRunId += 1;
+        autoDjActive = false;
+        currentTrackKey = null;
+        if (musicTimer !== null) { clearTimeout(musicTimer); musicTimer = null; }
+        activeNodes.forEach((n) => { try { n.stop(); } catch (e) {} });
+        activeNodes = [];
+        document.querySelectorAll('.music-btn').forEach((b) => b.classList.remove('active'));
+        byId('btnAutoDj').textContent = 'Auto-DJ (wisselt zelf)';
+        setMusicBadge('Stil', false);
+      }
+
+      /* ================= LIVE VISUALIZER ================= */
+      const visCanvas = byId('visualizerCanvas');
+      const visCtx = visCanvas.getContext('2d');
+      let visRaf = null;
+      let visData = null;
+
+      function drawVisualizerIdle() {
+        const w = visCanvas.width, h = visCanvas.height;
+        visCtx.clearRect(0, 0, w, h);
+        const bars = 28, bw = (w / bars) - 4;
+        for (let i = 0; i < bars; i++) {
+          visCtx.fillStyle = 'rgba(255,255,255,0.14)';
+          visCtx.fillRect(i * (bw + 4) + 2, h - 10, bw, 8);
+        }
+      }
+      drawVisualizerIdle();
+
+      function startVisualizer() {
+        if (visRaf !== null || !analyser) return;
+        visData = new Uint8Array(analyser.frequencyBinCount);
+        function loop() {
+          const w = visCanvas.width, h = visCanvas.height;
+          visCtx.clearRect(0, 0, w, h);
+          analyser.getByteFrequencyData(visData);
+          const bars = 28;
+          const bw = (w / bars) - 4;
+          for (let i = 0; i < bars; i++) {
+            const val = visData[i % visData.length] || 0;
+            const bh = Math.max(6, (val / 255) * (h - 10));
+            const hue = (i * 12 + Date.now() / 22) % 360;
+            visCtx.fillStyle = `hsl(${hue}, 92%, 62%)`;
+            visCtx.fillRect(i * (bw + 4) + 2, h - bh, bw, bh);
           }
-        },
-        {
-          id: 'badumtss', label: 'Ba Dum Tss', emoji: '🥁',
-          play: () => {
-            playTone(180, 0, 0.12, 'triangle', 0.55, 85);
-            playNoise(0, 0.09, 1200, 'highpass', 0.25);
-            playTone(135, 0.2, 0.16, 'triangle', 0.6, 55);
-            playNoise(0.2, 0.11, 900, 'bandpass', 0.22);
-            playNoise(0.42, 0.58, 5200, 'highpass', 0.28);
-          }
-        },
-        {
-          id: 'applause', label: 'Applaus', emoji: '👏',
-          play: () => {
-            for (let i = 0; i < 24; i++) {
-              const offset = i * 0.07 + Math.random() * 0.05;
-              const freq = 950 + Math.random() * 1400;
-              playNoise(offset, 0.07, freq, 'bandpass', 0.16 + Math.random() * 0.12);
+          visRaf = requestAnimationFrame(loop);
+        }
+        visRaf = requestAnimationFrame(loop);
+      }
+
+      /* ================= MUZIEKTRACKS (XL & EINDELOOS) ================= */
+      // Happy Birthday met rijke akkoorden, bas & 2 coupletten + Hoera-einde
+      const HB_VERSE_1 = [
+        [392.00, 0.75, 130.81], [392.00, 0.25, 0], [440.00, 1.0, 130.81], [392.00, 1.0, 164.81], [523.25, 1.0, 196.00], [493.88, 2.0, 196.00],
+        [392.00, 0.75, 196.00], [392.00, 0.25, 0], [440.00, 1.0, 196.00], [392.00, 1.0, 196.00], [587.33, 1.0, 130.81], [523.25, 2.0, 130.81],
+        [392.00, 0.75, 130.81], [392.00, 0.25, 0], [783.99, 1.0, 130.81], [659.25, 1.0, 174.61], [523.25, 1.0, 174.61], [493.88, 1.0, 174.61], [440.00, 2.0, 174.61],
+        [698.46, 0.75, 174.61], [698.46, 0.25, 0], [659.25, 1.0, 130.81], [523.25, 1.0, 196.00], [587.33, 1.0, 196.00], [523.25, 2.2, 130.81]
+      ];
+      // 2e couplet octaaf hoger (feestelijke energie!) + Hoera fanfare!
+      const HB_VERSE_2 = [
+        [392.00, 0.75, 130.81, 1], [392.00, 0.25, 0, 0], [440.00, 1.0, 130.81, 1], [392.00, 1.0, 164.81, 1], [523.25, 1.0, 196.00, 1], [493.88, 2.0, 196.00, 1],
+        [392.00, 0.75, 196.00, 1], [392.00, 0.25, 0, 0], [440.00, 1.0, 196.00, 1], [392.00, 1.0, 196.00, 1], [587.33, 1.0, 130.81, 1], [523.25, 2.0, 130.81, 1],
+        [392.00, 0.75, 130.81, 1], [392.00, 0.25, 0, 0], [783.99, 1.0, 130.81, 1], [659.25, 1.0, 174.61, 1], [523.25, 1.0, 174.61, 1], [493.88, 1.0, 174.61, 1], [440.00, 2.0, 174.61, 1],
+        [698.46, 0.75, 174.61, 1], [698.46, 0.25, 0, 0], [659.25, 1.0, 130.81, 1], [523.25, 1.0, 196.00, 1], [587.33, 1.0, 196.00, 1], [523.25, 1.5, 130.81, 1],
+        // Hieperdepiep Hoera slot!
+        [523.25, 0.5, 130.81, 1], [659.25, 0.5, 164.81, 1], [783.99, 0.5, 196.00, 1], [1046.5, 1.4, 130.81, 1],
+        [587.33, 0.5, 196.00, 1], [783.99, 0.5, 196.00, 1], [1046.5, 2.2, 130.81, 1]
+      ];
+      const HB_XL = HB_VERSE_1.concat(HB_VERSE_2);
+
+      const TRACK_ORDER = ['hbRemix', 'festival', 'techno', 'disco', 'summer', 'dnb', 'hbClassic', 'hb8bit'];
+
+      const TRACKS = {
+        hbClassic: {
+          label: 'Happy Birthday XL', btnId: 'btnTrackHbClassic', bpm: 126, length: HB_XL.length,
+          playStep: (i, durSec) => {
+            const [freq, , bass, boostBeat] = HB_XL[i];
+            playRichLead(freq, durSec * 0.9, 'triangle', 0.44);
+            if (bass) {
+              playTone(bass, 0, durSec * 1.15, 'triangle', 0.36);
+              playTone(bass * 1.5, 0, durSec * 0.75, 'sine', 0.16);
             }
+            if (boostBeat) { playKick(0.55); playHat(false); }
           }
         },
-        {
-          id: 'blower', label: 'Party Toeter', emoji: '🥳',
-          play: () => {
-            playTone(280, 0, 0.42, 'sawtooth', 0.22, 620);
-            playTone(560, 0.02, 0.38, 'square', 0.11, 1240);
-            playNoise(0, 0.35, 1600, 'bandpass', 0.08);
+        hb8bit: {
+          label: '8-Bit Birthday XL', btnId: 'btnTrackHb8bit', bpm: 142, length: HB_XL.length,
+          playStep: (i, durSec) => {
+            const [freq, , bass] = HB_XL[i];
+            playTone(freq, 0, durSec * 0.85, 'square', 0.28);
+            playTone(freq * 2, 0, durSec * 0.45, 'square', 0.10);
+            if (bass) playTone(bass, 0, durSec * 0.95, 'triangle', 0.36);
+            if (i % 2 === 0) playKick(0.45);
+            else playHat(false);
           }
         },
-        {
-          id: 'siren', label: 'Party Sirene', emoji: '🚨',
-          play: () => {
-            for (let i = 0; i < 3; i++) {
-              playTone(440, i * 0.48, 0.24, 'sawtooth', 0.18, 920);
-              playTone(920, i * 0.48 + 0.24, 0.24, 'sawtooth', 0.18, 440);
-            }
+        hbRemix: {
+          label: 'HB Dance Remix', btnId: 'btnTrackHbRemix', bpm: 132, length: HB_XL.length,
+          playStep: (i, durSec) => {
+            const [freq, , bass] = HB_XL[i];
+            playKick(0.75);
+            playHat(i % 2 === 1);
+            if (i % 2 === 1) playSnare(0.32);
+            playRichLead(freq, durSec * 0.88, 'sawtooth', 0.36);
+            if (bass) playTone(bass * 0.5, 0, durSec * 0.95, 'sawtooth', 0.34, bass * 0.49);
           }
         },
-        {
-          id: 'fanfare', label: 'Fanfare', emoji: '👑',
-          play: () => {
-            const notes = [
-              [523.25, 0, 0.12],
-              [659.25, 0.13, 0.12],
-              [783.99, 0.26, 0.12],
-              [1046.5, 0.40, 0.55]
-            ];
-            notes.forEach(([f, o, d]) => {
-              playTone(f, o, d, 'triangle', 0.32);
-              playTone(f * 0.5, o, d, 'sawtooth', 0.1);
-            });
+        festival: {
+          label: 'Festival Drop', btnId: 'btnTrackFestival', bpm: 128, length: 64,
+          playStep: (i, durSec) => {
+            const prog = [[261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]];
+            const chord = prog[Math.floor(i / 8) % prog.length];
+            const melody = [523.25, 0, 523.25, 659.25, 587.33, 523.25, 493.88, 392.00, 440.00, 0, 523.25, 440.00, 392.00, 0, 493.88, 523.25];
+            const isDrop = i >= 16;
+            if (i % 2 === 0) playKick(isDrop ? 0.88 : 0.62);
+            if (i % 4 === 2 && isDrop) playSnare(0.45);
+            if (i % 2 === 1) playHat(isDrop);
+            if (i % 4 === 0) chord.forEach((f) => playTone(f, 0, durSec * 3.4, 'sawtooth', isDrop ? 0.13 : 0.10));
+            const m = melody[i % melody.length];
+            if (m > 0 && isDrop) playRichLead(m, durSec * 1.4, 'sawtooth', 0.30);
+            if (!isDrop && i % 2 === 0) playTone(chord[0] * 0.5, 0, durSec * 1.2, 'sawtooth', 0.22);
           }
         },
-        {
-          id: 'duck', label: 'Gekke Piep', emoji: '🦆',
-          play: () => {
-            playTone(620, 0, 0.13, 'sawtooth', 0.22, 1180);
-            playTone(540, 0.16, 0.15, 'sawtooth', 0.22, 980);
+        techno: {
+          label: 'Party Techno', btnId: 'btnTrackTechno', bpm: 128, length: 64,
+          playStep: (i) => {
+            const bass = [110, 0, 110, 130.81, 146.83, 0, 130.81, 123.47];
+            const lead = [440, 0, 0, 523.25, 587.33, 0, 440, 0];
+            if (i % 2 === 0) playKick(0.92);
+            if (i % 4 === 2) playSnare(0.42);
+            playHat(i % 2 === 1);
+            const b = bass[i % bass.length];
+            if (b > 0) playTone(b, 0, 0.18, 'sawtooth', 0.36, b * 0.97);
+            const l = lead[i % lead.length];
+            if (l > 0 && i >= 16) playTone(l, 0, 0.16, 'square', 0.20);
           }
         },
-        {
-          id: 'pop', label: 'Ballon Pop', emoji: '🎈',
-          play: () => {
-            playNoise(0, 0.05, 1800, 'highpass', 0.45);
-            playTone(260, 0, 0.08, 'sine', 0.5, 45);
+        disco: {
+          label: 'Funky Disco', btnId: 'btnTrackDisco', bpm: 118, length: 64,
+          playStep: (i, durSec) => {
+            const groove = [196, 0, 233.08, 261.63, 293.66, 0, 261.63, 196, 174.61, 0, 196, 220, 261.63, 293.66, 0, 392];
+            if (i % 2 === 0) playKick(0.76);
+            if (i % 4 === 2) playSnare(0.38);
+            if (i % 2 === 1) playHat(true);
+            const g = groove[i % groove.length];
+            if (g > 0) playRichLead(g, durSec * 0.85, 'square', 0.26);
+            if (i % 8 === 0) { [392, 466.16, 587.33].forEach((c) => playTone(c, 0, durSec * 2.2, 'triangle', 0.15)); }
           }
         },
-        {
-          id: 'sadtrombone', label: 'Sad Trombone', emoji: '📉',
-          play: () => {
-            playTone(293.66, 0, 0.28, 'sawtooth', 0.22, 286);
-            playTone(277.18, 0.32, 0.28, 'sawtooth', 0.22, 270);
-            playTone(261.63, 0.64, 0.28, 'sawtooth', 0.22, 255);
-            playTone(246.94, 0.96, 0.68, 'sawtooth', 0.24, 218);
+        summer: {
+          label: 'Summer Beat', btnId: 'btnTrackSummer', bpm: 98, length: 64,
+          playStep: (i, durSec) => {
+            // Dembow ritme op 8e noten
+            const pat = i % 8;
+            if (pat === 0 || pat === 4) playKick(0.86);
+            if (pat === 3 || pat === 6) playSnare(0.38);
+            if (pat % 2 === 1) playHat(false);
+            const pluck = [329.63, 392.00, 440.00, 0, 392.00, 329.63, 293.66, 0];
+            const p = pluck[i % pluck.length];
+            if (p > 0) playRichLead(p * 1.5, durSec * 1.1, 'triangle', 0.30);
+            if (pat === 0) playTone(i % 16 < 8 ? 110 : 130.81, 0, durSec * 3.0, 'sine', 0.45);
           }
         },
-        {
-          id: 'levelup', label: 'Level Up', emoji: '🎮',
-          play: () => {
-            [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
-              playTone(f, i * 0.075, 0.14, 'square', 0.16);
-            });
-          }
-        },
-        {
-          id: 'dundundun', label: 'Dun Dun Dun!', emoji: '😱',
-          play: () => {
-            [
-              [146.83, 0, 0.28],
-              [138.59, 0.32, 0.28],
-              [110.0, 0.66, 0.9]
-            ].forEach(([f, o, d]) => {
-              playTone(f, o, d, 'sawtooth', 0.26);
-              playTone(f * 2, o, d, 'sawtooth', 0.14);
-            });
-          }
-        },
-        {
-          id: 'laser', label: 'Disco Laser', emoji: '🔫',
-          play: () => {
-            playTone(1500, 0, 0.18, 'square', 0.18, 180);
-            playTone(1700, 0.19, 0.18, 'sawtooth', 0.18, 160);
-          }
-        },
-        {
-          id: 'boing', label: 'Boing!', emoji: '🪀',
-          play: () => {
-            const ctx = getAudioCtx();
-            if (!ctx || !masterGain) return;
-            const osc = ctx.createOscillator();
-            const lfo = ctx.createOscillator();
-            const lfoGain = ctx.createGain();
-            const g = ctx.createGain();
-            const t0 = ctx.currentTime;
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(190, t0);
-            osc.frequency.exponentialRampToValueAtTime(480, t0 + 0.38);
-            lfo.frequency.value = 18;
-            lfoGain.gain.value = 45;
-            lfo.connect(lfoGain);
-            lfoGain.connect(osc.frequency);
-            g.gain.setValueAtTime(0.32, t0);
-            g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.52);
-            osc.connect(g);
-            g.connect(masterGain);
-            osc.start(t0);
-            lfo.start(t0);
-            osc.stop(t0 + 0.55);
-            lfo.stop(t0 + 0.55);
-            registerNode(osc);
-            registerNode(lfo);
-          }
-        },
-        {
-          id: 'firework', label: 'Vuurwerk', emoji: '🎆',
-          play: () => {
-            playTone(360, 0, 0.42, 'sine', 0.16, 1400);
-            playNoise(0.45, 0.42, 650, 'lowpass', 0.42);
-            for (let i = 0; i < 12; i++) {
-              playNoise(0.5 + Math.random() * 0.45, 0.06, 2600 + Math.random() * 2400, 'highpass', 0.16);
-            }
+        dnb: {
+          label: 'Neon DnB', btnId: 'btnTrackDnb', bpm: 156, length: 64,
+          playStep: (i, durSec) => {
+            const p = i % 8;
+            if (p === 0 || p === 5) playKick(0.90);
+            if (p === 2 || p === 6) playSnare(0.48);
+            playHat(p % 2 === 1);
+            const sub = [82.41, 0, 82.41, 98.00, 110.00, 0, 92.50, 0];
+            if (sub[p] > 0) playTone(sub[p], 0, durSec * 1.6, 'sawtooth', 0.36);
+            if (i >= 16 && p === 0) playRichLead(i % 16 === 0 ? 329.63 : 440, durSec * 3.5, 'sawtooth', 0.24);
           }
         }
+      };
+
+      function startTrack(key, keepAutoDj) {
+        const track = TRACKS[key];
+        if (!track) return;
+        const wasDj = Boolean(keepAutoDj);
+        if (musicTimer !== null) { clearTimeout(musicTimer); musicTimer = null; }
+        activeNodes.forEach((n) => { try { n.stop(); } catch (e) {} });
+        activeNodes = [];
+        musicRunId += 1;
+        const myId = musicRunId;
+
+        if (!wasDj) {
+          autoDjActive = false;
+          byId('btnAutoDj').textContent = 'Auto-DJ (wisselt zelf)';
+        }
+        currentTrackKey = key;
+
+        if (!getAudioCtx()) return;
+        document.querySelectorAll('.music-btn').forEach((b) => b.classList.remove('active'));
+        byId(track.btnId).classList.add('active');
+        setMusicBadge(autoDjActive ? `DJ: ${track.label}` : track.label, true);
+
+        let idx = 0;
+        function step() {
+          if (myId !== musicRunId) return;
+          const beats = Array.isArray(track === TRACKS.hbClassic || track === TRACKS.hb8bit || track === TRACKS.hbRemix ? HB_XL[idx] : null)
+            ? HB_XL[idx][1]
+            : 0.5;
+          const durSec = (beats * 60) / (track.bpm * tempoFactor);
+          track.playStep(idx, durSec);
+          idx += 1;
+
+          if (idx >= track.length) {
+            if (autoDjActive) {
+              const curPos = TRACK_ORDER.indexOf(key);
+              const nextKey = TRACK_ORDER[(curPos + 1) % TRACK_ORDER.length];
+              musicTimer = setTimeout(() => { if (myId === musicRunId) startTrack(nextKey, true); }, Math.round(durSec * 1000));
+              return;
+            }
+            if (musicLoop) {
+              idx = 0;
+            } else {
+              musicTimer = setTimeout(() => {
+                if (myId === musicRunId) {
+                  stopAllAudio();
+                  fireConfetti(90);
+                }
+              }, Math.round(durSec * 1000));
+              return;
+            }
+          }
+          musicTimer = setTimeout(step, Math.max(40, Math.round(durSec * 1000)));
+        }
+        step();
+      }
+
+      Object.keys(TRACKS).forEach((key) => {
+        byId(TRACKS[key].btnId).addEventListener('click', () => startTrack(key, false));
+      });
+
+      byId('btnAutoDj').addEventListener('click', () => {
+        if (autoDjActive) {
+          stopAllAudio();
+          showToast('Auto-DJ gestopt.');
+        } else {
+          autoDjActive = true;
+          byId('btnAutoDj').textContent = 'Stop Auto-DJ';
+          startTrack(currentTrackKey || 'hbRemix', true);
+          showToast('Auto-DJ gestart! Wisselt zelf van track.');
+        }
+      });
+
+      byId('btnNextTrack').addEventListener('click', () => {
+        const idx = currentTrackKey ? TRACK_ORDER.indexOf(currentTrackKey) : -1;
+        const nextKey = TRACK_ORDER[(idx + 1) % TRACK_ORDER.length];
+        startTrack(nextKey, autoDjActive);
+      });
+
+      byId('btnMusicStop').addEventListener('click', stopAllAudio);
+      byId('btnStopAudio').addEventListener('click', () => { stopAllAudio(); showToast('Alle geluid gestopt.'); });
+
+      /* ================= SOUNDBOARD (18 effecten) ================= */
+      const SOUNDS = [
+        { id: 'airhorn', label: 'Airhorn', emoji: '🎺', play: () => { [0, 0.2, 0.4].forEach((o, i) => [349.2, 466.16, 471, 698.46].forEach((f) => playTone(f, o, i === 2 ? 0.58 : 0.17, 'sawtooth', 0.20, f * 0.99))); } },
+        { id: 'badumtss', label: 'Ba Dum Tss', emoji: '🥁', play: () => { playTone(180, 0, 0.12, 'triangle', 0.72, 80); playNoise(0, 0.08, 1200, 'highpass', 0.35); playTone(135, 0.2, 0.16, 'triangle', 0.76, 52); playNoise(0.2, 0.11, 900, 'bandpass', 0.30); playNoise(0.42, 0.62, 5200, 'highpass', 0.42); } },
+        { id: 'applause', label: 'Applaus', emoji: '👏', play: () => { for (let i = 0; i < 28; i++) playNoise(i * 0.065 + Math.random() * 0.05, 0.075, 950 + Math.random() * 1500, 'bandpass', 0.25 + Math.random() * 0.15); } },
+        { id: 'cheer', label: 'Juichend publiek', emoji: '🙌', play: () => { for (let i = 0; i < 24; i++) playNoise(i * 0.08, 0.22, 600 + Math.random() * 900, 'bandpass', 0.18); [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 0.05 * i, 0.65, 'sawtooth', 0.14, f * 1.12)); } },
+        { id: 'blower', label: 'Party Toeter', emoji: '🥳', play: () => { playTone(280, 0, 0.45, 'sawtooth', 0.34, 660); playTone(560, 0.02, 0.4, 'square', 0.18, 1320); } },
+        { id: 'fanfare', label: 'Fanfare', emoji: '👑', play: () => { [[523.25, 0, 0.12], [659.25, 0.13, 0.12], [783.99, 0.26, 0.12], [1046.5, 0.4, 0.65]].forEach(([f, o, d]) => { playTone(f, o, d, 'triangle', 0.45); playTone(f * 0.5, o, d, 'sawtooth', 0.2); }); } },
+        { id: 'drumroll', label: 'Trommelroffel', emoji: '🥢', play: () => { for (let i = 0; i < 18; i++) playNoise(i * 0.058, 0.04, 1500, 'bandpass', 0.18 + i * 0.015); playNoise(1.06, 0.5, 4200, 'highpass', 0.52); } },
+        { id: 'siren', label: 'Party Sirene', emoji: '🚨', play: () => { for (let i = 0; i < 3; i++) { playTone(440, i * 0.45, 0.22, 'sawtooth', 0.28, 960); playTone(960, i * 0.45 + 0.22, 0.22, 'sawtooth', 0.28, 440); } } },
+        { id: 'firework', label: 'Vuurwerk', emoji: '🎆', play: () => { playTone(350, 0, 0.4, 'sine', 0.28, 1450); playNoise(0.42, 0.45, 650, 'lowpass', 0.62); for (let i = 0; i < 14; i++) playNoise(0.48 + Math.random() * 0.45, 0.06, 2600 + Math.random() * 2400, 'highpass', 0.24); } },
+        { id: 'pop', label: 'Ballon Pop', emoji: '🎈', play: () => { playNoise(0, 0.05, 1800, 'highpass', 0.62); playTone(260, 0, 0.08, 'sine', 0.68, 45); } },
+        { id: 'duck', label: 'Gekke Piep', emoji: '🦆', play: () => { playTone(620, 0, 0.13, 'sawtooth', 0.34, 1220); playTone(540, 0.16, 0.15, 'sawtooth', 0.34, 980); } },
+        { id: 'sadtrombone', label: 'Sad Trombone', emoji: '📉', play: () => { playTone(293.66, 0, 0.28, 'sawtooth', 0.32, 286); playTone(277.18, 0.32, 0.28, 'sawtooth', 0.32, 270); playTone(261.63, 0.64, 0.28, 'sawtooth', 0.32, 255); playTone(246.94, 0.96, 0.72, 'sawtooth', 0.36, 215); } },
+        { id: 'levelup', label: 'Level Up', emoji: '🎮', play: () => { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playTone(f, i * 0.075, 0.15, 'square', 0.26)); } },
+        { id: 'dundundun', label: 'Dun Dun Dun!', emoji: '😱', play: () => { [[146.83, 0, 0.28], [138.59, 0.32, 0.28], [110, 0.66, 0.95]].forEach(([f, o, d]) => { playTone(f, o, d, 'sawtooth', 0.38); playTone(f * 2, o, d, 'sawtooth', 0.2); }); } },
+        { id: 'scratch', label: 'Record Scratch', emoji: '💿', play: () => { playTone(920, 0, 0.12, 'sawtooth', 0.38, 120); playTone(160, 0.12, 0.12, 'sawtooth', 0.38, 860); playNoise(0, 0.22, 2200, 'bandpass', 0.26); } },
+        { id: 'fail', label: 'Fail / Power Down', emoji: '🔋', play: () => { playTone(600, 0, 0.55, 'sawtooth', 0.32, 95); playTone(300, 0.08, 0.6, 'square', 0.22, 60); } },
+        { id: 'laser', label: 'Disco Laser', emoji: '🔫', play: () => { playTone(1600, 0, 0.18, 'square', 0.28, 170); playTone(1850, 0.18, 0.18, 'sawtooth', 0.28, 150); } },
+        { id: 'boing', label: 'Boing!', emoji: '🪀', play: () => { const ctx = getAudioCtx(); if (!ctx || !masterGain) return; const osc = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain(), g = ctx.createGain(); const t0 = ctx.currentTime; osc.type = 'sine'; osc.frequency.setValueAtTime(190, t0); osc.frequency.exponentialRampToValueAtTime(510, t0 + 0.38); lfo.frequency.value = 18; lg.gain.value = 48; lfo.connect(lg); lg.connect(osc.frequency); g.gain.setValueAtTime(0.45, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.54); osc.connect(g); g.connect(masterGain); osc.start(t0); lfo.start(t0); osc.stop(t0 + 0.56); lfo.stop(t0 + 0.56); registerNode(osc); registerNode(lfo); } }
       ];
 
       function triggerSound(id) {
-        const found = SOUNDS.find((s) => s.id === id);
-        if (!found) return;
-        getAudioCtx();
-        found.play();
+        const s = SOUNDS.find((x) => x.id === id);
+        if (!s) return;
+        getAudioCtx(); s.play();
         const btn = document.querySelector(`[data-sound="${id}"]`);
-        if (btn) {
-          btn.classList.add('playing');
-          setTimeout(() => btn.classList.remove('playing'), 380);
-        }
+        if (btn) { btn.classList.add('playing'); setTimeout(() => btn.classList.remove('playing'), 340); }
       }
 
       const soundGrid = byId('soundGrid');
-      SOUNDS.forEach((s) => {
+      SOUNDS.forEach((s, idx) => {
         const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'sound-btn';
-        btn.setAttribute('data-sound', s.id);
-
-        const em = document.createElement('span');
-        em.className = 'emoji';
-        em.textContent = s.emoji;
-
-        const lbl = document.createElement('span');
-        lbl.textContent = s.label;
-
-        btn.appendChild(em);
-        btn.appendChild(lbl);
+        btn.type = 'button'; btn.className = 'sound-btn'; btn.setAttribute('data-sound', s.id);
+        if (idx < 9) { const kh = document.createElement('span'); kh.className = 'key-hint'; kh.textContent = String(idx + 1); btn.appendChild(kh); }
+        const em = document.createElement('span'); em.className = 'emoji'; em.textContent = s.emoji;
+        const lbl = document.createElement('span'); lbl.textContent = s.label;
+        btn.appendChild(em); btn.appendChild(lbl);
         btn.addEventListener('click', () => triggerSound(s.id));
         soundGrid.appendChild(btn);
       });
 
-      /* ================= MUZIEKBOX ================= */
-      const musicStatus = byId('musicStatus');
+      /* ================= UNIFIED FX CANVAS (Confetti, Vuurwerk & Emoji-Regen) ================= */
+      const fxCanvas = byId('fxCanvas');
+      const fxCtx = fxCanvas.getContext('2d');
+      let fxParts = [];
+      let fxRaf = null;
 
-      function setMusicBadge(text, isPlaying) {
-        musicStatus.textContent = text;
-        musicStatus.className = isPlaying ? 'badge live' : 'badge';
-      }
-
-      const HAPPY_BIRTHDAY = [
-        [392.00, 0.75], [392.00, 0.25], [440.00, 1.0], [392.00, 1.0], [523.25, 1.0], [493.88, 2.0],
-        [392.00, 0.75], [392.00, 0.25], [440.00, 1.0], [392.00, 1.0], [587.33, 1.0], [523.25, 2.0],
-        [392.00, 0.75], [392.00, 0.25], [783.99, 1.0], [659.25, 1.0], [523.25, 1.0], [493.88, 1.0], [440.00, 2.0],
-        [698.46, 0.75], [698.46, 0.25], [659.25, 1.0], [523.25, 1.0], [587.33, 1.0], [523.25, 2.6]
-      ];
-
-      function playMelody(notes, tempoBpm, wave, label, btnId) {
-        stopAllAudio();
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-
-        const beatSec = 60 / tempoBpm;
-        let timeCursor = 0;
-
-        notes.forEach(([freq, beats]) => {
-          const dur = beats * beatSec;
-          const timerId = setTimeout(() => {
-            playTone(freq, 0, dur * 0.88, wave, wave === 'square' ? 0.16 : 0.30);
-            if (wave === 'triangle') {
-              playTone(freq * 0.5, 0, dur * 0.82, 'sine', 0.10);
-            }
-          }, Math.round(timeCursor * 1000));
-          musicTimers.push(timerId);
-          timeCursor += dur;
-        });
-
-        setMusicBadge(label, true);
-        byId(btnId).classList.add('active');
-
-        const endTimer = setTimeout(() => {
-          setMusicBadge('Klaar!', false);
-          byId(btnId).classList.remove('active');
-          fireConfetti(70);
-        }, Math.round(timeCursor * 1000 + 200));
-        musicTimers.push(endTimer);
-      }
-
-      function startTechnoBeat() {
-        stopAllAudio();
-        if (!getAudioCtx()) return;
-        let step = 0;
-        const bass = [110, 0, 110, 130.81, 146.83, 0, 130.81, 123.47];
-        setMusicBadge('Techno Beat', true);
-        byId('btnMusicTechno').classList.add('active');
-
-        const tick = () => {
-          if (step % 2 === 0) {
-            playTone(135, 0, 0.14, 'sine', 0.55, 42);
-          }
-          if (step % 4 === 2) {
-            playNoise(0, 0.12, 1800, 'highpass', 0.25);
-          }
-          playNoise(0.02, 0.04, 6500, 'highpass', step % 2 === 1 ? 0.16 : 0.07);
-          const note = bass[step % bass.length];
-          if (note > 0) {
-            playTone(note, 0, 0.16, 'sawtooth', 0.16, note * 0.98);
-          }
-          step++;
-        };
-        tick();
-        beatInterval = setInterval(tick, 220);
-      }
-
-      function startFunkLoop() {
-        stopAllAudio();
-        if (!getAudioCtx()) return;
-        let step = 0;
-        const groove = [196, 0, 233.08, 261.63, 293.66, 0, 261.63, 196, 174.61, 0, 196, 220, 261.63, 293.66, 0, 392];
-        setMusicBadge('Funky Loop', true);
-        byId('btnMusicFunk').classList.add('active');
-
-        const tick = () => {
-          if (step % 4 === 0) {
-            playTone(120, 0, 0.14, 'sine', 0.45, 46);
-          }
-          if (step % 4 === 2) {
-            playNoise(0, 0.08, 1900, 'bandpass', 0.24);
-          }
-          const n = groove[step % groove.length];
-          if (n > 0) {
-            playTone(n, 0, 0.14, 'square', 0.13);
-          }
-          step++;
-        };
-        tick();
-        beatInterval = setInterval(tick, 200);
-      }
-
-      byId('btnMusicClassic').addEventListener('click', () => playMelody(HAPPY_BIRTHDAY, 128, 'triangle', 'Happy Birthday', 'btnMusicClassic'));
-      byId('btnMusic8bit').addEventListener('click', () => playMelody(HAPPY_BIRTHDAY, 146, 'square', '8-Bit Birthday', 'btnMusic8bit'));
-      byId('btnMusicTechno').addEventListener('click', startTechnoBeat);
-      byId('btnMusicFunk').addEventListener('click', startFunkLoop);
-      byId('btnMusicStop').addEventListener('click', stopAllAudio);
-
-      /* ================= CONFETTI CANVAS ================= */
-      const confettiCanvas = byId('confettiCanvas');
-      const cCtx = confettiCanvas.getContext('2d');
-      let confettiParticles = [];
-      let confettiRaf = null;
-
-      function resizeConfetti() {
+      function resizeFx() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        confettiCanvas.width = Math.floor(window.innerWidth * dpr);
-        confettiCanvas.height = Math.floor(window.innerHeight * dpr);
-        confettiCanvas.style.width = `${window.innerWidth}px`;
-        confettiCanvas.style.height = `${window.innerHeight}px`;
-        cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        fxCanvas.width = Math.floor(window.innerWidth * dpr);
+        fxCanvas.height = Math.floor(window.innerHeight * dpr);
+        fxCanvas.style.width = `${window.innerWidth}px`;
+        fxCanvas.style.height = `${window.innerHeight}px`;
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      window.addEventListener('resize', resizeConfetti);
-      resizeConfetti();
+      window.addEventListener('resize', resizeFx); resizeFx();
+
+      function ensureFxLoop() {
+        if (fxParts.length > 480) fxParts = fxParts.slice(-480);
+        if (fxRaf === null) fxRaf = requestAnimationFrame(stepFx);
+      }
 
       function fireConfetti(amount) {
-        const count = amount || 110;
-        const colors = ['#ff47b8', '#22f3e8', '#ffd447', '#6dff8f', '#a882ff', '#ff6b6b', '#ffffff'];
+        const cols = ['#ff47b8', '#22f3e8', '#ffd447', '#6dff8f', '#a882ff', '#ff6b6b', '#fff'];
         const w = window.innerWidth;
-        for (let i = 0; i < count; i++) {
-          confettiParticles.push({
-            x: w * (0.2 + Math.random() * 0.6),
-            y: -15 - Math.random() * 60,
-            vx: (Math.random() - 0.5) * 9,
-            vy: 3 + Math.random() * 6,
-            size: 6 + Math.random() * 7,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            rot: Math.random() * Math.PI * 2,
-            vrot: (Math.random() - 0.5) * 0.25,
-            life: 160 + Math.random() * 70
+        for (let i = 0; i < (amount || 120); i++) {
+          fxParts.push({
+            kind: 'confetti', x: w * (0.15 + Math.random() * 0.7), y: -15 - Math.random() * 50,
+            vx: (Math.random() - 0.5) * 9, vy: 3 + Math.random() * 6, g: 0.14,
+            size: 6 + Math.random() * 7, color: cols[Math.floor(Math.random() * cols.length)],
+            rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.25, life: 165 + Math.random() * 65
           });
         }
-        if (confettiParticles.length > 420) {
-          confettiParticles = confettiParticles.slice(-420);
-        }
-        if (confettiRaf === null) {
-          confettiRaf = requestAnimationFrame(stepConfetti);
+        ensureFxLoop();
+      }
+
+      function fireFireworksShow(bursts) {
+        const cols = ['#ff47b8', '#22f3e8', '#ffd447', '#6dff8f', '#ff6b35', '#a882ff', '#ffffff'];
+        const count = bursts || 5;
+        for (let b = 0; b < count; b++) {
+          setTimeout(() => {
+            triggerSound('firework');
+            const cx = window.innerWidth * (0.16 + Math.random() * 0.68);
+            const cy = window.innerHeight * (0.14 + Math.random() * 0.38);
+            const c = cols[Math.floor(Math.random() * cols.length)];
+            for (let i = 0; i < 42; i++) {
+              const ang = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.2;
+              const spd = 2.2 + Math.random() * 5.8;
+              fxParts.push({
+                kind: 'spark', x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                g: 0.08, size: 2.8 + Math.random() * 2.5, color: c, life: 60 + Math.random() * 28, maxLife: 88
+              });
+            }
+            ensureFxLoop();
+          }, b * 480);
         }
       }
 
-      function stepConfetti() {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        cCtx.clearRect(0, 0, w, h);
+      function fireEmojiRain(amount) {
+        const ems = ['🎉', '🥳', '🎈', '🎂', '✨', '🔥', '🎵', '😎', '💥'];
+        for (let i = 0; i < (amount || 34); i++) {
+          fxParts.push({
+            kind: 'emoji', text: ems[Math.floor(Math.random() * ems.length)],
+            x: Math.random() * window.innerWidth, y: -30 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 2.2, vy: 2.8 + Math.random() * 4.2, g: 0.04,
+            size: 26 + Math.random() * 18, life: 170 + Math.random() * 70
+          });
+        }
+        ensureFxLoop();
+      }
 
-        confettiParticles = confettiParticles.filter((p) => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.14;
-          p.vx *= 0.99;
-          p.rot += p.vrot;
-          p.life -= 1;
-
-          cCtx.save();
-          cCtx.translate(p.x, p.y);
-          cCtx.rotate(p.rot);
-          cCtx.fillStyle = p.color;
-          cCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
-          cCtx.restore();
-
-          return p.life > 0 && p.y < h + 40;
+      function stepFx() {
+        const w = window.innerWidth, h = window.innerHeight;
+        fxCtx.clearRect(0, 0, w, h);
+        fxParts = fxParts.filter((p) => {
+          p.x += p.vx; p.y += p.vy; p.vy += p.g; p.life -= 1;
+          if (p.kind === 'confetti') {
+            p.vx *= 0.99; p.rot += p.vrot;
+            fxCtx.save(); fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
+            fxCtx.fillStyle = p.color; fxCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+            fxCtx.restore();
+          } else if (p.kind === 'spark') {
+            p.vx *= 0.97; p.vy *= 0.97;
+            fxCtx.globalAlpha = Math.max(0, p.life / p.maxLife);
+            fxCtx.fillStyle = p.color;
+            fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); fxCtx.fill();
+            fxCtx.globalAlpha = 1;
+          } else if (p.kind === 'emoji') {
+            fxCtx.font = `${Math.round(p.size)}px sans-serif`;
+            fxCtx.fillText(p.text, p.x, p.y);
+          }
+          return p.life > 0 && p.y < h + 60;
         });
-
-        if (confettiParticles.length > 0) {
-          confettiRaf = requestAnimationFrame(stepConfetti);
-        } else {
-          cCtx.clearRect(0, 0, w, h);
-          confettiRaf = null;
-        }
+        if (fxParts.length > 0) fxRaf = requestAnimationFrame(stepFx);
+        else { fxCtx.clearRect(0, 0, w, h); fxRaf = null; }
       }
 
-      byId('btnQuickConfetti').addEventListener('click', () => {
-        fireConfetti(120);
-        triggerSound('blower');
-      });
-      byId('btnConfetti').addEventListener('click', () => {
-        fireConfetti(150);
-        triggerSound('fanfare');
-      });
+      byId('btnQuickConfetti').addEventListener('click', () => { fireConfetti(130); triggerSound('blower'); });
+      byId('btnConfetti').addEventListener('click', () => { fireConfetti(160); triggerSound('fanfare'); });
+      byId('btnFireworks').addEventListener('click', () => fireFireworksShow(5));
+      byId('btnEmojiRain').addEventListener('click', () => { fireEmojiRain(38); triggerSound('cheer'); });
 
-      /* ================= BALLONNEN ================= */
+      /* ================= ZWEEF-BALLONNEN & HYPE ================= */
       const balloonLayer = byId('balloonLayer');
       let popCount = Math.max(0, Number(getStore('pop_count', '0')) || 0);
       byId('popCount').textContent = String(popCount);
 
       function spawnBalloons(amount) {
-        const palette = ['#ff47b8', '#22f3e8', '#ffd447', '#6dff8f', '#a882ff', '#ff6b6b'];
-        const total = amount || 10;
-        for (let i = 0; i < total; i++) {
-          const b = document.createElement('div');
-          b.className = 'balloon';
-          const color = palette[Math.floor(Math.random() * palette.length)];
-          b.style.backgroundColor = color;
+        const pal = ['#ff47b8', '#22f3e8', '#ffd447', '#6dff8f', '#a882ff', '#ff6b6b'];
+        for (let i = 0; i < (amount || 10); i++) {
+          const b = document.createElement('div'); b.className = 'balloon';
+          b.style.backgroundColor = pal[Math.floor(Math.random() * pal.length)];
           b.style.left = `${4 + Math.random() * 84}%`;
-          const duration = 6 + Math.random() * 4.5;
-          b.style.animationDuration = `${duration}s`;
-          b.style.animationDelay = `${Math.random() * 1.1}s`;
-          b.title = 'Klik om te prikken!';
-
+          const dur = 6 + Math.random() * 4.5;
+          b.style.animationDuration = `${dur}s`; b.style.animationDelay = `${Math.random()}s`;
           b.addEventListener('click', () => {
-            if (!b.parentNode) return;
-            b.remove();
-            popCount += 1;
-            byId('popCount').textContent = String(popCount);
-            setStore('pop_count', String(popCount));
-            triggerSound('pop');
-            fireConfetti(28);
+            if (!b.parentNode) return; b.remove();
+            popCount += 1; byId('popCount').textContent = String(popCount); setStore('pop_count', String(popCount));
+            triggerSound('pop'); fireConfetti(26);
           });
-
           balloonLayer.appendChild(b);
-          setTimeout(() => {
-            if (b.parentNode) b.remove();
-          }, (duration + 1.5) * 1000);
+          setTimeout(() => { if (b.parentNode) b.remove(); }, (dur + 1.4) * 1000);
         }
       }
+      byId('btnBalloons').addEventListener('click', () => { spawnBalloons(12); showToast('Klik op de ballonnen!'); });
 
-      byId('btnBalloons').addEventListener('click', () => {
-        spawnBalloons(12);
-        showToast('Klik op de ballonnen om ze kapot te prikken!');
-      });
-
-      /* ================= HYPE-TELLER ================= */
       let hypeCount = Math.max(0, Number(getStore('hype_count', '0')) || 0);
       function renderHype() {
         byId('hypeCount').textContent = String(hypeCount);
-        let level = 'Sfeer: Opwarmen';
-        if (hypeCount >= 100) level = 'Sfeer: LEGENDE!';
-        else if (hypeCount >= 50) level = 'Sfeer: Volle bak!';
-        else if (hypeCount >= 25) level = 'Sfeer: Super gezellig!';
-        else if (hypeCount >= 10) level = 'Sfeer: Begint te komen!';
-        byId('hypeLevel').textContent = level;
+        let lv = 'Sfeer: Opwarmen';
+        if (hypeCount >= 100) lv = 'Sfeer: LEGENDE!';
+        else if (hypeCount >= 50) lv = 'Sfeer: Volle bak!';
+        else if (hypeCount >= 25) lv = 'Sfeer: Super gezellig!';
+        else if (hypeCount >= 10) lv = 'Sfeer: Begint te komen!';
+        byId('hypeLevel').textContent = lv;
       }
       renderHype();
-
       byId('btnHype').addEventListener('click', () => {
-        hypeCount += 1;
-        setStore('hype_count', String(hypeCount));
-        renderHype();
+        hypeCount += 1; setStore('hype_count', String(hypeCount)); renderHype();
         if (hypeCount === 10 || hypeCount === 25 || hypeCount === 50 || hypeCount % 100 === 0) {
-          fireConfetti(140);
-          spawnBalloons(8);
-          triggerSound('levelup');
-          showToast(`Mijlpaal: ${hypeCount} hype-punten!`);
-        } else {
-          playTone(300 + (hypeCount % 12) * 38, 0, 0.08, 'triangle', 0.25);
-        }
+          fireConfetti(140); fireFireworksShow(3); triggerSound('levelup'); showToast(`Mijlpaal: ${hypeCount} hype!`);
+        } else { playTone(320 + (hypeCount % 14) * 35, 0, 0.08, 'triangle', 0.34); }
       });
 
-      /* ================= GRAPPEN & COMPLIMENTEN ================= */
-      const JOKES = [
-        'Waarom neemt een skelet nooit taart op zijn verjaardag? Omdat hij er geen maag voor heeft!',
-        'Wat zegt een ballon tegen een andere ballon op een feestje? Pas op voor die cactus...',
-        'Hoe weet je dat je een goed verjaardagsfeestje hebt? Als de confetti volgende maand nog in je sok zit.',
-        'Waarom was de kaars verdrietig? Omdat iedereen hem de hele tijd wilde uitblazen!',
-        'Wat is het favoriete liedje van een DJ op een verjaardag? Happy Beat-day!',
-        'Twee tomaten lopen naar een feestje. Zegt de ene: "Snel, anders missen we de taart!" Zegt de andere: "Rustig, het wordt geen ketchup-race!"',
-        'Waarom at de computer zijn verjaardagstaart zo snel op? Omdat het heel veel bytes waren!',
-        'Wat doet een banaan op de dansvloer? Die gaat helemaal uit zijn schil!'
-      ];
+      /* ================= 5-4-3-2-1 AFTEL-DROP ================= */
+      let dropTimer = null;
+      const dropOverlay = byId('dropOverlay');
+      function cancelDrop() {
+        if (dropTimer !== null) { clearInterval(dropTimer); dropTimer = null; }
+        dropOverlay.classList.remove('active');
+      }
+      function startPartyDrop() {
+        cancelDrop();
+        getAudioCtx();
+        let n = 5;
+        byId('dropNumber').textContent = String(n);
+        byId('dropText').textContent = 'Maak je klaar voor het feest!';
+        dropOverlay.classList.add('active');
+        playTone(440, 0, 0.16, 'square', 0.32);
 
-      const COMPLIMENTS = [
-        'Jij brengt automatisch de beste sfeer in de kamer — fijnste verjaardag gewenst!',
-        'Officieel uitgeroepen tot hoofd-DJ en baas van de feesttafel vandaag!',
-        'Dat je dit jaar superveel leuke momenten, goede muziek en dikke taart krijgt!',
-        'Zelfs de confetti wordt blij als jij de kamer binnenkomt!',
-        'Level omhoog! Nieuwe vaardigheden: extra plezier en onbeperkt party-energie.',
-        'Niemand organiseert een feestje zoals jij — laat die LED-strip maar stralen!'
-      ];
+        dropTimer = setInterval(() => {
+          n -= 1;
+          if (n > 0) {
+            byId('dropNumber').textContent = String(n);
+            playTone(440 + (5 - n) * 90, 0, 0.16, 'square', 0.34);
+          } else {
+            clearInterval(dropTimer); dropTimer = null;
+            byId('dropNumber').textContent = 'BOOM!';
+            byId('dropText').textContent = 'HAPPY BIRTHDAY!';
+            triggerSound('airhorn');
+            fireConfetti(180);
+            fireFireworksShow(5);
+            fireEmojiRain(30);
+            startTrack('hbRemix', false);
+            setTimeout(() => dropOverlay.classList.remove('active'), 2600);
+          }
+        }, 880);
+      }
+      byId('btnStartDrop').addEventListener('click', startPartyDrop);
+      byId('btnCancelDrop').addEventListener('click', cancelDrop);
 
-      const jokeOutput = byId('jokeOutput');
-      let lastJokeIdx = -1;
-      let lastCompIdx = -1;
+      /* ================= MINI-GAME: BALLONNEN-RUSH (30 sec) ================= */
+      const gameArena = byId('gameArena');
+      let gameTimer = null, gameSpawner = null, gameRunning = false;
+      let gScore = 0, gTime = 30;
+      let gHigh = Math.max(0, Number(getStore('balloon_hs', '0')) || 0);
+      byId('gameHighscore').textContent = String(gHigh);
 
-      function pickRandom(arr, prevIdx) {
-        if (arr.length <= 1) return 0;
-        let idx = Math.floor(Math.random() * arr.length);
-        if (idx === prevIdx) idx = (idx + 1) % arr.length;
-        return idx;
+      function stopBalloonGame(finished) {
+        gameRunning = false;
+        if (gameTimer) { clearInterval(gameTimer); gameTimer = null; }
+        if (gameSpawner) { clearInterval(gameSpawner); gameSpawner = null; }
+        gameArena.querySelectorAll('.game-balloon').forEach((el) => el.remove());
+        byId('gameHint').style.display = 'flex';
+        if (finished) {
+          if (gScore > gHigh) {
+            gHigh = gScore; setStore('balloon_hs', String(gHigh));
+            byId('gameHighscore').textContent = String(gHigh);
+            byId('gameHint').textContent = `NIEUW RECORD: ${gScore} punten!`;
+            fireConfetti(120); triggerSound('levelup');
+          } else {
+            byId('gameHint').textContent = `Klaar! Score: ${gScore} punten. Probeer nog eens!`;
+            triggerSound('cheer');
+          }
+        }
       }
 
-      byId('btnJoke').addEventListener('click', () => {
-        lastJokeIdx = pickRandom(JOKES, lastJokeIdx);
-        jokeOutput.textContent = JOKES[lastJokeIdx];
-        triggerSound('badumtss');
-      });
+      function spawnGameBalloon() {
+        if (!gameRunning) return;
+        const r = Math.random();
+        const isGold = r > 0.80 && r <= 0.92;
+        const isBomb = r > 0.92;
+        const b = document.createElement('div'); b.className = 'game-balloon';
+        b.style.backgroundColor = isBomb ? '#ff3b4f' : isGold ? '#ffd447' : ['#ff47b8', '#22f3e8', '#6dff8f', '#a882ff'][Math.floor(Math.random() * 4)];
+        b.textContent = isBomb ? 'BOM' : isGold ? '+3' : '+1';
+        const maxX = Math.max(10, gameArena.clientWidth - 58);
+        const maxY = Math.max(10, gameArena.clientHeight - 68);
+        b.style.left = `${Math.floor(Math.random() * maxX)}px`;
+        b.style.top = `${Math.floor(Math.random() * maxY)}px`;
 
-      byId('btnCompliment').addEventListener('click', () => {
-        lastCompIdx = pickRandom(COMPLIMENTS, lastCompIdx);
-        jokeOutput.textContent = COMPLIMENTS[lastCompIdx];
-        triggerSound('fanfare');
-        fireConfetti(45);
+        b.addEventListener('click', () => {
+          if (!gameRunning || !b.parentNode) return;
+          b.remove();
+          if (isBomb) { gScore = Math.max(0, gScore - 2); triggerSound('fail'); }
+          else if (isGold) { gScore += 3; triggerSound('levelup'); }
+          else { gScore += 1; triggerSound('pop'); }
+          byId('gameScore').textContent = String(gScore);
+        });
+        gameArena.appendChild(b);
+        setTimeout(() => { if (b.parentNode) b.remove(); }, isGold ? 1200 : 1900);
+      }
+
+      byId('btnStartGame').addEventListener('click', () => {
+        stopBalloonGame(false);
+        gameRunning = true; gScore = 0; gTime = 30;
+        byId('gameScore').textContent = '0'; byId('gameTime').textContent = '30s';
+        byId('gameHint').style.display = 'none';
+        spawnGameBalloon(); spawnGameBalloon();
+        gameSpawner = setInterval(spawnGameBalloon, 620);
+        gameTimer = setInterval(() => {
+          gTime -= 1; byId('gameTime').textContent = `${gTime}s`;
+          if (gTime <= 0) stopBalloonGame(true);
+        }, 1000);
       });
+      byId('btnStopGame').addEventListener('click', () => stopBalloonGame(false));
 
       /* ================= RAD VAN FORTUIN ================= */
       const DEFAULT_WHEEL = [
-        'Doe een gekke dansmove',
-        'Kies het volgende liedje',
-        'Praat 30 sec als een robot',
-        'Geef iedereen een compliment',
-        'Airhorn solo!',
-        'Groepspose voor een foto',
-        'Beatbox 10 seconden',
-        'Vertel je beste mop'
+        'Doe een gekke dansmove', 'Kies het volgende liedje', 'Praat 30 sec als robot',
+        'Geef iedereen een compliment', 'Airhorn solo!', 'Groepspose voor foto',
+        'Beatbox 10 seconden', 'Vertel je beste mop', 'Noem 3 coole snacks'
       ];
-
-      function readWheelItems() {
-        try {
-          const raw = getStore('wheel_items', '');
-          if (!raw) return DEFAULT_WHEEL.slice();
-          const arr = JSON.parse(raw);
-          if (Array.isArray(arr) && arr.length >= 2) {
-            return arr.map((s) => String(s).trim()).filter(Boolean);
-          }
-        } catch (err) { /* gebruik standaard */ }
-        return DEFAULT_WHEEL.slice();
-      }
-
-      let wheelItems = readWheelItems();
+      let wheelItems = readJson('wheel_items', null);
+      if (!Array.isArray(wheelItems) || wheelItems.length < 2) wheelItems = DEFAULT_WHEEL.slice();
       const wheelInput = byId('wheelInput');
       const wheelCanvas = byId('wheelCanvas');
       const wCtx = wheelCanvas.getContext('2d');
-      const wheelResult = byId('wheelResult');
-      let currentRotation = 0;
-      let isSpinning = false;
-
       wheelInput.value = wheelItems.join('\n');
+      let currentRot = 0, isSpinning = false;
 
       function drawWheel() {
-        const size = wheelCanvas.width;
-        const cx = size / 2;
-        const cy = size / 2;
-        const radius = size / 2 - 10;
-        const count = wheelItems.length;
-        const sliceAngle = (2 * Math.PI) / count;
-        const colors = ['#ff47b8', '#22b8cf', '#ffd447', '#8b5cf6', '#38e59d', '#ff7b54', '#38bdf8', '#f472b6'];
-
+        const size = wheelCanvas.width, cx = size / 2, cy = size / 2, rad = size / 2 - 10;
+        const n = wheelItems.length, slice = (Math.PI * 2) / n;
+        const cols = ['#ff47b8', '#22b8cf', '#ffd447', '#8b5cf6', '#38e59d', '#ff7b54', '#38bdf8', '#f472b6'];
         wCtx.clearRect(0, 0, size, size);
-
-        for (let i = 0; i < count; i++) {
-          const start = currentRotation + i * sliceAngle;
-          const end = start + sliceAngle;
-
-          wCtx.beginPath();
-          wCtx.moveTo(cx, cy);
-          wCtx.arc(cx, cy, radius, start, end);
-          wCtx.closePath();
-          wCtx.fillStyle = colors[i % colors.length];
-          wCtx.fill();
-          wCtx.lineWidth = 4;
-          wCtx.strokeStyle = '#120822';
-          wCtx.stroke();
-
-          wCtx.save();
-          wCtx.translate(cx, cy);
-          wCtx.rotate(start + sliceAngle / 2);
-          wCtx.textAlign = 'right';
-          wCtx.textBaseline = 'middle';
-          wCtx.fillStyle = '#0e071a';
-          wCtx.font = count > 10 ? 'bold 19px sans-serif' : 'bold 22px sans-serif';
-          const text = wheelItems[i].length > 22 ? wheelItems[i].slice(0, 21) + '…' : wheelItems[i];
-          wCtx.fillText(text, radius - 22, 0);
-          wCtx.restore();
+        for (let i = 0; i < n; i++) {
+          const st = currentRot + i * slice, en = st + slice;
+          wCtx.beginPath(); wCtx.moveTo(cx, cy); wCtx.arc(cx, cy, rad, st, en); wCtx.closePath();
+          wCtx.fillStyle = cols[i % cols.length]; wCtx.fill();
+          wCtx.lineWidth = 4; wCtx.strokeStyle = '#120822'; wCtx.stroke();
+          wCtx.save(); wCtx.translate(cx, cy); wCtx.rotate(st + slice / 2);
+          wCtx.textAlign = 'right'; wCtx.textBaseline = 'middle'; wCtx.fillStyle = '#0e071a';
+          wCtx.font = n > 10 ? 'bold 18px sans-serif' : 'bold 21px sans-serif';
+          const txt = wheelItems[i].length > 22 ? wheelItems[i].slice(0, 21) + '…' : wheelItems[i];
+          wCtx.fillText(txt, rad - 22, 0); wCtx.restore();
         }
-
-        // Middenknop
-        wCtx.beginPath();
-        wCtx.arc(cx, cy, 42, 0, 2 * Math.PI);
-        wCtx.fillStyle = '#130924';
-        wCtx.fill();
-        wCtx.lineWidth = 5;
-        wCtx.strokeStyle = '#ffd447';
-        wCtx.stroke();
-
-        wCtx.fillStyle = '#ffd447';
-        wCtx.font = 'bold 20px sans-serif';
-        wCtx.textAlign = 'center';
-        wCtx.textBaseline = 'middle';
-        wCtx.fillText('FEEST', cx, cy);
+        wCtx.beginPath(); wCtx.arc(cx, cy, 42, 0, Math.PI * 2); wCtx.fillStyle = '#130924'; wCtx.fill();
+        wCtx.lineWidth = 5; wCtx.strokeStyle = '#ffd447'; wCtx.stroke();
+        wCtx.fillStyle = '#ffd447'; wCtx.font = 'bold 20px sans-serif'; wCtx.textAlign = 'center'; wCtx.textBaseline = 'middle'; wCtx.fillText('FEEST', cx, cy);
       }
 
       function spinWheel() {
         if (isSpinning || wheelItems.length < 2) return;
-        isSpinning = true;
-        byId('btnSpinWheel').disabled = true;
-        wheelResult.textContent = 'Aan het draaien...';
-
-        const startRot = currentRotation;
-        const extraTurns = 5 + Math.random() * 4;
-        const targetRot = startRot + extraTurns * 2 * Math.PI;
-        const duration = 3600;
-        const startTime = performance.now();
-        let lastSliceIdx = -1;
-        const sliceAngle = (2 * Math.PI) / wheelItems.length;
-
-        function animate(now) {
-          const elapsed = now - startTime;
-          const t = Math.min(1, elapsed / duration);
-          const eased = 1 - Math.pow(1 - t, 3);
-          currentRotation = startRot + (targetRot - startRot) * eased;
+        isSpinning = true; byId('btnSpinWheel').disabled = true;
+        byId('wheelResult').textContent = 'Aan het draaien...';
+        const sRot = currentRot, tRot = sRot + (5 + Math.random() * 4) * Math.PI * 2;
+        const dur = 3600, t0 = performance.now(), slice = (Math.PI * 2) / wheelItems.length;
+        let lastIdx = -1;
+        function anim(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          currentRot = sRot + (tRot - sRot) * (1 - Math.pow(1 - p, 3));
           drawWheel();
-
-          const normPointer = (1.5 * Math.PI - (currentRotation % (2 * Math.PI)) + 4 * Math.PI) % (2 * Math.PI);
-          const idx = Math.floor(normPointer / sliceAngle) % wheelItems.length;
-          if (idx !== lastSliceIdx) {
-            lastSliceIdx = idx;
-            playTone(620, 0, 0.03, 'triangle', 0.14);
-          }
-
-          if (t < 1) {
-            requestAnimationFrame(animate);
-          } else {
-            isSpinning = false;
-            byId('btnSpinWheel').disabled = false;
-            wheelResult.textContent = `Uitslag: ${wheelItems[idx]}`;
-            triggerSound('fanfare');
-            fireConfetti(95);
+          const norm = (1.5 * Math.PI - (currentRot % (Math.PI * 2)) + 4 * Math.PI) % (Math.PI * 2);
+          const idx = Math.floor(norm / slice) % wheelItems.length;
+          if (idx !== lastIdx) { lastIdx = idx; playTone(640, 0, 0.03, 'triangle', 0.2); }
+          if (p < 1) requestAnimationFrame(anim);
+          else {
+            isSpinning = false; byId('btnSpinWheel').disabled = false;
+            byId('wheelResult').textContent = `Uitslag: ${wheelItems[idx]}`;
+            triggerSound('fanfare'); fireConfetti(100);
           }
         }
-        requestAnimationFrame(animate);
+        requestAnimationFrame(anim);
       }
-
       byId('btnSpinWheel').addEventListener('click', spinWheel);
-
       byId('btnSaveWheel').addEventListener('click', () => {
-        const lines = wheelInput.value
-          .split('\n')
-          .map((l) => l.trim().slice(0, 45))
-          .filter(Boolean);
-        if (lines.length < 2) {
-          showToast('Typ minstens 2 opdrachten (één per regel).');
-          return;
-        }
-        wheelItems = lines;
-        setStore('wheel_items', JSON.stringify(wheelItems));
-        currentRotation = 0;
-        drawWheel();
-        showToast('Rad van Fortuin opgeslagen!');
+        const lines = wheelInput.value.split('\n').map((l) => l.trim().slice(0, 45)).filter(Boolean);
+        if (lines.length < 2) { showToast('Typ minstens 2 opdrachten.'); return; }
+        wheelItems = lines; setStore('wheel_items', JSON.stringify(wheelItems)); currentRot = 0; drawWheel(); showToast('Rad opgeslagen!');
       });
-
       byId('btnResetWheel').addEventListener('click', () => {
-        wheelItems = DEFAULT_WHEEL.slice();
-        wheelInput.value = wheelItems.join('\n');
-        setStore('wheel_items', JSON.stringify(wheelItems));
-        currentRotation = 0;
-        drawWheel();
-        showToast('Standaard opdrachten hersteld.');
+        wheelItems = DEFAULT_WHEEL.slice(); wheelInput.value = wheelItems.join('\n'); setStore('wheel_items', JSON.stringify(wheelItems)); currentRot = 0; drawWheel();
       });
-
       drawWheel();
 
-      /* ================= DISCO SCHERMLICHT & LED-STRIP WEBHOOK ================= */
+      /* ================= GRAPPEN, WAARHEID, DOEN & GROEPSSPEL ================= */
+      const JOKES = [
+        'Waarom neemt een skelet nooit taart op zijn verjaardag? Omdat hij er geen maag voor heeft!',
+        'Wat zegt een ballon tegen een andere ballon op een feestje? Pas op voor die cactus...',
+        'Hoe weet je dat je een goed feestje hebt? Als de confetti volgende maand nog in je sok zit.',
+        'Waarom was de kaars verdrietig? Omdat iedereen hem de hele tijd wilde uitblazen!',
+        'Wat is het favoriete liedje van een DJ? Happy Beat-day!',
+        'Waarom at de computer zijn verjaardagstaart zo snel op? Omdat het heel veel bytes waren!',
+        'Wat doet een banaan op de dansvloer? Die gaat helemaal uit zijn schil!'
+      ];
+      const COMPLIMENTS = [
+        'Jij brengt automatisch de beste sfeer in de kamer — fijnste verjaardag!',
+        'Officieel uitgeroepen tot hoofd-DJ van vandaag!',
+        'Zelfs de confetti wordt blij als jij binnenkomt!',
+        'Level omhoog! Nieuwe vaardigheid: onbeperkt party-energie.',
+        'Niemand geeft een feestje zoals jij!'
+      ];
+      const TRUTHS = [
+        'Wat is het grappigste dat je ooit op een feestje hebt meegemaakt?',
+        'Welk liedje mag wat jou betreft 10 keer achter elkaar op?',
+        'Welke snack moet er altijd op tafel staan bij een verjaardag?',
+        'Wat is de vreemdste droom die je je nog herinnert?',
+        'Wie hier zou het best overleven in een zombie-game?'
+      ];
+      const DARES = [
+        'Doe 10 seconden lang je beste slow-motion loopje door de kamer.',
+        'Spreek tot je volgende beurt alleen nog maar met een super serieuze nieuwspresentator-stem.',
+        'Doe alsof je een drumsolo speelt op onzichtbare drums!',
+        'Kies één knop op het soundboard en speel hem na met je eigen stem.',
+        'Sta op en doe 5 seconden een coole freeze-pose voor de groep!'
+      ];
+      const GROUPS = [
+        'Muziek-Stop: zodra de muziek op "Stop" gaat moet iedereen stokstijf blijven staan!',
+        'Emoji-race: kies 1 woord en wie het eerst een passende emoji-combi bedenkt wint een punt!',
+        'Snelle 3: noem om de beurt binnen 5 sec een dier, snack of game — geen herhaling!',
+        'Airhorn-battle: wie wint het luidste applaus na een epische dansmove?'
+      ];
+
+      const jokeOut = byId('jokeOutput');
+      const lastMap = {};
+      function showRandom(key, arr, prefix, snd) {
+        let i = Math.floor(Math.random() * arr.length);
+        if (arr.length > 1 && i === lastMap[key]) i = (i + 1) % arr.length;
+        lastMap[key] = i;
+        jokeOut.textContent = `${prefix}${arr[i]}`;
+        if (snd) triggerSound(snd);
+      }
+      byId('btnJoke').addEventListener('click', () => showRandom('j', JOKES, 'Mop: ', 'badumtss'));
+      byId('btnCompliment').addEventListener('click', () => { showRandom('c', COMPLIMENTS, 'Compliment: ', 'fanfare'); fireConfetti(50); });
+      byId('btnTruth').addEventListener('click', () => showRandom('t', TRUTHS, 'Waarheid: ', 'dundundun'));
+      byId('btnDare').addEventListener('click', () => showRandom('d', DARES, 'Doen: ', 'drumroll'));
+      byId('btnGroupGame').addEventListener('click', () => showRandom('g', GROUPS, 'Groepsspel: ', 'cheer'));
+
+      /* ================= TEAM SCOREBORD ================= */
+      function renderTeams() {
+        const teams = readJson('scoreboard', [{ name: 'Team Neon', score: 0 }, { name: 'Team Gold', score: 0 }]);
+        const ul = byId('teamList'); ul.textContent = '';
+        teams.forEach((t, idx) => {
+          const li = document.createElement('li'); li.className = 'list-row';
+          const nm = document.createElement('strong'); nm.textContent = t.name;
+          const ctl = document.createElement('div'); ctl.className = 'score-controls';
+          const m = document.createElement('button'); m.type = 'button'; m.className = 'btn-small'; m.textContent = '-1';
+          const val = document.createElement('span'); val.className = 'score-val'; val.textContent = String(t.score);
+          const p = document.createElement('button'); p.type = 'button'; p.className = 'btn-small btn-ok'; p.textContent = '+1';
+          const del = document.createElement('button'); del.type = 'button'; del.className = 'btn-small btn-danger'; del.textContent = 'X';
+          m.addEventListener('click', () => { teams[idx].score = Math.max(0, teams[idx].score - 1); setStore('scoreboard', JSON.stringify(teams)); renderTeams(); });
+          p.addEventListener('click', () => { teams[idx].score += 1; setStore('scoreboard', JSON.stringify(teams)); renderTeams(); triggerSound('levelup'); });
+          del.addEventListener('click', () => { teams.splice(idx, 1); setStore('scoreboard', JSON.stringify(teams)); renderTeams(); });
+          ctl.appendChild(m); ctl.appendChild(val); ctl.appendChild(p); ctl.appendChild(del);
+          li.appendChild(nm); li.appendChild(ctl); ul.appendChild(li);
+        });
+      }
+      byId('btnAddTeam').addEventListener('click', () => {
+        const nm = byId('teamNameInput').value.trim().slice(0, 24);
+        if (!nm) return;
+        const teams = readJson('scoreboard', [{ name: 'Team Neon', score: 0 }, { name: 'Team Gold', score: 0 }]);
+        teams.push({ name: nm, score: 0 }); setStore('scoreboard', JSON.stringify(teams));
+        byId('teamNameInput').value = ''; renderTeams();
+      });
+      byId('btnResetScores').addEventListener('click', () => {
+        const teams = readJson('scoreboard', [{ name: 'Team Neon', score: 0 }, { name: 'Team Gold', score: 0 }]).map((t) => ({ name: t.name, score: 0 }));
+        setStore('scoreboard', JSON.stringify(teams)); renderTeams(); showToast('Punten gereset.');
+      });
+      renderTeams();
+
+      /* ================= LOKAAL WENSEN / GASTENBOEK ================= */
+      function renderWishes() {
+        const arr = readJson('wishes', []);
+        const ul = byId('wishList'); ul.textContent = '';
+        if (!Array.isArray(arr) || arr.length === 0) {
+          const li = document.createElement('li'); li.className = 'note'; li.textContent = 'Nog geen wensen geplaatst. Schrijf hier de eerste!'; ul.appendChild(li); return;
+        }
+        arr.slice().reverse().forEach((w, rIdx) => {
+          const origIdx = arr.length - 1 - rIdx;
+          const li = document.createElement('li'); li.className = 'list-row';
+          const box = document.createElement('div');
+          const st = document.createElement('strong'); st.textContent = w.author || 'Anoniem';
+          const tx = document.createElement('span'); tx.className = 'sub'; tx.textContent = w.text;
+          box.appendChild(st); box.appendChild(tx);
+          const del = document.createElement('button'); del.type = 'button'; del.className = 'btn-small btn-danger'; del.textContent = 'Wis';
+          del.addEventListener('click', () => { arr.splice(origIdx, 1); setStore('wishes', JSON.stringify(arr)); renderWishes(); });
+          li.appendChild(box); li.appendChild(del); ul.appendChild(li);
+        });
+      }
+      byId('btnAddWish').addEventListener('click', () => {
+        const author = byId('wishAuthor').value.trim().slice(0, 25) || 'Gast';
+        const text = byId('wishText').value.trim().slice(0, 120);
+        if (!text) { showToast('Typ eerst een wens of berichtje.'); return; }
+        const arr = readJson('wishes', []); arr.push({ author, text }); setStore('wishes', JSON.stringify(arr));
+        byId('wishText').value = ''; renderWishes(); fireConfetti(60); triggerSound('fanfare');
+      });
+      renderWishes();
+
+      /* ================= DISCO SCHERMLICHT & OPTIONELE WEBHOOK ================= */
       const discoOverlay = byId('discoOverlay');
       const ledStatus = byId('ledStatus');
       const webhookUrlOn = byId('webhookUrlOn');
       const webhookUrlOff = byId('webhookUrlOff');
       const webhookMethod = byId('webhookMethod');
       const chkNoCors = byId('chkNoCors');
-      const mixedContentWarn = byId('mixedContentWarn');
 
       webhookUrlOn.value = getStore('webhook_on', '');
       webhookUrlOff.value = getStore('webhook_off', '');
       webhookMethod.value = getStore('webhook_method', 'POST') === 'GET' ? 'GET' : 'POST';
       chkNoCors.checked = getStore('webhook_nocors', '1') !== '0';
 
-      function checkMixedContent() {
-        const urlOn = webhookUrlOn.value.trim().toLowerCase();
-        const urlOff = webhookUrlOff.value.trim().toLowerCase();
-        const isHttpsPage = window.location.protocol === 'https:';
-        const hasHttpHook = urlOn.startsWith('http://') || urlOff.startsWith('http://');
-        mixedContentWarn.style.display = isHttpsPage && hasHttpHook ? 'block' : 'none';
+      function checkMixed() {
+        const bad = window.location.protocol === 'https:' && (webhookUrlOn.value.trim().toLowerCase().startsWith('http://') || webhookUrlOff.value.trim().toLowerCase().startsWith('http://'));
+        byId('mixedContentWarn').style.display = bad ? 'block' : 'none';
       }
-      checkMixedContent();
-      webhookUrlOn.addEventListener('input', checkMixedContent);
-      webhookUrlOff.addEventListener('input', checkMixedContent);
-
+      checkMixed(); webhookUrlOn.addEventListener('input', checkMixed); webhookUrlOff.addEventListener('input', checkMixed);
       byId('btnToggleSecret').addEventListener('click', (e) => {
-        const hidden = webhookUrlOn.type === 'password';
-        webhookUrlOn.type = hidden ? 'text' : 'password';
-        webhookUrlOff.type = hidden ? 'text' : 'password';
-        e.currentTarget.textContent = hidden ? 'Verberg' : 'Toon';
+        const h = webhookUrlOn.type === 'password';
+        webhookUrlOn.type = h ? 'text' : 'password'; webhookUrlOff.type = h ? 'text' : 'password';
+        e.currentTarget.textContent = h ? 'Verberg' : 'Toon';
       });
 
-      function isSafeHttpUrl(urlStr) {
-        try {
-          const parsed = new URL(urlStr);
-          return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-        } catch (err) {
-          return false;
-        }
-      }
+      function isSafeUrl(u) { try { const p = new URL(u); return p.protocol === 'https:' || p.protocol === 'http:'; } catch (e) { return false; } }
 
       byId('btnSaveLed').addEventListener('click', () => {
-        const onUrl = webhookUrlOn.value.trim();
-        const offUrl = webhookUrlOff.value.trim();
-
-        if (onUrl && !isSafeHttpUrl(onUrl)) {
-          showToast('Ongeldige Birthday webhook URL (begin met https://).');
-          return;
-        }
-        if (offUrl && !isSafeHttpUrl(offUrl)) {
-          showToast('Ongeldige Uit webhook URL (begin met https://).');
-          return;
-        }
-
-        setStore('webhook_on', onUrl);
-        setStore('webhook_off', offUrl);
-        setStore('webhook_method', webhookMethod.value);
-        setStore('webhook_nocors', chkNoCors.checked ? '1' : '0');
-        checkMixedContent();
-        ledStatus.textContent = 'Webhook-instellingen bewaard op jouw toestel.';
-        showToast('LED-instellingen opgeslagen!');
+        const a = webhookUrlOn.value.trim(), b = webhookUrlOff.value.trim();
+        if (a && !isSafeUrl(a)) { showToast('Ongeldige URL.'); return; }
+        if (b && !isSafeUrl(b)) { showToast('Ongeldige Uit-URL.'); return; }
+        setStore('webhook_on', a); setStore('webhook_off', b);
+        setStore('webhook_method', webhookMethod.value); setStore('webhook_nocors', chkNoCors.checked ? '1' : '0');
+        checkMixed(); ledStatus.textContent = 'Webhook bewaard op dit toestel.'; showToast('LED-instellingen opgeslagen!');
       });
 
-      async function sendWebhook(url, actionLabel) {
-        if (!url) return { sent: false, reason: 'none' };
-        if (!isSafeHttpUrl(url)) return { sent: false, reason: 'invalid' };
-        if (window.location.protocol === 'https:' && url.toLowerCase().startsWith('http://')) {
-          return { sent: false, reason: 'mixed' };
-        }
-
-        const method = webhookMethod.value === 'GET' ? 'GET' : 'POST';
-        const useNoCors = chkNoCors.checked;
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 6000);
-
+      async function sendWebhook(url, action) {
+        if (!url || !isSafeUrl(url)) return { sent: false };
+        if (window.location.protocol === 'https:' && url.toLowerCase().startsWith('http://')) return { sent: false, reason: 'mixed' };
+        const ctrl = new AbortController(); const tid = setTimeout(() => ctrl.abort(), 6000);
         try {
-          const opts = {
-            method,
-            signal: controller.signal,
-            mode: useNoCors ? 'no-cors' : 'cors'
-          };
-          if (method === 'POST' && !useNoCors) {
-            opts.headers = { 'Content-Type': 'application/json' };
-            opts.body = JSON.stringify({ scene: actionLabel, source: 'party-web' });
-          }
-          const resp = await fetch(url, opts);
-          clearTimeout(timeoutId);
-          if (useNoCors || resp.type === 'opaque') {
-            return { sent: true, opaque: true };
-          }
-          return { sent: resp.ok, status: resp.status };
-        } catch (err) {
-          clearTimeout(timeoutId);
-          return { sent: false, reason: err.name === 'AbortError' ? 'timeout' : 'network' };
-        }
+          const opts = { method: webhookMethod.value, signal: ctrl.signal, mode: chkNoCors.checked ? 'no-cors' : 'cors' };
+          if (opts.method === 'POST' && !chkNoCors.checked) { opts.headers = { 'Content-Type': 'application/json' }; opts.body = JSON.stringify({ scene: action }); }
+          const r = await fetch(url, opts); clearTimeout(tid);
+          return { sent: chkNoCors.checked || r.type === 'opaque' || r.ok };
+        } catch (e) { clearTimeout(tid); return { sent: false }; }
       }
 
-      function openDiscoOverlay(title, faster) {
-        byId('discoModeLabel').textContent = title || 'BIRTHDAY LICHT';
-        discoOverlay.classList.add('active');
-        if (faster) {
-          discoOverlay.classList.add('party-speed');
-        } else {
-          discoOverlay.classList.remove('party-speed');
-        }
+      function openDisco(t, fast) {
+        byId('discoModeLabel').textContent = t || 'BIRTHDAY LICHT';
+        discoOverlay.classList.add('active'); discoOverlay.classList.toggle('party-speed', Boolean(fast));
       }
+      function closeDisco() { discoOverlay.classList.remove('active'); }
 
-      function closeDiscoOverlay() {
-        discoOverlay.classList.remove('active');
-      }
-
-      async function triggerBirthdayLed(openScreenLight) {
-        fireConfetti(140);
-        spawnBalloons(6);
-        triggerSound('fanfare');
-
+      async function triggerBirthday(openScreen) {
+        fireConfetti(150); fireFireworksShow(2); spawnBalloons(6); triggerSound('fanfare');
         const url = webhookUrlOn.value.trim();
-        if (!url) {
-          ledStatus.textContent = 'Birthday-modus gestart op je scherm! (Voeg optioneel een webhook toe voor je Kruidvat LED-strip.)';
-          if (openScreenLight) openDiscoOverlay('BIRTHDAY LICHT', false);
-          return;
-        }
-
-        ledStatus.textContent = 'Birthday-signaal wordt verzonden naar jouw webhook...';
-        const result = await sendWebhook(url, 'birthday');
-
-        if (result.sent) {
-          ledStatus.textContent = result.opaque
-            ? 'Signaal verzonden (no-cors)! Check of je LED-strip op birthday springt.'
-            : 'Gelukt! LED-strip birthday-signaal ontvangen.';
-          showToast('Birthday LED-signaal verstuurd!');
-        } else if (result.reason === 'mixed') {
-          ledStatus.textContent = 'Geblokkeerd: gebruik een https:// webhook op GitHub Pages.';
-        } else if (result.reason === 'timeout') {
-          ledStatus.textContent = 'Geen antwoord binnen 6 seconden. Check de webhook-URL.';
-        } else {
-          ledStatus.textContent = 'Kon webhook niet bereiken. Controleer URL of zet no-cors aan.';
-        }
+        if (!url) { ledStatus.textContent = 'Birthday-effect gestart op je scherm!'; if (openScreen) openDisco('BIRTHDAY LICHT', false); return; }
+        const res = await sendWebhook(url, 'birthday');
+        ledStatus.textContent = res.sent ? 'Signaal verzonden naar webhook!' : 'Kon webhook niet bereiken.';
       }
-
       async function triggerLedOff() {
-        closeDiscoOverlay();
+        closeDisco();
         const url = webhookUrlOff.value.trim();
-        if (!url) {
-          ledStatus.textContent = 'Schermlicht uitgezet. (Geen "Uit"-webhook ingesteld.)';
-          return;
-        }
-        ledStatus.textContent = 'Uit-signaal wordt verzonden...';
-        const result = await sendWebhook(url, 'off');
-        ledStatus.textContent = result.sent
-          ? 'Uit-signaal verzonden naar jouw LED-strip!'
-          : 'Kon Uit-webhook niet bereiken.';
+        if (!url) { ledStatus.textContent = 'Schermlicht uit.'; return; }
+        const res = await sendWebhook(url, 'off');
+        ledStatus.textContent = res.sent ? 'Uit-signaal verzonden!' : 'Kon Uit-webhook niet bereiken.';
       }
 
-      byId('btnLedBirthday').addEventListener('click', () => triggerBirthdayLed(true));
-      byId('btnTestWebhook').addEventListener('click', () => triggerBirthdayLed(false));
-      byId('btnLedDisco').addEventListener('click', () => openDiscoOverlay('DISCO LICHT', false));
+      byId('btnLedBirthday').addEventListener('click', () => triggerBirthday(true));
+      byId('btnTestWebhook').addEventListener('click', () => triggerBirthday(false));
+      byId('btnLedDisco').addEventListener('click', () => openDisco('DISCO LICHT', false));
       byId('btnLedOff').addEventListener('click', triggerLedOff);
-      byId('btnCloseDisco').addEventListener('click', closeDiscoOverlay);
+      byId('btnCloseDisco').addEventListener('click', closeDisco);
       byId('btnDiscoCalm').addEventListener('click', () => discoOverlay.classList.remove('party-speed'));
       byId('btnDiscoParty').addEventListener('click', () => discoOverlay.classList.add('party-speed'));
 
-      /* ================= SPRAAKBESTURING (Web Speech API) ================= */
+      /* ================= SPRAAKBESTURING ================= */
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       const btnVoiceToggle = byId('btnVoiceToggle');
       const voiceBadge = byId('voiceBadge');
@@ -2463,196 +2682,100 @@
       const voiceHeard = byId('voiceHeard');
       const voiceLang = byId('voiceLang');
       const chkContinuous = byId('chkContinuous');
-
       voiceLang.value = getStore('voice_lang', 'nl-BE');
       chkContinuous.checked = getStore('voice_cont', '0') === '1';
+      voiceLang.addEventListener('change', () => setStore('voice_lang', voiceLang.value));
+      chkContinuous.addEventListener('change', () => setStore('voice_cont', chkContinuous.checked ? '1' : '0'));
 
-      voiceLang.addEventListener('change', () => {
-        setStore('voice_lang', voiceLang.value);
-        if (recognition && isListening) {
-          stopVoice();
-          showToast('Taal aangepast. Klik opnieuw op Spraak aanzetten.');
-        }
-      });
-      chkContinuous.addEventListener('change', () => {
-        setStore('voice_cont', chkContinuous.checked ? '1' : '0');
-      });
+      let recognition = null, isListening = false, userStopped = false, lastCmdAt = 0;
 
-      let recognition = null;
-      let isListening = false;
-      let userStopped = false;
-      let lastCommandAt = 0;
-
-      function handleVoiceCommand(rawText) {
-        const text = String(rawText || '').toLowerCase().trim();
-        voiceHeard.textContent = `Laatst gehoord: "${rawText}"`;
-
+      function handleVoice(raw) {
+        const text = String(raw || '').toLowerCase().trim();
+        voiceHeard.textContent = `Laatst gehoord: "${raw}"`;
         const now = Date.now();
-        if (now - lastCommandAt < 1200) return;
+        if (now - lastCmdAt < 1100) return;
 
-        if (/\b(birthday|birday|burday|bday|b-day|birth day|beurt day|verjaardag|feest licht|party licht|led aan)\b/.test(text)) {
-          lastCommandAt = now;
-          voiceStatus.textContent = 'Commando herkend: BIRTHDAY!';
-          triggerBirthdayLed(true);
-          return;
-        }
-        if (/\b(stop|uit|stil|hou op)\b/.test(text)) {
-          lastCommandAt = now;
-          voiceStatus.textContent = 'Commando herkend: STOP!';
-          stopAllAudio();
-          triggerLedOff();
-          return;
-        }
-        if (/\b(confetti|snippers)\b/.test(text)) {
-          lastCommandAt = now;
-          voiceStatus.textContent = 'Commando herkend: CONFETTI!';
-          fireConfetti(140);
-          triggerSound('blower');
-          return;
-        }
-        if (/\b(toeter|airhorn|hoorn)\b/.test(text)) {
-          lastCommandAt = now;
-          voiceStatus.textContent = 'Commando herkend: AIRHORN!';
-          triggerSound('airhorn');
-          return;
-        }
-        if (/\b(applaus|klappen)\b/.test(text)) {
-          lastCommandAt = now;
-          voiceStatus.textContent = 'Commando herkend: APPLAUS!';
-          triggerSound('applause');
-          return;
-        }
-        if (/\b(ballon|ballonnen)\b/.test(text)) {
-          lastCommandAt = now;
-          voiceStatus.textContent = 'Commando herkend: BALLONNEN!';
-          spawnBalloons(12);
-          return;
-        }
-        if (/\b(muziek|liedje|happy|zing)\b/.test(text)) {
-          lastCommandAt = now;
-          voiceStatus.textContent = 'Commando herkend: HAPPY BIRTHDAY!';
-          playMelody(HAPPY_BIRTHDAY, 128, 'triangle', 'Happy Birthday', 'btnMusicClassic');
-          return;
-        }
-        if (/\b(rad|draai|draaien)\b/.test(text)) {
-          lastCommandAt = now;
-          voiceStatus.textContent = 'Commando herkend: DRAAI HET RAD!';
-          spinWheel();
-          return;
-        }
-        if (/\b(disco|regenboog|stroboscoop)\b/.test(text)) {
-          lastCommandAt = now;
-          voiceStatus.textContent = 'Commando herkend: DISCO LICHT!';
-          openDiscoOverlay('DISCO LICHT', false);
-        }
+        if (/\b(birthday|birday|bday|verjaardag|feest licht)\b/.test(text)) { lastCmdAt = now; triggerBirthday(true); voiceStatus.textContent = 'Herkend: BIRTHDAY!'; }
+        else if (/\b(stop|uit|stil|hou op)\b/.test(text)) { lastCmdAt = now; stopAllAudio(); triggerLedOff(); voiceStatus.textContent = 'Herkend: STOP!'; }
+        else if (/\b(harder|luider|luid)\b/.test(text)) { lastCmdAt = now; currentVolume = Math.min(200, currentVolume + 30); volumeSlider.value = String(currentVolume); volumeValue.textContent = `${currentVolume}%`; setStore('volume', String(currentVolume)); applyAudioMix(); voiceStatus.textContent = `Volume: ${currentVolume}%`; }
+        else if (/\b(zachter|stiller)\b/.test(text)) { lastCmdAt = now; currentVolume = Math.max(0, currentVolume - 30); volumeSlider.value = String(currentVolume); volumeValue.textContent = `${currentVolume}%`; setStore('volume', String(currentVolume)); applyAudioMix(); voiceStatus.textContent = `Volume: ${currentVolume}%`; }
+        else if (/\b(volgende|next)\b/.test(text)) { lastCmdAt = now; byId('btnNextTrack').click(); voiceStatus.textContent = 'Herkend: VOLGENDE!'; }
+        else if (/\b(vuurwerk)\b/.test(text)) { lastCmdAt = now; fireFireworksShow(5); voiceStatus.textContent = 'Herkend: VUURWERK!'; }
+        else if (/\b(aftellen|drop|countdown)\b/.test(text)) { lastCmdAt = now; startPartyDrop(); voiceStatus.textContent = 'Herkend: AFTEL-DROP!'; }
+        else if (/\b(confetti|snippers)\b/.test(text)) { lastCmdAt = now; fireConfetti(150); triggerSound('blower'); voiceStatus.textContent = 'Herkend: CONFETTI!'; }
+        else if (/\b(emoji)\b/.test(text)) { lastCmdAt = now; fireEmojiRain(35); voiceStatus.textContent = 'Herkend: EMOJI-REGEN!'; }
+        else if (/\b(toeter|airhorn)\b/.test(text)) { lastCmdAt = now; triggerSound('airhorn'); }
+        else if (/\b(applaus|klappen)\b/.test(text)) { lastCmdAt = now; triggerSound('applause'); }
+        else if (/\b(ballon|ballonnen)\b/.test(text)) { lastCmdAt = now; spawnBalloons(12); }
+        else if (/\b(techno)\b/.test(text)) { lastCmdAt = now; startTrack('techno', false); }
+        else if (/\b(muziek|liedje|happy|zing)\b/.test(text)) { lastCmdAt = now; startTrack('hbRemix', false); }
+        else if (/\b(rad|draai|draaien)\b/.test(text)) { lastCmdAt = now; spinWheel(); }
+        else if (/\b(disco|regenboog)\b/.test(text)) { lastCmdAt = now; openDisco('DISCO LICHT', false); }
       }
 
       function setVoiceUi(active) {
         isListening = active;
-        if (active) {
-          btnVoiceToggle.textContent = 'Stop luisteren';
-          btnVoiceToggle.className = 'btn-danger';
-          voiceBadge.textContent = 'Luistert';
-          voiceBadge.className = 'badge live';
-        } else {
-          btnVoiceToggle.textContent = 'Spraak aanzetten';
-          btnVoiceToggle.className = 'btn-cyan';
-          voiceBadge.textContent = 'Mic uit';
-          voiceBadge.className = 'badge';
-        }
-      }
-
-      function stopVoice() {
-        userStopped = true;
-        if (recognition) {
-          try { recognition.stop(); } catch (err) { /* negeer */ }
-        }
-        setVoiceUi(false);
-      }
-
-      function startVoice() {
-        if (!SpeechRec) {
-          voiceStatus.textContent = 'Spraakherkenning wordt niet ondersteund door deze browser. Gebruik Chrome of Edge (op gsm of laptop).';
-          return;
-        }
-        getAudioCtx();
-        userStopped = false;
-
-        try {
-          recognition = new SpeechRec();
-          recognition.lang = voiceLang.value;
-          recognition.interimResults = false;
-          recognition.maxAlternatives = 1;
-          recognition.continuous = chkContinuous.checked;
-
-          recognition.onstart = () => {
-            setVoiceUi(true);
-            voiceStatus.textContent = 'Ik luister... Zeg "birthday", "verjaardag", "confetti", "toeter", "muziek" of "stop".';
-          };
-
-          recognition.onresult = (event) => {
-            for (let i = event.resultIndex; i < event.results.length; i++) {
-              const res = event.results[i];
-              if (res && res.isFinal && res[0]) {
-                handleVoiceCommand(res[0].transcript);
-              }
-            }
-          };
-
-          recognition.onerror = (event) => {
-            const err = event.error;
-            if (err === 'not-allowed' || err === 'service-not-allowed') {
-              userStopped = true;
-              voiceStatus.textContent = 'Microfoon geweigerd. Sta microfoon-toegang toe in de adresbalk van je browser.';
-              setVoiceUi(false);
-            } else if (err === 'audio-capture') {
-              userStopped = true;
-              voiceStatus.textContent = 'Geen microfoon gevonden op dit toestel.';
-              setVoiceUi(false);
-            } else if (err === 'no-speech') {
-              voiceStatus.textContent = 'Geen spraak gehoord. Probeer iets luider.';
-            } else if (err === 'network') {
-              userStopped = true;
-              voiceStatus.textContent = 'Spraakherkenning heeft internetverbinding nodig.';
-              setVoiceUi(false);
-            } else if (err !== 'aborted') {
-              voiceStatus.textContent = `Spraakmelding: ${err}`;
-            }
-          };
-
-          recognition.onend = () => {
-            if (!userStopped && chkContinuous.checked) {
-              setTimeout(() => {
-                if (!userStopped) {
-                  try { recognition.start(); } catch (err) { setVoiceUi(false); }
-                }
-              }, 350);
-            } else {
-              setVoiceUi(false);
-            }
-          };
-
-          recognition.start();
-        } catch (err) {
-          setVoiceUi(false);
-          voiceStatus.textContent = 'Kon microfoon niet starten. Controleer je browser-rechten.';
-        }
+        btnVoiceToggle.textContent = active ? 'Stop luisteren' : 'Spraak aanzetten';
+        btnVoiceToggle.className = active ? 'btn-danger' : 'btn-cyan';
+        voiceBadge.textContent = active ? 'Luistert' : 'Mic uit';
+        voiceBadge.className = active ? 'badge live' : 'badge';
       }
 
       if (!SpeechRec) {
-        btnVoiceToggle.disabled = true;
-        btnVoiceToggle.textContent = 'Spraak niet ondersteund';
-        voiceStatus.textContent = 'Deze browser ondersteunt geen microfoon-commando’s. Open je link in Google Chrome of Microsoft Edge.';
+        btnVoiceToggle.disabled = true; btnVoiceToggle.textContent = 'Spraak niet ondersteund';
       } else {
         btnVoiceToggle.addEventListener('click', () => {
           if (isListening) {
-            stopVoice();
-            voiceStatus.textContent = 'Luisteren gestopt.';
+            userStopped = true;
+            try { recognition && recognition.stop(); } catch (e) {}
+            setVoiceUi(false);
           } else {
-            startVoice();
+            getAudioCtx(); userStopped = false;
+            try {
+              recognition = new SpeechRec();
+              recognition.lang = voiceLang.value;
+              recognition.interimResults = false;
+              recognition.continuous = chkContinuous.checked;
+              recognition.onstart = () => { setVoiceUi(true); voiceStatus.textContent = 'Ik luister...'; };
+              recognition.onresult = (ev) => {
+                for (let i = ev.resultIndex; i < ev.results.length; i++) {
+                  if (ev.results[i].isFinal && ev.results[i][0]) handleVoice(ev.results[i][0].transcript);
+                }
+              };
+              recognition.onerror = (ev) => {
+                if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+                  userStopped = true; voiceStatus.textContent = 'Geen microfoon-toegang. Sta mic toe in je browser.'; setVoiceUi(false);
+                }
+              };
+              recognition.onend = () => {
+                if (!userStopped && chkContinuous.checked) setTimeout(() => { try { recognition.start(); } catch (e) { setVoiceUi(false); } }, 350);
+                else setVoiceUi(false);
+              };
+              recognition.start();
+            } catch (e) { setVoiceUi(false); }
           }
         });
       }
+
+      /* ================= TOETSENBORD SNELTOETSEN (LAPTOP) ================= */
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (['input', 'textarea', 'select'].includes(tag)) return;
+        const k = e.key.toLowerCase();
+        if (k >= '1' && k <= '9') {
+          const s = SOUNDS[Number(k) - 1]; if (s) triggerSound(s.id);
+        } else if (e.code === 'Space') {
+          e.preventDefault(); fireConfetti(140); triggerSound('blower');
+        } else if (k === 'f') {
+          fireFireworksShow(4);
+        } else if (k === 'm') {
+          if (currentTrackKey) stopAllAudio(); else startTrack('hbRemix', false);
+        } else if (k === 'b') {
+          triggerBirthday(true);
+        } else if (k === 'escape') {
+          stopAllAudio(); closeDisco(); cancelDrop(); stopBalloonGame(false);
+        }
+      });
     })();
   </script>
 </body>
