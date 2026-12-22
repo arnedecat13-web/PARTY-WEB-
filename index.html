@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d071b">
-<title>Party Hub — LED &amp; YouTube Editie</title>
+<title>Party Hub — LED, YouTube &amp; Soundboard Editie</title>
 <style>
 :root{--bg:#0c0618;--bg2:#170b2e;--card:rgba(255,255,255,.068);--bd:rgba(255,255,255,.14);--tx:#f8f7ff;--mu:#b9b2d8;--ac:#ff47b8;--ac2:#22f3e8;--ac3:#ffd447;--dn:#ff4f64;--ok:#38e59d;--r:18px}
 html[data-theme="gold"]{--bg:#0f0b05;--bg2:#241908;--card:rgba(255,232,180,.07);--bd:rgba(255,210,102,.24);--tx:#fff9ec;--mu:#d8c7a3;--ac:#ffbe3b;--ac2:#ff7e36;--ac3:#ffe89e}
@@ -39,6 +39,7 @@ input,select,textarea{width:100%;padding:9px 11px;border-radius:11px;border:1px 
 input[type="color"]{width:42px;height:38px;padding:2px;cursor:pointer}
 input[type="range"]{padding:0;accent-color:var(--ac2);cursor:pointer;background:transparent;border:none}
 input[type="checkbox"]{width:16px;height:16px;accent-color:var(--ac2);cursor:pointer}
+input[type="file"]{padding:7px;font-size:.82rem;border-style:dashed}
 textarea{min-height:76px;resize:vertical}
 button,.btn{border:1px solid var(--bd);background:rgba(255,255,255,.09);color:var(--tx);padding:9px 13px;border-radius:12px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;text-decoration:none}
 button:hover,.btn:hover{background:rgba(255,255,255,.16)}
@@ -69,11 +70,14 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .lm.active{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#090512;border-color:transparent}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:9px}
 .stile{position:relative}.stile.h{display:none}
-.sbtn{width:100%;flex-direction:column;padding:15px 6px 9px;min-height:78px;font-size:.79rem;text-align:center;line-height:1.15}
-.sbtn .em{font-size:1.4rem}
-.sbtn.playing{border-color:var(--ac2);box-shadow:0 0 14px color-mix(in srgb,var(--ac2) 55%,transparent)}
-.fstar{position:absolute;top:2px;left:2px;width:22px;height:22px;min-height:22px;padding:0;border-radius:50%;border:none;background:rgba(0,0,0,.35);color:rgba(255,255,255,.45);font-size:.8rem}
-.fstar.on{color:#ffd447;background:rgba(255,212,71,.22)}
+.sbtn{width:100%;flex-direction:column;padding:18px 8px 10px;min-height:82px;font-size:.79rem;text-align:center;line-height:1.2;word-break:break-word}
+.sbtn.custom{border-color:color-mix(in srgb,var(--ac) 50%,var(--bd));background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 20%,transparent),rgba(255,255,255,.05))}
+.sbtn .em{font-size:1.4rem;line-height:1.1}
+.sbtn.playing{border-color:var(--ac2);box-shadow:0 0 16px color-mix(in srgb,var(--ac2) 60%,transparent)}
+.fstar{position:absolute;top:3px;left:3px;z-index:2;width:22px;height:22px;min-height:22px;padding:0;border-radius:50%;border:none;background:rgba(0,0,0,.42);color:rgba(255,255,255,.45);font-size:.8rem;line-height:1}
+.fstar.on{color:#ffd447;background:rgba(255,212,71,.24)}
+.cdel{position:absolute;top:3px;right:3px;z-index:2;width:22px;height:22px;min-height:22px;padding:0;border-radius:50%;border:none;background:rgba(255,79,100,.28);color:#ffe5e9;font-size:.84rem;line-height:1}
+.cdel:hover{background:rgba(255,79,100,.62)}
 .cpill{padding:5px 10px;min-height:31px;border-radius:999px;font-size:.79rem;background:rgba(255,255,255,.07);border:1px solid var(--bd);color:var(--mu)}
 .cpill.active{background:linear-gradient(135deg,var(--ac2),#0ea5e9);color:#041822;border-color:transparent}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:8px}
@@ -159,7 +163,7 @@ summary{cursor:pointer;font-weight:700;color:var(--ac2)}
 
 <main class="app">
 <header class="hero">
-  <div><h1 id="pTitle">Verjaardag Party Hub</h1><p class="sub">LED-strip balk, YouTube liedjes-zoeker, 9 stille spelletjes, muziekbox &amp; 18 party-geluiden.</p></div>
+  <div><h1 id="pTitle">Verjaardag Party Hub</h1><p class="sub">LED-strip balk, YouTube liedjes-zoeker, 9 stille spelletjes, muziekbox &amp; uitbreidbaar soundboard.</p></div>
   <div class="row">
     <select id="themeSel" aria-label="Thema" style="width:auto"><option value="neon">Neon Party</option><option value="gold">Disco Goud</option><option value="cyber">Cyber Blauw</option><option value="tropical">Tropical</option><option value="sunset">Sunset</option></select>
     <button type="button" id="bQuickLed" class="bc">LED: Regenboog</button>
@@ -175,9 +179,9 @@ summary{cursor:pointer;font-weight:700;color:var(--ac2)}
 </nav>
 
 <div class="grid">
-  <!-- NIEUW: FAVORIETE LIEDJES -> DIRECTE YOUTUBE LINK -->
+  <!-- FAVORIETE LIEDJES -> DIRECTE YOUTUBE LINK -->
   <section class="card s6" data-c="music">
-    <h2><span>Favoriete Liedjes → YouTube</span><span class="badge ok">Nieuw</span></h2>
+    <h2><span>Favoriete Liedjes → YouTube</span><span class="badge ok">Directe link</span></h2>
     <label class="fl" for="ytInput">Typ een liedje of artiest</label>
     <div class="row">
       <input type="text" id="ytInput" maxlength="90" placeholder="Bijv. Pommelien Thijs - Atlas" style="flex:1;min-width:170px">
@@ -196,7 +200,7 @@ summary{cursor:pointer;font-weight:700;color:var(--ac2)}
     <p class="note">Opent direct de YouTube-zoekresultaten voor jouw getypte liedje in een nieuw tabblad. Bewaarde liedjes blijven lokaal staan.</p>
   </section>
 
-  <!-- NIEUW: NEON LED-STRIP + WEBHOOK + SPRAAK -->
+  <!-- NEON LED-STRIP + WEBHOOK + SPRAAK -->
   <section class="card s6" data-c="tools">
     <h2><span>Neon LED-strip &amp; Spraak</span><span id="vBadge" class="badge">Mic uit</span></h2>
     <div id="ledModes" class="led-modes">
@@ -234,18 +238,47 @@ summary{cursor:pointer;font-weight:700;color:var(--ac2)}
     </details>
   </section>
 
-  <!-- SOUNDBOARD (18 SCHONE PARTY- & SPELGELUIDEN) -->
+  <!-- SOUNDBOARD (18 STANDAARD + EIGEN BESTANDEN DIRECT OP HET BORD) -->
   <section class="card" data-c="music">
-    <h2><span>Party Soundboard (18 geluiden)</span><div class="row"><button type="button" id="bRndSnd" class="bg bs">Verrassing</button><button type="button" id="bStopAll" class="bd bs">Stop alles</button></div></h2>
+    <h2>
+      <span id="sbHeading">Party Soundboard (18 geluiden)</span>
+      <div class="row">
+        <button type="button" id="bAddOpen" class="bc bs">+ Eigen geluid</button>
+        <button type="button" id="bRndSnd" class="bg bs">Verrassing</button>
+        <button type="button" id="bStopAll" class="bd bs">Stop alles</button>
+      </div>
+    </h2>
     <div class="row">
-      <div id="sCats" class="row" style="flex:1"><button type="button" class="cpill active" data-sc="all">Alle (18)</button><button type="button" class="cpill" data-sc="fav">★ Favorieten</button><button type="button" class="cpill" data-sc="party">Party</button><button type="button" class="cpill" data-sc="spel">Spel</button></div>
+      <div id="sCats" class="row" style="flex:1">
+        <button type="button" class="cpill active" data-sc="all" id="pillAll">Alle (18)</button>
+        <button type="button" class="cpill" data-sc="fav">★ Favorieten</button>
+        <button type="button" class="cpill" data-sc="eigen" id="pillEigen">Eigen (0)</button>
+        <button type="button" class="cpill" data-sc="party">Party</button>
+        <button type="button" class="cpill" data-sc="spel">Spel</button>
+      </div>
       <input type="search" id="sSearch" placeholder="Zoek geluid..." style="max-width:210px">
     </div>
     <div id="sGrid" class="sgrid"></div>
-    <details>
-      <summary>Eigen MP3/WAV geluiden (lokaal op dit toestel)</summary>
-      <div class="fg" style="margin-top:8px"><input type="text" id="cName" maxlength="24" placeholder="Naam op knop"><input type="file" id="cFile" accept="audio/*"></div>
-      <button type="button" id="bAddClip" class="bc bs">Toevoegen</button>
+    <details id="clipDetails">
+      <summary>Eigen MP3/WAV bestanden toevoegen (komen direct hierboven op het soundboard)</summary>
+      <div class="fg" style="margin-top:8px">
+        <input type="text" id="cName" maxlength="24" placeholder="Naam (optioneel bij 1 bestand)">
+        <select id="cEmoji" aria-label="Kies icoon">
+          <option value="🎵">🎵 Muziek</option>
+          <option value="🔥">🔥 Hype</option>
+          <option value="😂">😂 Grappig</option>
+          <option value="🎤">🎤 Stem</option>
+          <option value="🥳">🥳 Feest</option>
+          <option value="⚡">⚡ Effect</option>
+          <option value="🎸">🎸 Gitaar</option>
+          <option value="🥁">🥁 Drum</option>
+        </select>
+        <input type="file" id="cFile" accept="audio/*,.mp3,.wav,.m4a,.ogg" multiple>
+      </div>
+      <div class="row">
+        <button type="button" id="bAddClip" class="bc bs">Zet op soundboard</button>
+        <span id="cPickInfo" class="note" style="margin:0">Je kunt meerdere bestanden tegelijk kiezen (max 6 MB per bestand).</span>
+      </div>
       <div id="cList" class="list"></div>
     </details>
   </section>
@@ -287,9 +320,9 @@ summary{cursor:pointer;font-weight:700;color:var(--ac2)}
     </div>
   </section>
 
-  <!-- NIEUW STIL: STEEN, PAPIER, SCHAAR -->
+  <!-- STEEN, PAPIER, SCHAAR -->
   <section class="card s6" data-c="games">
-    <h2><span>Steen, Papier, Schaar (stil)</span><span class="badge ok">Nieuw</span></h2>
+    <h2><span>Steen, Papier, Schaar (stil)</span><span class="badge ok">Stil</span></h2>
     <div class="stats"><div class="st">Gewonnen<strong id="rpsW">0</strong></div><div class="st">Streak<strong id="rpsS">0</strong></div><div class="st">Record<strong id="rpsB">0</strong></div></div>
     <div class="row" style="justify-content:center;margin:10px 0">
       <button type="button" class="bc rps-btn" data-m="0">🪨 Steen</button>
@@ -299,9 +332,9 @@ summary{cursor:pointer;font-weight:700;color:var(--ac2)}
     <div id="rpsOut" class="box" style="justify-content:center">Kies steen, papier of schaar!</div>
   </section>
 
-  <!-- NIEUW STIL: RAAD HET GETAL 1-100 -->
+  <!-- RAAD HET GETAL 1-100 -->
   <section class="card s6" data-c="games">
-    <h2><span>Raad het Getal 1–100 (stil)</span><span class="badge ok">Nieuw</span></h2>
+    <h2><span>Raad het Getal 1–100 (stil)</span><span class="badge ok">Stil</span></h2>
     <div class="stats"><div class="st">Pogingen<strong id="gnT">0</strong></div><div class="st">Beste<strong id="gnB">—</strong></div><div class="st">Bereik<strong>1–100</strong></div></div>
     <div class="row"><input type="number" id="gnIn" min="1" max="100" placeholder="Typ getal 1–100" style="flex:1"><button type="button" id="bGnGo" class="bp">Gok!</button><button type="button" id="bGnNew" class="bc bs">Nieuw</button></div>
     <div id="gnOut" class="box">Raad het geheime getal in zo min mogelijk pogingen!</div>
@@ -376,7 +409,7 @@ summary{cursor:pointer;font-weight:700;color:var(--ac2)}
     <h2><span>Feest-Show &amp; Hype</span><span class="badge">FX</span></h2>
     <button type="button" id="bDrop" class="bp bw">AFTEL-DROP: 5-4-3-2-1!</button>
     <div class="row" style="margin-top:8px"><button type="button" id="bFw" class="bg" style="flex:1">Vuurwerk</button><button type="button" id="bCf" class="bc" style="flex:1">Confetti</button></div>
-    <div class="row" style="margin-top:7px"><button type="button" id="bEm" style="flex:1">Emoji-regen</button><button type="button" id="bBl" style="flex:1">Ballonnen</button></div>
+    <div class="row" style="margin-top:7px"><button type="button" id="bEm" class="flex:1">Emoji-regen</button><button type="button" id="bBl" class="flex:1">Ballonnen</button></div>
     <div class="box" style="justify-content:space-between"><span>Geprikt: <strong id="popC">0</strong></span><span>Hype: <strong id="hypC">0</strong></span><button type="button" id="bHyp" class="bo bs">+1 Hype</button></div>
   </section>
   <section class="card s7" data-c="games">
@@ -386,7 +419,7 @@ summary{cursor:pointer;font-weight:700;color:var(--ac2)}
     <div class="row"><button type="button" id="bGGo" class="bp" style="flex:1">Start</button><button type="button" id="bGSt" class="bd bs">Stop</button></div>
   </section>
 
-  <!-- RAD, SIMON, REACTIE, LICHTKRANT -->
+  <!-- RAD, SIMON, REACTIE -->
   <section class="card s6" data-c="games">
     <h2><span>Rad van Fortuin</span><span class="badge">Aanpasbaar</span></h2>
     <div class="ww"><div class="wp"></div><canvas id="wheelC" width="520" height="520"></canvas></div>
@@ -432,9 +465,9 @@ summary{cursor:pointer;font-weight:700;color:var(--ac2)}
     <ul id="tmList" class="list"></ul>
   </section>
 
-  <!-- NIEUW: UITNODIGING MAKER -->
+  <!-- UITNODIGING MAKER -->
   <section class="card s6" data-c="tools">
-    <h2><span>Feest-Uitnodiging Maker</span><span class="badge ok">Nieuw</span></h2>
+    <h2><span>Feest-Uitnodiging Maker</span><span class="badge ok">Tool</span></h2>
     <div class="fg"><input type="text" id="invPl" maxlength="50" placeholder="Plek (bijv. bij mij thuis)"><input type="text" id="invEx" maxlength="80" placeholder="Extra (bijv. neem zwemspullen mee)"></div>
     <button type="button" id="bInvMk" class="bp bw">Maak uitnodigingstekst</button>
     <textarea id="invOut" readonly style="margin-top:7px" placeholder="Hier verschijnt je tekst..."></textarea>
@@ -500,7 +533,7 @@ const setTheme=v=>{document.documentElement.dataset.theme=v;$('themeSel').value=
 setTheme(gs('theme','neon'));$('themeSel').onchange=e=>setTheme(e.target.value);
 
 /* Audio Engine */
-let actx=null,mg=null,bf=null,an=null,anBuf=null,nodes=[],els=[],mRun=0,mTmr=null,autoDj=false,curTr=null,dTmr=null,dRun=false,dSt=0;
+let actx=null,mg=null,bf=null,an=null,anBuf=null,nodes=[],clipNodes=[],els=[],mRun=0,mTmr=null,autoDj=false,curTr=null,dTmr=null,dRun=false,dSt=0;
 let vol=Number(gs('volume','125'))||125,tmp=Number(gs('music_tempo','1'))||1,turbo=gs('music_boost','1')!=='0',bass=gs('bass_boost','1')!=='0',loop=gs('music_loop','1')!=='0';
 $('volS').value=vol;$('volV').textContent=vol+'%';$('tmpS').value=tmp;$('tmpV').textContent=tmp.toFixed(2)+'×';$('chkTurbo').checked=turbo;$('chkBass').checked=bass;$('chkLoop').checked=loop;
 const applyMix=()=>{if(!actx||!mg)return;mg.gain.setTargetAtTime(Math.min(3.1,(vol/100)*(turbo?1.55:1)),actx.currentTime,.02);bf.gain.setTargetAtTime(bass?7.5:0,actx.currentTime,.03)};
@@ -522,7 +555,7 @@ const snr=p=>{noise(0,.11,1800,'highpass',p||.4);tone(190,0,.07,'triangle',.28,8
 const hat=op=>noise(0,op?.11:.04,7200,'highpass',op?.22:.14);
 const clap=()=>{noise(0,.06,1300,'bandpass',.42);noise(.014,.1,1500,'bandpass',.34)};
 const stopDrum=()=>{dRun=false;clearInterval(dTmr);dTmr=null;document.querySelectorAll('.dpad.now').forEach(p=>p.classList.remove('now'));$('bDPlay').textContent='Start Beat';$('dBadge').textContent='Klaar';$('dBadge').className='badge'};
-const stopAll=()=>{mRun++;autoDj=false;curTr=null;clearTimeout(mTmr);mTmr=null;stopDrum();nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];els.forEach(a=>{try{a.pause();a.currentTime=0}catch(e){}});els=[];document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('active'));$('bAutoDj').textContent='Auto-DJ';$('mStat').textContent='Stil';$('mStat').className='badge'};
+const stopAll=()=>{mRun++;autoDj=false;curTr=null;clearTimeout(mTmr);mTmr=null;stopDrum();nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];clipNodes.forEach(s=>{try{s.stop()}catch(e){}});clipNodes=[];els.forEach(a=>{try{a.pause();a.currentTime=0}catch(e){}});els=[];document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.sbtn.playing').forEach(b=>b.classList.remove('playing'));$('bAutoDj').textContent='Auto-DJ';$('mStat').textContent='Stil';$('mStat').className='badge'};
 $('bStopAll').onclick=()=>{stopAll();toast('Alle geluid gestopt.')};
 let visOn=false;function startVis(){if(visOn)return;visOn=true;const c=$('vis'),x=c.getContext('2d');(function L(){const w=c.width,h=c.height,bw=w/28-4;x.clearRect(0,0,w,h);if(an&&anBuf){an.getByteFrequencyData(anBuf);for(let i=0;i<28;i++){const v=anBuf[i%anBuf.length]||0,bh=Math.max(5,v/255*(h-8));x.fillStyle=`hsl(${(i*12+Date.now()/22)%360},92%,62%)`;x.fillRect(i*(bw+4)+2,h-bh,bw,bh)}}requestAnimationFrame(L)})()}
 
@@ -583,7 +616,7 @@ const flashLed=()=>{ledFlash=1};
   requestAnimationFrame(ledLoop);
 })();
 
-/* 18 Schone Geluiden */
+/* Soundboard: 18 standaard + eigen bestanden direct in het rooster */
 const SNDS=[
 ['applause','Applaus','👏','party',()=>{for(let i=0;i<24;i++)noise(i*.06,.07,950+Math.random()*1400,'bandpass',.28)}],
 ['cheer','Juichen','🙌','party',()=>{for(let i=0;i<20;i++)noise(i*.08,.2,650+Math.random()*850,'bandpass',.18);[523,659,784].forEach((f,i)=>tone(f,.05*i,.6,'sawtooth',.14,f*1.1))}],
@@ -604,24 +637,137 @@ const SNDS=[
 ['ufo','UFO','🛸','spel',()=>tone(640,0,.9,'sine',.38,220)],
 ['mystery','Mysterie','🕵️','spel',()=>[[440,0,.25],[659,.24,.25],[587,.48,.25],[740,.72,.5]].forEach(([f,o,d])=>tone(f,o,d,'sine',.34))]
 ];
-let favS=rj('fav_sounds',['fanfare','applause','levelup','firework']),scF='all';
-const playS=id=>{const x=SNDS.find(z=>z[0]===id);if(!x)return;getCtx();x[4]();const b=document.querySelector(`[data-sd="${id}"]`);if(b){b.classList.add('playing');setTimeout(()=>b.classList.remove('playing'),300)}};
-SNDS.forEach(([id,lb,em,ct])=>{
-  const t=document.createElement('div');t.className='stile';t.dataset.id=id;t.dataset.ct=ct;t.dataset.nm=(lb+' '+id).toLowerCase();
-  const st=document.createElement('button');st.type='button';st.className='fstar'+(favS.includes(id)?' on':'');st.textContent='★';st.onclick=e=>{e.stopPropagation();favS=favS.includes(id)?favS.filter(v=>v!==id):[...favS,id];st.classList.toggle('on',favS.includes(id));ss('fav_sounds',JSON.stringify(favS));filtS()};
-  const b=document.createElement('button');b.type='button';b.className='sbtn';b.dataset.sd=id;b.onclick=()=>playS(id);
-  const e1=document.createElement('span');e1.className='em';e1.textContent=em;const e2=document.createElement('span');e2.textContent=lb;b.append(e1,e2);t.append(st,b);$('sGrid').appendChild(t);
-});
-const filtS=()=>{const q=$('sSearch').value.trim().toLowerCase();document.querySelectorAll('.stile').forEach(t=>{const ok=(scF==='all'||(scF==='fav'?favS.includes(t.dataset.id):t.dataset.ct===scF))&&(!q||t.dataset.nm.includes(q));t.classList.toggle('h',!ok)})};
-document.querySelectorAll('.cpill').forEach(p=>p.onclick=()=>{document.querySelectorAll('.cpill').forEach(x=>x.classList.remove('active'));p.classList.add('active');scF=p.dataset.sc;filtS()});
-$('sSearch').oninput=filtS;$('bRndSnd').onclick=()=>{const pl=scF==='fav'&&favS.length?favS:SNDS.map(z=>z[0]);playS(pl[Math.floor(Math.random()*pl.length)])};
+let favS=rj('fav_sounds',['fanfare','applause','levelup','firework']),scF='all',customClips=[],idbP=null,mClips=[];
+const clipBufCache=new Map(),clipUrlCache=new Map();
+const findBtn=id=>Array.from(document.querySelectorAll('.sbtn')).find(el=>el.dataset.sd===id);
+const flashBtn=(id,ms)=>{const b=findBtn(id);if(b){b.classList.add('playing');setTimeout(()=>b.classList.remove('playing'),ms||300)}};
 
-/* Eigen Clips (IndexedDB) */
-let idbP=null,mClips=[];
 const openDb=()=>{if(!window.indexedDB)return Promise.resolve(null);if(!idbP)idbP=new Promise(r=>{try{const rq=indexedDB.open('ph27_audio_clips',1);rq.onupgradeneeded=()=>rq.result.objectStoreNames.contains('clips')||rq.result.createObjectStore('clips',{keyPath:'id'});rq.onsuccess=()=>r(rq.result);rq.onerror=()=>r(null)}catch(e){r(null)}});return idbP};
 const loadClips=async()=>{const db=await openDb();if(!db)return mClips;return new Promise(r=>{try{const rq=db.transaction('clips','readonly').objectStore('clips').getAll();rq.onsuccess=()=>r(rq.result||[]);rq.onerror=()=>r(mClips)}catch(e){r(mClips)}})};
-const renderClips=async()=>{const el=$('cList');el.textContent='';(await loadClips()).forEach(c=>{const d=document.createElement('div');d.className='li';const b=document.createElement('button');b.type='button';b.className='bg bs';b.textContent='▶ '+c.name;b.onclick=async()=>{const cx=getCtx();if(cx&&c.bufferData){try{const s=cx.createBufferSource();s.buffer=await cx.decodeAudioData(c.bufferData.slice(0));s.connect(mg);s.start(0);reg(s);return}catch(e){}}toast('Kon clip niet afspelen.')};const dl=document.createElement('button');dl.type='button';dl.className='bd bs';dl.textContent='Wis';dl.onclick=async()=>{mClips=mClips.filter(x=>x.id!==c.id);const db=await openDb();if(db)db.transaction('clips','readwrite').objectStore('clips').delete(c.id);setTimeout(renderClips,80)};d.append(b,dl);el.appendChild(d)})};
-$('bAddClip').onclick=async()=>{const f=$('cFile').files[0];if(!f)return toast('Kies een bestand.');if(f.size>6*1024*1024)return toast('Max 6 MB.');const rec={id:'c_'+Date.now(),name:($('cName').value.trim()||f.name.replace(/\.[^.]+$/,'')).slice(0,24),bufferData:await f.arrayBuffer()};const db=await openDb();if(db)db.transaction('clips','readwrite').objectStore('clips').put(rec);else mClips.push(rec);$('cName').value='';$('cFile').value='';setTimeout(renderClips,100);toast('Toegevoegd!')};renderClips();
+
+async function playClip(c){
+  const cx=getCtx(),btn=findBtn(c.id);
+  if(cx&&c.bufferData){
+    try{
+      let ab=clipBufCache.get(c.id);
+      if(!ab){ab=await cx.decodeAudioData(c.bufferData.slice(0));clipBufCache.set(c.id,ab)}
+      const s=cx.createBufferSource();s.buffer=ab;s.connect(mg);
+      if(btn)btn.classList.add('playing');
+      clipNodes.push(s);
+      s.onended=()=>{clipNodes=clipNodes.filter(x=>x!==s);if(btn)btn.classList.remove('playing')};
+      s.start(0);return;
+    }catch(e){}
+  }
+  try{
+    let u=clipUrlCache.get(c.id);
+    if(!u&&c.bufferData){u=URL.createObjectURL(new Blob([c.bufferData],{type:c.mime||'audio/mpeg'}));clipUrlCache.set(c.id,u)}
+    if(!u)return toast('Kon bestand niet afspelen.');
+    const a=new Audio(u);a.volume=Math.min(1,vol/100);
+    if(btn)btn.classList.add('playing');
+    a.onended=a.onpause=()=>{if(btn)btn.classList.remove('playing')};
+    els.push(a);await a.play();
+  }catch(e){toast('Kon dit audiobestand niet afspelen.')}
+}
+
+const playS=id=>{
+  const x=SNDS.find(z=>z[0]===id);
+  if(x){getCtx();x[4]();flashBtn(id,300);return}
+  const cl=customClips.find(c=>c.id===id);
+  if(cl)playClip(cl);
+};
+
+async function deleteClip(id){
+  clipBufCache.delete(id);
+  const oldU=clipUrlCache.get(id);if(oldU){URL.revokeObjectURL(oldU);clipUrlCache.delete(id)}
+  mClips=mClips.filter(x=>x.id!==id);
+  const db=await openDb();
+  if(db)await new Promise(res=>{try{const tx=db.transaction('clips','readwrite');tx.objectStore('clips').delete(id);tx.oncomplete=res;tx.onerror=res}catch(e){res()}});
+  if(favS.includes(id)){favS=favS.filter(v=>v!==id);ss('fav_sounds',JSON.stringify(favS))}
+  await refreshClips();toast('Eigen geluid verwijderd.');
+}
+
+function makeStar(id){
+  const st=document.createElement('button');st.type='button';st.className='fstar'+(favS.includes(id)?' on':'');st.textContent='★';st.setAttribute('aria-label','Favoriet');
+  st.onclick=e=>{e.stopPropagation();favS=favS.includes(id)?favS.filter(v=>v!==id):[...favS,id];st.classList.toggle('on',favS.includes(id));ss('fav_sounds',JSON.stringify(favS));filtS()};
+  return st;
+}
+
+function paintSoundboard(){
+  const grid=$('sGrid');grid.textContent='';
+  SNDS.forEach(([id,lb,em,ct])=>{
+    const t=document.createElement('div');t.className='stile';t.dataset.id=id;t.dataset.ct=ct;t.dataset.nm=(lb+' '+id).toLowerCase();
+    const b=document.createElement('button');b.type='button';b.className='sbtn';b.dataset.sd=id;b.onclick=()=>playS(id);
+    const e1=document.createElement('span');e1.className='em';e1.textContent=em;const e2=document.createElement('span');e2.textContent=lb;
+    b.append(e1,e2);t.append(makeStar(id),b);grid.appendChild(t);
+  });
+  const clEl=$('cList');clEl.textContent='';
+  customClips.forEach(c=>{
+    const nm=c.name||'Eigen geluid',em=c.emoji||'🎵';
+    const t=document.createElement('div');t.className='stile';t.dataset.id=c.id;t.dataset.ct='eigen';t.dataset.nm=(nm+' eigen').toLowerCase();
+    const dl=document.createElement('button');dl.type='button';dl.className='cdel';dl.textContent='×';dl.title='Verwijder '+nm;dl.setAttribute('aria-label','Verwijder '+nm);
+    dl.onclick=e=>{e.stopPropagation();deleteClip(c.id)};
+    const b=document.createElement('button');b.type='button';b.className='sbtn custom';b.dataset.sd=c.id;b.onclick=()=>playClip(c);
+    const e1=document.createElement('span');e1.className='em';e1.textContent=em;const e2=document.createElement('span');e2.textContent=nm;
+    b.append(e1,e2);t.append(makeStar(c.id),dl,b);grid.appendChild(t);
+
+    const row=document.createElement('div');row.className='li';
+    const pb=document.createElement('button');pb.type='button';pb.className='bg bs';pb.textContent='▶ '+em+' '+nm;pb.onclick=()=>playClip(c);
+    const rb=document.createElement('button');rb.type='button';rb.className='bd bs';rb.textContent='Wis';rb.onclick=()=>deleteClip(c.id);
+    row.append(pb,rb);clEl.appendChild(row);
+  });
+  if(!customClips.length){const n=document.createElement('p');n.className='note';n.textContent='Nog geen eigen bestanden toegevoegd.';clEl.appendChild(n)}
+  const total=SNDS.length+customClips.length;
+  $('sbHeading').textContent=`Party Soundboard (${total} geluiden)`;
+  $('pillAll').textContent=`Alle (${total})`;
+  $('pillEigen').textContent=`Eigen (${customClips.length})`;
+  filtS();
+}
+
+async function refreshClips(){customClips=await loadClips();paintSoundboard()}
+
+const filtS=()=>{const q=$('sSearch').value.trim().toLowerCase();document.querySelectorAll('.stile').forEach(t=>{const ok=(scF==='all'||(scF==='fav'?favS.includes(t.dataset.id):t.dataset.ct===scF))&&(!q||t.dataset.nm.includes(q));t.classList.toggle('h',!ok)})};
+document.querySelectorAll('.cpill').forEach(p=>p.onclick=()=>{document.querySelectorAll('.cpill').forEach(x=>x.classList.remove('active'));p.classList.add('active');scF=p.dataset.sc;filtS()});
+$('sSearch').oninput=filtS;
+$('bRndSnd').onclick=()=>{
+  const allIds=[...SNDS.map(z=>z[0]),...customClips.map(c=>c.id)];
+  let pool=allIds;
+  if(scF==='fav')pool=allIds.filter(id=>favS.includes(id));
+  else if(scF==='eigen')pool=customClips.map(c=>c.id);
+  else if(scF==='party'||scF==='spel')pool=SNDS.filter(z=>z[3]===scF).map(z=>z[0]);
+  if(!pool.length)pool=allIds;
+  playS(pool[Math.floor(Math.random()*pool.length)]);
+};
+$('bAddOpen').onclick=()=>{const d=$('clipDetails');d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('cFile').focus(),250)};
+$('cFile').onchange=()=>{
+  const n=($('cFile').files||[]).length;
+  $('cPickInfo').textContent=n===0?'Je kunt meerdere bestanden tegelijk kiezen (max 6 MB per bestand).':n===1?'1 bestand gekozen — klik op "Zet op soundboard".':`${n} bestanden gekozen — klik op "Zet op soundboard".`;
+};
+$('bAddClip').onclick=async()=>{
+  const files=Array.from($('cFile').files||[]);
+  if(!files.length)return toast('Kies eerst een of meer audiobestanden.');
+  const customNm=$('cName').value.trim(),em=$('cEmoji').value||'🎵';
+  let added=0,skipped=0;const db=await openDb();
+  for(let idx=0;idx<files.length;idx++){
+    const f=files[idx];
+    if(f.size>6*1024*1024){skipped++;continue}
+    const baseName=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim();
+    const nm=(files.length===1&&customNm?customNm:(customNm&&files.length>1?customNm+' '+(idx+1):baseName)||'Geluid').slice(0,24);
+    const rec={id:'c_'+Date.now()+'_'+idx+'_'+Math.floor(Math.random()*1000),name:nm,emoji:em,mime:f.type||'audio/mpeg',bufferData:await f.arrayBuffer()};
+    try{
+      if(db){await new Promise((res,rej)=>{const tx=db.transaction('clips','readwrite');tx.objectStore('clips').put(rec);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+      else mClips.push(rec);
+      added++;
+    }catch(e){skipped++}
+  }
+  $('cName').value='';$('cFile').value='';
+  $('cPickInfo').textContent='Je kunt meerdere bestanden tegelijk kiezen (max 6 MB per bestand).';
+  await refreshClips();
+  if(added&&!skipped)toast(`${added} geluid${added>1?'en':''} direct op het soundboard gezet!`);
+  else if(added&&skipped)toast(`${added} toegevoegd, ${skipped} overgeslagen (max 6 MB of fout).`);
+  else toast('Kon bestand(en) niet opslaan (max 6 MB per bestand).');
+};
+paintSoundboard();
+refreshClips();
 
 /* Muziekbox */
 const HB=[[392,.75,131],[392,.25,0],[440,1,131],[392,1,165],[523,1,196],[494,2,196],[392,.75,196],[392,.25,0],[440,1,196],[392,1,196],[587,1,131],[523,2,131],[392,.75,131],[392,.25,0],[784,1,131],[659,1,175],[523,1,175],[494,1,175],[440,2,175],[698,.75,175],[698,.25,0],[659,1,131],[523,1,196],[587,1,196],[523,2.1,131]];
@@ -666,7 +812,7 @@ let dIv=null;const stopDrop=()=>{clearInterval(dIv);dIv=null;$('dropOv').classLi
 $('bDrop').onclick=()=>{stopDrop();let n=5;$('dropN').textContent=5;$('dropOv').classList.add('on');tone(440,0,.15,'square',.3);dIv=setInterval(()=>{n--;if(n>0){$('dropN').textContent=n;tone(440+(5-n)*80,0,.15,'square',.32)}else{stopDrop();$('dropN').textContent='FEEST!';$('dropOv').classList.add('on');setTimeout(stopDrop,2000);playS('fanfare');confetti(160);fireworks(4);setLedMode('birthday');startTr('trRm',0)}},850)};
 $('bDropCancel').onclick=stopDrop;
 
-/* NIEUW: Steen Papier Schaar */
+/* Steen Papier Schaar */
 let rpsW=0,rpsS=0,rpsB=+gs('rps_best','0')||0;$('rpsB').textContent=rpsB;const rpsNames=['🪨 Steen','📄 Papier','✂️ Schaar'];
 document.querySelectorAll('.rps-btn').forEach(b=>b.onclick=()=>{
   const p=+b.dataset.m,bot=Math.floor(Math.random()*3);let res='Gelijkspel!';
@@ -674,7 +820,7 @@ document.querySelectorAll('.rps-btn').forEach(b=>b.onclick=()=>{
   $('rpsW').textContent=rpsW;$('rpsS').textContent=rpsS;$('rpsOut').textContent=`${rpsNames[p]} vs ${rpsNames[bot]} → ${res}`;
 });
 
-/* NIEUW: Raad het Getal 1-100 */
+/* Raad het Getal 1-100 */
 let gnSec=1+Math.floor(Math.random()*100),gnT=0,gnB=+gs('gn_best','0')||0;if(gnB)$('gnB').textContent=gnB;
 const newGn=()=>{gnSec=1+Math.floor(Math.random()*100);gnT=0;$('gnT').textContent=0;$('gnIn').value='';$('gnOut').textContent='Nieuw getal gekozen (1–100)!'};
 $('bGnNew').onclick=newGn;$('bGnGo').onclick=()=>{const v=+$('gnIn').value;if(!v||v<1||v>100)return toast('Typ een getal tussen 1 en 100.');gnT++;$('gnT').textContent=gnT;if(v===gnSec){$('gnOut').textContent=`Raak! Het was ${gnSec} in ${gnT} pogingen!`;if(!gnB||gnT<gnB){gnB=gnT;ss('gn_best',gnB);$('gnB').textContent=gnB}confetti(70)}else $('gnOut').textContent=v<gnSec?`${v} is te laag — hoger!`:`${v} is te hoog — lager!`};
@@ -751,7 +897,7 @@ $('bTmAp').onclick=()=>{if(!lTm)return;ss('scoreboard',JSON.stringify(lTm));draw
 function drawSc(){const a=rj('scoreboard',[{name:'Team Neon',score:0},{name:'Team Gold',score:0}]),ul=$('tmList');ul.textContent='';a.forEach((t,i)=>{const li=document.createElement('li');li.className='li';const s=document.createElement('strong');s.textContent=t.name;const r=document.createElement('div');r.className='row';const m=document.createElement('button');m.className='bs';m.textContent='-';m.onclick=()=>{a[i].score=Math.max(0,a[i].score-1);ss('scoreboard',JSON.stringify(a));drawSc()};const v=document.createElement('strong');v.textContent=t.score;const p=document.createElement('button');p.className='bo bs';p.textContent='+';p.onclick=()=>{a[i].score++;ss('scoreboard',JSON.stringify(a));drawSc()};const dl=document.createElement('button');dl.className='bd bs';dl.textContent='X';dl.onclick=()=>{a.splice(i,1);ss('scoreboard',JSON.stringify(a));drawSc()};r.append(m,v,p,dl);li.append(s,r);ul.appendChild(li)})}
 $('bTmAd').onclick=()=>{const n=$('tmIn').value.trim();if(!n)return;const a=rj('scoreboard',[]);a.push({name:n,score:0});ss('scoreboard',JSON.stringify(a));$('tmIn').value='';drawSc()};$('bScRs').onclick=()=>{const a=rj('scoreboard',[]).map(t=>({name:t.name,score:0}));ss('scoreboard',JSON.stringify(a));drawSc()};drawSc();
 
-/* NIEUW: Uitnodiging-Maker */
+/* Uitnodiging-Maker */
 $('bInvMk').onclick=()=>{const nm=$('pName').value.trim()||'Mijn Feestje',dt=$('pDate').value||'binnenkort',tm=$('pTime').value||'20:00',pl=$('invPl').value.trim()||'bij mij thuis',ex=$('invEx').value.trim();$('invOut').value=`🎉 Je bent uitgenodigd voor ${nm}!\n📅 Datum: ${dt}\n🕒 Tijd: ${tm}\n📍 Plek: ${pl}${ex?'\n💡 Extra: '+ex:''}\nLaat je weten of je komt?`};
 $('bInvCp').onclick=()=>{$('invOut').value?copyTxt($('invOut').value):toast('Maak eerst een tekst!')};
 
